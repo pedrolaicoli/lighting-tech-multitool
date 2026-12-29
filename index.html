@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lighting Tech Multitool</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="claude:search" content="Lighting Tech Multitool, herramientas para técnicos de iluminación: reparto de patch DMX por zonas y universos con biblioteca de equipos, calculadora de cargas por línea (vara, trípode, suelo) con fases, vatios, amperios y peso, una linterna de pantalla en rojo, verde, azul y blanco, fija o intermitente, y guardar o recuperar una copia de seguridad en un archivo. Interfaz negra para usar a oscuras, con modo rojo o normal.">
+<style>
+:root{--bg:#000;--card:#0b0000;--ln:#4a1511;--fg:#ff5a4d;--mut:#b2362d;--ac:#ff5a4d;--bad-bg:#ff5a4d;--bad-fg:#000;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=normal]{--card:#0f0f0f;--ln:#333;--fg:#f0f0f0;--mut:#9a9a9a;--ac:#5fb0ff;--bad-bg:#ff4d4d;--bad-fg:#000}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;max-width:760px;margin:0 auto;padding:10px 12px 40px}
+nav{display:flex;gap:8px;margin-bottom:12px}
+button,input,select{font:inherit;color:var(--fg);background:var(--bg);border:2px solid var(--ln);border-radius:8px;min-height:50px;padding:0 10px;box-sizing:border-box}
+button{cursor:pointer;font-weight:600}
+nav button{flex:1}
+.tb.on{border-color:var(--ac);background:var(--ac);color:#000}
+.card{background:var(--card);border:2px solid var(--ln);border-radius:10px;padding:12px;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+label{display:flex;flex-direction:column;gap:3px;flex:1;min-width:110px;color:var(--mut);font-size:14px}
+label input,label select{width:100%;color:var(--fg);font-size:18px}
+.big{width:100%;margin-bottom:12px}
+.x{color:var(--mut);min-width:50px}
+small,.note{color:var(--mut);font-size:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th{font-weight:500;color:var(--mut);font-size:14px;text-align:left}
+td,th{padding:7px 6px;border-bottom:1px solid var(--ln);white-space:nowrap}
+.s{display:inline-block;text-align:center;margin-right:4px;font-size:11px;color:var(--mut)}
+.s b{display:block;width:16px;height:32px;border:2px solid var(--mut);border-radius:3px;position:relative}
+.s b:after{content:"";position:absolute;left:1px;right:1px;bottom:1px;height:13px;background:var(--mut);border-radius:2px}
+.s.on b{border-color:var(--ac)}
+.s.on b:after{top:1px;bottom:auto;background:var(--ac)}
+.ph{display:flex;gap:8px;margin:10px 0 4px}
+.ph div{flex:1;border:2px solid var(--ln);border-radius:8px;padding:6px 10px}
+.ph b{display:block;font-size:24px}
+.pos{border:2px solid var(--ln);border-radius:8px;padding:8px;margin:10px 0}
+.it{display:flex;justify-content:space-between;align-items:center;padding:3px 0;border-bottom:1px solid var(--ln)}
+.it button{min-height:40px;border:0;color:var(--mut)}
+.bad{background:var(--bad-bg);color:var(--bad-fg);font-weight:700;border-radius:5px;padding:2px 7px;margin-left:6px;white-space:nowrap}
+.st{margin-top:8px}
+.tot{margin-top:6px;font-weight:600}
+h2{font-size:18px;margin:0 0 8px}
+summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}
+nav button{padding:0 6px;font-size:15px}
+.tg{display:flex;align-items:center;gap:8px;min-height:50px;padding:0 4px;cursor:pointer;font-weight:600;flex:none}
+.tg input{position:absolute;opacity:0;width:1px;height:1px}
+.tg i{position:relative;width:52px;height:30px;border:2px solid var(--mut);border-radius:16px;box-sizing:border-box;flex:none}
+.tg i:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--mut);transition:left .15s}
+.tg input:checked+i{border-color:var(--ac)}
+.tg input:checked+i:after{left:25px;background:var(--ac)}
+.tg input:focus-visible+i{outline:2px solid var(--fg)}
+textarea{width:100%;box-sizing:border-box;color:var(--fg);background:var(--bg);border:2px solid var(--ln);border-radius:8px;padding:8px;font:13px/1.3 monospace}
+#flo{position:fixed;top:0;right:0;bottom:0;left:0;z-index:50;display:none;background:#fff}
+#flb{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;flex-wrap:wrap;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(0,0,0,.6)}
+</style>
+</head>
+<body>
+<nav>
+<button class="tb" data-t="dip" onclick="T('dip')">Patch</button>
+<button class="tb" data-t="load" onclick="T('load')">Cargas</button>
+<button class="tb" data-t="fl" onclick="T('fl')">Linterna</button>
+<button class="tb" data-t="bk" onclick="T('bk')">Datos</button>
+<label class="tg"><input type="checkbox" id="th" onchange="TH()"><i></i><span>Rojo</span></label>
+</nav>
+<div id="app"></div>
+<datalist id="lib"></datalist>
+<div id="flo" onclick="FLtap()"><div id="flb" onclick="event.stopPropagation()"></div></div>
+<script>
+var S={tab:'dip',theme:'red',v:230,amax:16,fx:[{n:'(Ejemplo) Recorte LED',m:[{n:'Básico',c:8},{n:'Extendido',c:16}]},{n:'(Ejemplo) Cabeza móvil',m:[{n:'Estándar',c:24},{n:'Extendido',c:32}]}],cs:{ports:2,net:3,ao:-1,so:0},pz:{sep:true,lo:false,z:[{n:'Escenario',pr:'dmx',g:[{f:0,m:1,q:8}]}]},lines:[],lib:{}};
+try{var r=localStorage.getItem('bolo');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+if(S.cv!==2){S.cs.ports=2;S.cs.net=3;S.cv=2}
+var DFX=[
+['Prolights EclProfile CT+','UNO:1,DUO:2,Basic:4,Standard:9,Extended:12'],
+['Prolights Astra Profile 400','Basic:29,Standard:39,Extended:54'],
+['Prolights Astra Par7 Zip','UNO:1,DUO:2,Basic:6,Basic 16bit:11,Standard:14,Extended:20'],
+['Prolights Tribe Lumipar 12IP','4 CH:4,6 CH:6,11 CH:11'],
+['Mark Superled 818 IP','3 CH:3,4 CH:4,5 CH:5,7 CH:7,10 CH:10'],
+['Prolights EclCyc 100','Theater 1 CH:1,Theater 2 CH:2,Theater 4 CH:4,Theater 5 CH:5,Theater 6 CH:6,Theater 10 CH:10,Theater 15 CH:15,Theater 17 CH:17,Tour 4 CH:4,Tour 6 CH:6,Tour 10 CH:10,Tour 11 CH:11,Tour 15 CH:15,Tour 17 CH:17,Tour 21 CH:21,Film 12 CH:12,Film 20 CH:20,Film XY:17'],
+['ETC fos/4 Fresnel','Direct (Daylight HDR):10,Direct (Lustr X8):12,Expanded:11,Studio:7,3 Ch RGB:3,1 Channel:1'],
+['Prolights Smartbat Plus G2 (batería)','UNO:1,DUO:2,Basic:5,Standard:6,Extended:17'],
+['Prolights Smartbat Plus G1 (batería)','4 CH:4,6 CH:6,10 CH:10,HSV:3,HSI:3'],
+['Showtec EventSpot 1600 Q4 (batería)','4 CH:4,6 CH:6,10 CH:10'],
+['ETC Source Four Zoom (dimmer)','Dimmer:1'],
+['De Sisti Leonardo 2 kW (dimmer)','Dimmer:1'],
+['Prolights EclPanel TWC','Theater 1 CH:1,Theater 2 CH:2,Theater 4 CH:4,Theater 5 CH (1):5,Theater 5 CH (2):5,Theater 6 CH:6,Theater 10 CH:10,Theater 15 CH:15,Theater 17 CH:17,Tour 4 CH:4,Tour 6 CH:6,Tour 10 CH:10,Tour 11 CH:11,Tour 15 CH:15,Pixel 1:7,Pixel 2H:11,Pixel 2V:11,Pixel 4H:19,Pixel 4V:19,Pixel 8:35'],
+['beamZ Gobo500','11 CH:11']
+];
+var DLIB={'Prolights EclProfile CT+':[264,11.2],'Prolights Astra Profile 400':[620,27.6],'Prolights Astra Par7 Zip':[140,9.3],'Prolights Tribe Lumipar 12IP':[110,6.2],'Mark Superled 818 IP':[150,5.2],'Prolights EclCyc 100':[400,9.6],'ETC fos/4 Fresnel':[270,11.1],'Prolights Smartbat Plus G2 (batería)':[80,5.7],'De Sisti Leonardo 2 kW (dimmer)':[2000,13.3],'Prolights EclPanel TWC':[440,17.1],'beamZ Gobo500':[561,18.8],'ETC Source Four Zoom (dimmer)':[750,8.5]};
+if(S.cv<3){
+ S.fx=DFX.map(function(x){return{n:x[0],m:x[1].split(',').map(function(t){var p=t.split(':');return{n:p[0],c:+p[1]}})}});
+ S.pz.z.forEach(function(z){z.g.forEach(function(g){g.f=0;g.m=0})});
+ Object.keys(DLIB).forEach(function(k){if(!S.lib[k])S.lib[k]={w:DLIB[k][0],k:DLIB[k][1]}});
+ S.cv=3;
+}
+var DLAMP={'ETC Source Four Zoom (dimmer)':[['HPL 750 W',750],['HPL 575 W',575]]};
+if(S.cv<4){
+ S.fx.forEach(function(f){if(f.n=='De Sisti Leonardo 310 (dimmer)')f.n='De Sisti Leonardo 2 kW (dimmer)'});
+ if(!S.lib['De Sisti Leonardo 2 kW (dimmer)'])S.lib['De Sisti Leonardo 2 kW (dimmer)']={w:2000,k:13.3};
+ S.cv=4;
+}
+if(S.cv<5){
+ if(!S.fx.some(function(f){return f.n=='Prolights EclPanel TWC'})){var q=DFX.filter(function(x){return x[0]=='Prolights EclPanel TWC'})[0];S.fx.push({n:q[0],m:q[1].split(',').map(function(t){var p=t.split(':');return{n:p[0],c:+p[1]}})})}
+ if(!S.lib['Prolights EclPanel TWC'])S.lib['Prolights EclPanel TWC']={w:440,k:17.1};
+ S.cv=5;
+}
+if(S.cv<6){
+ if(!S.lib['beamZ Gobo500'])S.lib['beamZ Gobo500']={w:561,k:18.8};
+ S.cv=6;
+}
+if(S.cv<7){
+ if(!S.lib['ETC Source Four Zoom (dimmer)'])S.lib['ETC Source Four Zoom (dimmer)']={w:750,k:8.5};
+ S.cv=7;
+}
+if(S.cv<8){
+ if(!S.fx.some(function(f){return f.n=='beamZ Gobo500'}))S.fx.push({n:'beamZ Gobo500',m:[{n:'11 CH',c:11}]});
+ S.cv=8;
+}
+var PRE={vara:[{t:'Vara / truss',kg:'',nd:''}],tripode:[{t:'Trípode Avenger',kg:30,nd:''},{t:'Trípode de carraca',kg:30,nd:''},{t:'Carraca + toro',kg:30,nd:5}],suelo:[{t:'Suelo',kg:'',nd:''}]};
+var TN={vara:'Vara / truss',tripode:'Trípodes',suelo:'Suelo'};
+var $=function(s){return document.querySelector(s)};
+var num=function(v,d){v=parseFloat(v);return isFinite(v)?v:d};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var mk=function(t){return Object.assign({},PRE[t][0],{items:[]})};
+function save(){if(typeof window!=='undefined'&&window.noSave)return;try{localStorage.setItem('bolo',JSON.stringify(S))}catch(e){}}
+function R(){
+ document.documentElement.dataset.theme=S.theme;
+ $('#th').checked=S.theme=='red';
+ $('#app').innerHTML=S.tab=='dip'?vDip():S.tab=='fl'?vFl():S.tab=='bk'?vBk():vLoad();
+ $('#lib').innerHTML=Object.keys(S.lib).concat(S.fx.map(function(f){return f.n})).filter(function(k,t,a){return a.indexOf(k)==t}).map(function(k){return'<option value="'+esc(k)+'">'}).join('');
+ document.querySelectorAll('.tb').forEach(function(b){b.classList.toggle('on',b.dataset.t==S.tab)});
+ save();
+}
+function T(t){S.tab=t;R()}
+function TH(){S.theme=S.theme=='red'?'normal':'red';R()}
+function sw(a){return[1,2,4,8,16,32,64,128,256].map(function(w,i){return'<span class="s'+(a&w?' on':'')+'"><b></b>'+(i+1)+'</span>'}).join('')}
+var PROT={dmx:'DMX por cable',artnet:'Art-Net',sacn:'sACN',rf:'Inalámbrico'};
+function path(p){var o=S;p.split('.').forEach(function(k){o=o[k]});return o}
+function SET(p,v,t){var k=p.split('.'),l=k.pop(),o=path(k.join('.'));o[l]=t=='n'?num(v,1):v;R()}
+function DEL(p,i){path(p).splice(i,1);R()}
+function AF(){S.fx.push({n:'Nuevo equipo',m:[{n:'Modo',c:1}]});R()}
+function AM(i){S.fx[i].m.push({n:'Modo',c:1});R()}
+function AZ(){S.pz.z.push({n:'Zona '+(S.pz.z.length+1),g:[{f:0,m:0,q:1,pr:'dmx'}]});R()}
+function AGp(i){var z=S.pz.z[i],l=z.g[z.g.length-1];z.g.push({f:0,m:0,q:1,pr:l?(l.pr||z.pr||'dmx'):'dmx'});R()}
+function GF(i,j,v){var g=S.pz.z[i].g[j];g.f=+v;g.m=0;R()}
+function FX(i){S.fx.splice(i,1);S.pz.z.forEach(function(z){z.g.forEach(function(g){if(g.f==i){g.f=0;g.m=0}else if(g.f>i)g.f--})});R()}
+function opt(a,sel,fn){return a.map(function(x,i){return'<option value="'+i+'"'+(i==sel?' selected':'')+'>'+fn(x)+'</option>'}).join('')}
+function pops(sel){return Object.keys(PROT).map(function(k){return'<option value="'+k+'"'+(k==sel?' selected':'')+'>'+PROT[k]+'</option>'}).join('')}
+function plan(){
+ var C=S.cs,cur={},nx={dmx:1,net:Math.floor(num(C.net,3))},out=[];
+ S.pz.z.forEach(function(z){
+  var seen={},used={},r={rows:[],uni:{},ch:0,nx:{},warn:0};
+  z.g.forEach(function(g){
+   var f=S.fx[g.f];if(!f)return;
+   var m=f.m[g.m];if(!m){g.m=0;m=f.m[0]}if(!m)return;
+   var pr=g.pr||z.pr||'dmx';if(!PROT[pr])pr=g.pr='dmx';
+   var w=pr=='rf',ep=w?(g.rp=='sacn'?'sacn':'artnet'):pr,ck=ep+(w?'~':''),pk=ep=='dmx'?'dmx':'net',lab=PROT[ep]+(w?' inalámbrico':''),
+   fp=Math.min(512,Math.max(1,Math.floor(num(m.c,1)))),q=Math.min(200,Math.max(1,Math.floor(num(g.q,1))));
+   for(var k=1;k<=q;k++){
+    if(!cur[ck]||(S.pz.sep&&!seen[ck])){cur[ck]={u:nx[pk]++,a:1};seen[ck]=1}
+    var c=cur[ck];
+    if(c.a+fp-1>512)c=cur[ck]={u:nx[pk]++,a:1};
+    var o=ep=='dmx'?(c.u<=num(C.ports,2)?'Puerto '+c.u:'⚠ sin puerto'):ep=='artnet'?'Art-Net '+(c.u+num(C.ao,0)):'sACN '+(c.u+num(C.so,0));
+    if(o.charAt(0)=='⚠')r.warn=1;
+    if(w)o+=' · inalámbrico';
+    r.rows.push({n:f.n+' '+k,pr:ep,u:c.u,o:o,a:c.a,e:c.a+fp-1});r.uni['U'+c.u+' ('+o+')']=1;r.ch+=fp;c.a+=fp;used[ck]=lab;
+   }
+  });
+  Object.keys(used).forEach(function(ck){var c=cur[ck],pk=ck.charAt(0)=='d'?'dmx':'net';r.nx[ck]=c.a>512?{l:used[ck],u:nx[pk],a:1}:{l:used[ck],u:c.u,a:c.a}});
+  out.push(r);
+ });
+ return out;
+}
+function tbl(r){return'<div class="scroll"><table><tr><th>Equipo</th><th>Univ. mesa</th><th>Salida</th><th>Inicio</th><th>Fin</th>'+(S.pz.dip?'<th>Interruptores DIP</th>':'')+'</tr>'+r.rows.map(function(x){return'<tr><td>'+esc(x.n)+'</td><td>'+x.u+'</td><td>'+x.o+'</td><td><b>'+x.a+'</b></td><td>'+x.e+'</td>'+(S.pz.dip?'<td>'+sw(x.a)+'</td>':'')+'</tr>'}).join('')+'</table></div>'}
+function vDip(){
+ var P=plan(),h='<details class="card"'+(S.pz.lo?' open':'')+' ontoggle="S.pz.lo=this.open"><summary>Biblioteca de equipos ('+S.fx.length+')</summary>';
+ S.fx.forEach(function(f,i){
+  h+='<div class="pos"><div class="row"><label>Equipo<input value="'+esc(f.n)+'" onchange="SET(\'fx.'+i+'.n\',this.value)"></label><button class="x" onclick="FX('+i+')">Quitar</button></div>';
+  f.m.forEach(function(m,j){h+='<div class="row" style="margin-top:6px"><label>Modo<input value="'+esc(m.n)+'" onchange="SET(\'fx.'+i+'.m.'+j+'.n\',this.value)"></label><label>Canales<input type="number" inputmode="numeric" value="'+m.c+'" onchange="SET(\'fx.'+i+'.m.'+j+'.c\',this.value,\'n\')"></label><button class="x" onclick="DEL(\'fx.'+i+'.m\','+j+')">×</button></div>'});
+  h+='<button style="margin-top:8px" onclick="AM('+i+')">Añadir modo</button></div>';
+ });
+ h+='<button class="big" onclick="AF()">Añadir equipo</button></details>';
+ h+='<details class="card"'+(S.pz.mo?' open':'')+' ontoggle="S.pz.mo=this.open"><summary>Mesa ChamSys</summary><div class="row" style="margin-top:8px">'+[['ports','Puertos DMX de la mesa'],['net','Primer universo de red'],['ao','Art-Net: salida = mesa +'],['so','sACN: salida = mesa +']].map(function(x){return'<label>'+x[1]+'<input type="number" inputmode="numeric" value="'+S.cs[x[0]]+'" onchange="SET(\'cs.'+x[0]+'\',this.value,\'n\')"></label>'}).join('')+'</div></details>'+
+ '<div class="card"><label style="flex-direction:row;align-items:center;margin-top:0;font-size:16px;color:var(--fg)"><input type="checkbox" style="width:24px;min-height:24px"'+(S.pz.sep?' checked':'')+' onchange="S.pz.sep=this.checked;R()"> Cada zona empieza en un universo nuevo</label>'+
+ '<label style="flex-direction:row;align-items:center;margin-top:10px;font-size:16px;color:var(--fg)"><input type="checkbox" style="width:24px;min-height:24px"'+(S.pz.dip?' checked':'')+' onchange="S.pz.dip=this.checked;R()"> Mostrar interruptores DIP (equipos antiguos)</label></div>';
+ h+='<div class="card"><h2>Zonas</h2>';
+ S.pz.z.forEach(function(z,i){
+  var r=P[i],u=Object.keys(r.uni),nxs=Object.keys(r.nx).map(function(k){return r.nx[k].l+' U'+r.nx[k].u+' · '+r.nx[k].a}).join('; ');
+  h+='<div class="pos"><div class="row"><label>Zona<input value="'+esc(z.n)+'" onchange="SET(\'pz.z.'+i+'.n\',this.value)"></label><button class="x" onclick="DEL(\'pz.z\','+i+')">Quitar</button></div>';
+  z.g.forEach(function(g,j){
+   var f=S.fx[g.f]||{m:[]},b='pz.z.'+i+'.g.'+j;
+   h+='<div class="row" style="margin-top:8px"><label>Equipo<select onchange="GF('+i+','+j+',this.value)">'+opt(S.fx,g.f,function(x){return esc(x.n)})+'</select></label><label>Modo<select onchange="SET(\''+b+'.m\',this.value,\'n\')">'+opt(f.m,g.m,function(x){return esc(x.n)+' · '+x.c+' ch'})+'</select></label><label style="max-width:90px;min-width:80px">Cantidad<input type="number" inputmode="numeric" value="'+g.q+'" onchange="SET(\''+b+'.q\',this.value,\'n\')"></label><label>Protocolo<select onchange="SET(\''+b+'.pr\',this.value)">'+pops(g.pr||z.pr||'dmx')+'</select></label>'+((g.pr||z.pr)=='rf'?'<label>Señal de la mesa<select onchange="SET(\''+b+'.rp\',this.value)"><option value="artnet"'+(g.rp=='sacn'?'':' selected')+'>Art-Net</option><option value="sacn"'+(g.rp=='sacn'?' selected':'')+'>sACN</option></select></label>':'')+'<button class="x" onclick="DEL(\'pz.z.'+i+'.g\','+j+')">×</button></div>';
+  });
+  h+='<button style="margin-top:8px" onclick="AGp('+i+')">Añadir equipos</button>'+
+  '<div class="tot">'+(r.warn?'<span class="bad">⚠ FALTAN PUERTOS DMX</span> ':'')+u.length+' universos ('+(u.join(', ')||'ninguno')+') · '+r.ch+' canales'+(nxs?' · Siguiente libre: '+nxs:'')+'</div>'+tbl(r)+'</div>';
+ });
+ return h+'<button class="big" onclick="AZ()">Añadir zona</button></div>'+
+ '<p class="note">Sugerencia automática: los equipos se colocan en orden y ninguno se parte entre dos universos. Cada grupo lleva su protocolo, así que una zona puede mezclar varios. Lógica ChamSys: los universos de la mesa son una sola numeración. Vuestra Compact Connect tiene dos salidas DMX físicas (universos 1 y 2); a partir del 3 salen por Art-Net o sACN, con un universo de salida configurable. Un grupo inalámbrico sale por Art-Net o sACN, según elijas, porque es lo que entiende la mesa. Art-Net cuenta desde 0 y sACN desde 1, así que la salida es el universo de la mesa menos 1 en Art-Net e igual en sACN. Si en la mesa asignáis otros universos de salida, cambia los dos desplazamientos. Los canales de cada equipo salen de sus manuales.'+(S.pz.dip?' Interruptor arriba y resaltado = activado, suma su valor (1, 2, 4… 256); algunos equipos usan otra convención.':'')+'</p>';
+}
+
+var FLC={r:['R','#ff0000'],g:['G','#00ff00'],b:['B','#0000ff'],w:['W','#ffffff']},flT=null,flOn=false,flLock=null;
+function FLs(){if(!S.fl)S.fl={c:'w',m:'fijo',hz:2};return S.fl}
+function vFl(){
+ var f=FLs();
+ return'<div class="card"><h2>Linterna de color</h2><div class="row">'+Object.keys(FLC).map(function(k){return'<button onclick="FLgo(\''+k+'\')" style="flex:1;min-height:90px;font-size:28px;background:'+FLC[k][1]+';color:#000;border-color:'+FLC[k][1]+'">'+FLC[k][0]+'</button>'}).join('')+'</div>'+
+ '<div class="row" style="margin-top:10px"><label>Modo<select onchange="FLm(this.value)"><option value="fijo"'+(f.m=='fijo'?' selected':'')+'>Fijo</option><option value="int"'+(f.m=='int'?' selected':'')+'>Intermitente</option></select></label>'+
+ '<label>Frecuencia<select onchange="FLh(this.value)">'+[1,2,3].map(function(h){return'<option value="'+h+'"'+(f.hz==h?' selected':'')+'>'+h+' por segundo</option>'}).join('')+'</select></label></div></div>'+
+ '<p class="note">Usa la pantalla como luz de color, a pantalla completa. Toca la pantalla para mostrar u ocultar los controles. El flash del móvil solo es blanco y una página web no puede controlarlo bien, así que no se usa. La frecuencia máxima es de 3 destellos por segundo para evitar molestias a personas sensibles a la luz intermitente. Sube el brillo del móvil al máximo para tener más luz.</p>';
+}
+function FLbarHtml(){
+ var f=FLs();
+ return Object.keys(FLC).map(function(k){return'<button onclick="FLc(\''+k+'\')" style="flex:1;min-width:52px;background:'+FLC[k][1]+';color:#000;border-width:4px;border-color:'+(f.c==k?'#888':FLC[k][1])+'">'+FLC[k][0]+'</button>'}).join('')+
+ '<button onclick="FLtm()" style="flex:2;min-width:110px">'+(f.m=='fijo'?'Fijo':'Intermitente')+'</button><button onclick="FLhz()" style="flex:1;min-width:70px">'+f.hz+' Hz</button><button onclick="FLclose();R()" style="flex:1;min-width:70px">Salir</button>';
+}
+function FLpaint(on){$('#flo').style.background=on?FLC[FLs().c][1]:'#000'}
+function FLrun(){
+ clearInterval(flT);flT=null;var f=FLs();FLpaint(true);
+ if(f.m=='int'){var on=true;flT=setInterval(function(){on=!on;FLpaint(on)},500/f.hz)}
+ $('#flb').innerHTML=FLbarHtml();save();
+}
+function FLgo(k){FLs().c=k;FLopen()}
+function FLopen(){
+ flOn=true;var o=$('#flo');o.style.display='block';$('#flb').style.display='flex';FLrun();
+ try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){flLock=l}).catch(function(){})}catch(e){}
+ try{if(o.requestFullscreen)o.requestFullscreen().catch(function(){})}catch(e){}
+}
+function FLclose(){
+ flOn=false;clearInterval(flT);flT=null;$('#flo').style.display='none';
+ try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
+ try{if(flLock){flLock.release();flLock=null}}catch(e){}
+}
+function FLtap(){var b=$('#flb');b.style.display=b.style.display=='none'?'flex':'none'}
+function FLc(k){FLs().c=k;FLrun()}
+function FLtm(){var f=FLs();f.m=f.m=='fijo'?'int':'fijo';FLrun()}
+function FLhz(){var f=FLs();f.hz=f.hz>=3?1:f.hz+1;FLrun()}
+function FLm(v){FLs().m=v;save()}
+function FLh(v){FLs().hz=Math.min(3,Math.max(1,parseInt(v,10)||2));save()}
+document.addEventListener('keydown',function(e){if(e.key=='Escape'&&flOn){FLclose();R()}});
+var BKp=null,BKmsg='',BKtxt=false,BKd=null;
+try{if(typeof window!=='undefined'&&window.claude&&window.claude.use){window.claude.use('downloads').then(function(d){BKd=d;if(S.tab=='bk')R()}).catch(function(){})}}catch(e){}
+function BKdata(){return JSON.stringify({app:'herramientas-bolo',version:1,exportado:new Date().toISOString(),datos:S},null,1)}
+function BKpl(n,a,b){return n+' '+(n==1?a:b)}
+function BKresumen(o){
+ var d=o.datos||{},nl=d.lib?Object.keys(d.lib).length:0;
+ return BKpl((d.fx||[]).length,'equipo','equipos')+' en la biblioteca, '+nl+' con consumo y peso, '+BKpl(((d.pz&&d.pz.z)||[]).length,'zona','zonas')+' de patch y '+BKpl((d.lines||[]).length,'línea','líneas')+' de cargas'+(o.exportado?', guardada el '+new Date(o.exportado).toLocaleDateString('es-ES'):'');
+}
+function BKparse(t){
+ var o;
+ try{o=JSON.parse(t)}catch(e){BKp=null;BKmsg='El texto no es una copia válida: no se puede leer.';R();return}
+ if(!o||o.app!=='herramientas-bolo'||!o.datos||typeof o.datos!=='object'||!Array.isArray(o.datos.fx)){BKp=null;BKmsg='Este archivo no es una copia de esta app.';R();return}
+ BKp=o;BKmsg='Copia leída: '+BKresumen(o)+'.';R();
+}
+function BKfile(inp){
+ var f=inp.files&&inp.files[0];if(!f)return;
+ if(f.size>5000000){BKp=null;BKmsg='El archivo es demasiado grande para ser una copia.';R();return}
+ var r=new FileReader();
+ r.onload=function(){BKparse(String(r.result))};
+ r.onerror=function(){BKp=null;BKmsg='No se pudo leer el archivo.';R()};
+ r.readAsText(f);
+}
+function BKpaste(){BKparse($('#bkin').value)}
+function BKcancel(){BKp=null;BKmsg='';R()}
+function BKreload(){
+ window.noSave=true;BKp=null;BKmsg='Copia aplicada. Recargando…';R();
+ setTimeout(function(){try{location.reload()}catch(e){}},300);
+ setTimeout(function(){BKmsg='Copia aplicada. Si la app no se ha recargado sola, ciérrala y ábrela de nuevo.';R()},2500);
+}
+function BKapply(){
+ if(!BKp)return;
+ try{
+  localStorage.setItem('bolo_prev',JSON.stringify(S));
+  localStorage.setItem('bolo',JSON.stringify(BKp.datos));
+ }catch(e){BKmsg='No se pudo guardar la copia en este dispositivo.';R();return}
+ BKreload();
+}
+function BKundo(){
+ try{
+  var p=localStorage.getItem('bolo_prev');if(!p)return;
+  localStorage.setItem('bolo_prev',JSON.stringify(S));
+  localStorage.setItem('bolo',p);
+ }catch(e){BKmsg='No se pudieron recuperar los datos anteriores.';R();return}
+ BKreload();
+}
+function BKsave(){
+ if(!BKd){
+  try{var bl=new Blob([BKdata()],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='copia-lighting-tech-multitool-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);S.bk=new Date().toISOString();BKmsg='Copia enviada a descargas.';save();R()}
+  catch(e){BKmsg='No se pudo guardar el archivo. Copia el texto de abajo.';BKtxt=true;R()}
+  return}
+ var n=new Date().toISOString().slice(0,10);
+ BKd.save({filename:'copia-lighting-tech-multitool-'+n+'.json',data:BKdata()}).then(function(){
+  S.bk=new Date().toISOString();BKmsg='Copia guardada.';save();R();
+ }).catch(function(e){
+  var c=e&&e.code;
+  if(c=='declined')BKmsg='Guardado cancelado.';
+  else if(c=='host_unavailable'||c=='unavailable'){BKmsg='Esta aplicación no puede guardar archivos. Copia el texto de abajo y pégalo en una nota.';BKtxt=true}
+  else BKmsg='No se pudo guardar el archivo ('+(c||'error')+').';
+  R();
+ });
+}
+function vBk(){
+ var f=S.bk?new Date(S.bk).toLocaleDateString('es-ES'):null,prev=false;
+ try{prev=!!localStorage.getItem('bolo_prev')}catch(e){}
+ var h=BKmsg?'<div class="card"><b>'+esc(BKmsg)+'</b></div>':'';
+ h+='<div class="card"><h2>Copia de seguridad</h2><p class="note" style="margin-top:0">'+(f?'Última copia guardada: '+f+'.':'Todavía no has guardado ninguna copia.')+' Incluye la biblioteca de equipos, el patch, las cargas y los ajustes.</p>';
+ h+='<button class="big" onclick="BKsave()">Guardar copia en un archivo</button>';
+ h+='<details'+(BKtxt?' open':'')+' ontoggle="BKtxt=this.open"><summary>Ver la copia como texto</summary><textarea readonly rows="6" style="margin-top:8px">'+esc(BKdata())+'</textarea></details></div>';
+ h+='<div class="card"><h2>Recuperar una copia</h2><label>Archivo de copia<input type="file" accept=".json,application/json" onchange="BKfile(this)"></label>'+
+ '<details style="margin-top:10px"><summary>O pegar el texto de la copia</summary><textarea id="bkin" rows="5" placeholder="Pega aquí el texto de la copia"></textarea><button style="margin-top:8px" onclick="BKpaste()">Leer copia</button></details>';
+ if(BKp)h+='<div class="pos" style="margin-top:10px"><b>Se sustituirá todo lo que tienes ahora por esta copia.</b><div class="note">'+esc(BKresumen(BKp))+'.</div><div class="row" style="margin-top:8px"><button onclick="BKapply()" style="flex:2">Sustituir mis datos</button><button class="x" onclick="BKcancel()">Cancelar</button></div></div>';
+ if(prev)h+='<button style="margin-top:10px;width:100%" onclick="BKundo()">Volver a los datos anteriores a la última importación</button>';
+ return h+'</div>';
+}
+function calc(){
+ var ph={1:0,2:0,3:0};
+ S.lines.forEach(function(l){l.W=0;l.pos.forEach(function(p){p.q=0;p.m=0;p.w=0;p.items.forEach(function(x){p.q+=x.q;p.m+=x.k*x.q;p.w+=x.w*x.q});l.W+=p.w});l.A=l.W/S.v;ph[l.ph]+=l.A});
+ return ph;
+}
+function G(k,v){v=num(v,S[k]);if(v>0)S[k]=v;R()}
+function AL(){S.lines.push({name:'Línea '+(S.lines.length+1),type:'vara',ph:1,pos:[mk('vara')]});R()}
+function DL(i){S.lines.splice(i,1);R()}
+function L(i,k,v){S.lines[i][k]=v;R()}
+function LT(i,v){var l=S.lines[i];l.type=v;l.pos.forEach(function(p){Object.assign(p,PRE[v][0])});R()}
+function AP(i){var l=S.lines[i];l.pos.push(mk(l.type));R()}
+function DP(i,j){var l=S.lines[i];l.pos.splice(j,1);if(!l.pos.length)l.pos.push(mk(l.type));R()}
+function PS(i,j,v){var l=S.lines[i];Object.assign(l.pos[j],PRE[l.type].filter(function(x){return x.t==v})[0]);R()}
+function P(i,j,k,v){S.lines[i].pos[j][k]=v===''?'':num(v,'');R()}
+function FL(i,j){var id=i+'_'+j,n=$('#n'+id).value,e=S.lib[n],L=DLAMP[n],sel=$('#l'+id);if(e){$('#w'+id).value=e.w;$('#k'+id).value=e.k}if(L){sel.innerHTML='<option value="">Lámpara…</option>'+L.map(function(x){return'<option value="'+x[1]+'">'+esc(x[0])+'</option>'}).join('');sel.style.display=''}else{sel.style.display='none';sel.innerHTML=''}}
+function LS(i,j){var id=i+'_'+j,v=$('#l'+id).value;if(v)$('#w'+id).value=v}
+function AI(i,j){
+ var id=i+'_'+j,n=$('#n'+id).value.trim(),w=num($('#w'+id).value,0),k=num($('#k'+id).value,0),q=Math.max(1,Math.floor(num($('#q'+id).value,1)));
+ if(!n)return;var ls=$('#l'+id);if(ls&&ls.style.display!='none'&&ls.value)n+=' · '+ls.options[ls.selectedIndex].text;
+ S.lib[n]={w:w,k:k};S.lines[i].pos[j].items.push({n:n,w:w,k:k,q:q});R();
+}
+function DI(i,j,k){S.lines[i].pos[j].items.splice(k,1);R()}
+function vLoad(){
+ var ph=calc(),vals=[ph[1],ph[2],ph[3]],mx=Math.max.apply(null,vals),mn=Math.min.apply(null,vals);
+ var h='<div class="card"><div class="row"><label>Tensión (V)<input type="number" value="'+S.v+'" onchange="G(\'v\',this.value)"></label>'+
+ '<label>Máximo por línea (A)<input type="number" value="'+S.amax+'" onchange="G(\'amax\',this.value)"></label></div>'+
+ '<div class="ph">'+[1,2,3].map(function(i){return'<div><small>Fase L'+i+'</small><b>'+ph[i].toFixed(1)+' A</b></div>'}).join('')+'</div>'+
+ '<small>Diferencia entre fases: '+(mx-mn).toFixed(1)+' A</small></div>';
+ S.lines.forEach(function(l,i){
+  h+='<div class="card"><div class="row"><label>Línea<input value="'+esc(l.name)+'" onchange="L('+i+',\'name\',this.value)"></label>'+
+  '<label>Tipo<select onchange="LT('+i+',this.value)">'+Object.keys(TN).map(function(t){return'<option value="'+t+'"'+(t==l.type?' selected':'')+'>'+TN[t]+'</option>'}).join('')+'</select></label>'+
+  '<label>Fase<select onchange="L('+i+',\'ph\',+this.value)">'+[1,2,3].map(function(f){return'<option value="'+f+'"'+(f==l.ph?' selected':'')+'>L'+f+'</option>'}).join('')+'</select></label></div>';
+  l.pos.forEach(function(p,j){
+   var id=i+'_'+j,fl='';
+   if(p.kg!==''&&p.m>p.kg)fl+='<span class="bad">⚠ EXCEDE PESO</span>';
+   if(p.nd!==''&&p.q>p.nd)fl+='<span class="bad">⚠ EXCEDE APARATOS</span>';
+   h+='<div class="pos"><div class="row"><label>Soporte<select onchange="PS('+i+','+j+',this.value)">'+PRE[l.type].map(function(x){return'<option'+(x.t==p.t?' selected':'')+'>'+x.t+'</option>'}).join('')+'</select></label>'+
+   '<label>Peso máx. (kg)<input type="number" value="'+p.kg+'" placeholder="sin límite" onchange="P('+i+','+j+',\'kg\',this.value)"></label>'+
+   '<label>Aparatos máx.<input type="number" value="'+p.nd+'" placeholder="sin límite" onchange="P('+i+','+j+',\'nd\',this.value)"></label>'+
+   '<button class="x" onclick="DP('+i+','+j+')">Quitar</button></div>';
+   p.items.forEach(function(x,k){h+='<div class="it"><span>'+x.q+'× '+esc(x.n)+' · '+x.w+' W · '+x.k+' kg</span><button onclick="DI('+i+','+j+','+k+')">×</button></div>'});
+   h+='<div class="row" style="margin-top:8px"><input id="n'+id+'" list="lib" placeholder="Equipo" style="flex:2;min-width:120px" onchange="FL('+i+','+j+')">'+'<select id="l'+id+'" style="display:none;flex:1;min-width:110px" onchange="LS('+i+','+j+')"></select>'+
+   '<input id="w'+id+'" type="number" placeholder="W" style="flex:1;min-width:70px"><input id="k'+id+'" type="number" placeholder="kg" style="flex:1;min-width:70px">'+
+   '<input id="q'+id+'" type="number" value="1" style="width:64px"><button onclick="AI('+i+','+j+')">Añadir</button></div>'+
+   '<div class="st">'+p.q+' aparatos · '+p.m.toFixed(1)+' kg · '+p.w+' W'+fl+'</div></div>';
+  });
+  h+='<div class="row"><button onclick="AP('+i+')">Añadir posición</button><button class="x" onclick="DL('+i+')">Borrar línea</button></div>'+
+  '<div class="tot">'+l.W+' W · '+l.A.toFixed(1)+' A'+(l.A>S.amax?'<span class="bad">⚠ EXCEDE AMPERIOS</span>':'')+'</div></div>';
+ });
+ return h+'<button class="big" onclick="AL()">Añadir línea</button>'+
+ '<p class="note">Ayuda de cálculo, no sustituye al responsable. Eléctrico: supone monofásico, cos φ = 1 y sin corriente de arranque. Peso: solo suma los equipos introducidos, sin cables ni accesorios. Los límites de los trípodes (30 kg) vienen de la ficha de la tienda y son editables: verificar con la etiqueta o el manual.</p>';
+}
+R();
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+</script>
+</body>
+</html>
