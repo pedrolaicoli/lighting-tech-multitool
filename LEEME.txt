@@ -20,8 +20,8 @@ Mantén los seis archivos juntos, en la misma carpeta.
 4) ACTUALIZARLA
    Cambia los archivos en el alojamiento (en GitHub: Add file > Upload files, y confirma). La app
    instalada los coge sola la siguiente vez que abra con conexión, y la versión nueva se ve al
-   abrirla una segunda vez. Esta versión lleva el número ltm-v18 en sw.js; en la próxima, sube también
-   ese número (por ejemplo ltm-v19).
+   abrirla una segunda vez. Esta versión lleva el número ltm-v19 en sw.js; en la próxima, sube también
+   ese número (por ejemplo ltm-v20).
 
 5) TUS DATOS
    Los datos se guardan en el propio dispositivo. Para pasarlos de otra versión de la app o a otro
