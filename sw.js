@@ -1,4 +1,4 @@
-var V='ltm-v24',FILES=['./','index.html','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
+var V='ltm-v25',FILES=['./','index.html','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
 self.addEventListener('install',function(e){
  e.waitUntil(caches.open(V).then(function(c){return Promise.all(FILES.map(function(f){return fetch(f,{cache:'reload'}).then(function(r){if(r&&r.ok)return c.put(f,r)}).catch(function(){})}))}).then(function(){return self.skipWaiting()}));
 });

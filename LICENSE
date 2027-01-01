@@ -38,6 +38,9 @@ Copyright (c) 2026-2027 Pedro Laíño Colinas. Todos los derechos reservados.
 5. THIRD PARTIES
    - PDF files are read with pdf.js, by Mozilla and contributors, under the Apache
      License 2.0. It is downloaded from cdnjs.cloudflare.com when it is needed.
+   - The fixture data in "Find fixtures" comes from Open Fixture Library
+     (https://open-fixture-library.org), under the MIT License, whose full text is at
+     the end of this file. This licence does not restrict that data.
    - Product names and trademarks, such as Prolights, ChamSys, MagicQ, ETC, Showtec
      and beamZ, belong to their owners. They are used only to identify equipment and
      compatible files. This project is not affiliated with or endorsed by them.
@@ -83,6 +86,9 @@ Copyright (c) 2026-2027 Pedro Laíño Colinas. Todos los derechos reservados.
 5. TERCEROS
    - Los PDF se leen con pdf.js, de Mozilla y colaboradores, con licencia Apache 2.0.
      Se descarga de cdnjs.cloudflare.com cuando hace falta.
+   - Los datos de «Buscar equipos» vienen de Open Fixture Library
+     (https://open-fixture-library.org), con licencia MIT. Su texto completo está al
+     final de este archivo. Esta licencia no restringe esos datos.
    - Los nombres de productos y las marcas, como Prolights, ChamSys, MagicQ, ETC, Showtec
      y beamZ, son de sus propietarios. Se usan solo para identificar equipos y archivos
      compatibles. Este proyecto no está vinculado a ellos ni cuenta con su respaldo.
@@ -95,3 +101,28 @@ Copyright (c) 2026-2027 Pedro Laíño Colinas. Todos los derechos reservados.
 
    Para pedir permisos, abre una incidencia en:
    https://github.com/pedrolaicoli/lighting-tech-multitool/issues
+
+
+=== OPEN FIXTURE LIBRARY ===
+
+MIT License
+
+Copyright (c) 2017 Florian & Felix Edelmann
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
