@@ -80,4 +80,12 @@ Todo se guarda en tu dispositivo: no hay cuentas ni servidor. Los planos se leen
 
 ---
 
-Product names and trademarks belong to their owners. This project is not affiliated with them. / Los nombres de productos y las marcas son de sus propietarios. Este proyecto no está vinculado a ellos.
+## Licence / Licencia
+
+© 2026-2027 Pedro Laíño Colinas. All rights reserved. / Todos los derechos reservados.
+
+**English:** the app is free to use, including for work. Copying, modifying, distributing or selling it requires written permission from the author. Its figures are for guidance: a qualified person must check every installation. See [LICENSE](LICENSE). To ask for permission, [open an issue](https://github.com/pedrolaicoli/lighting-tech-multitool/issues).
+
+**Castellano:** la app es gratuita, también para trabajar. Para copiarla, modificarla, distribuirla o venderla hace falta permiso escrito del autor. Sus cálculos son orientativos: una persona cualificada debe revisar cada montaje. Consulta [LICENSE](LICENSE). Para pedir permiso, [abre una incidencia](https://github.com/pedrolaicoli/lighting-tech-multitool/issues).
+
+PDF reading uses [pdf.js](https://mozilla.github.io/pdf.js/) (Apache License 2.0). Product names and trademarks belong to their owners; this project is not affiliated with them. / La lectura de PDF usa [pdf.js](https://mozilla.github.io/pdf.js/) (licencia Apache 2.0). Los nombres de productos y las marcas son de sus propietarios; este proyecto no está vinculado a ellos.
