@@ -64,6 +64,7 @@ nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .tg{flex-direction:column;justify-content:center;gap:1px;min-width:0;padding:0;font-size:13px}.tg i{transform:scale(.8);margin:-2px 0}
 @media(min-width:700px){nav{grid-template-columns:repeat(7,minmax(0,1fr)) auto}.tg{flex-direction:row;gap:8px;font-size:inherit}.tg i{transform:none;margin:0}}
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+#pgp{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.78)}.pgp{width:100%;max-width:330px;max-height:86vh;display:flex;flex-direction:column;gap:8px;padding:16px;background:var(--card);border:2px solid var(--ac);border-radius:12px;color:var(--fg)}.pgp small{color:var(--mut);overflow-wrap:anywhere}#pgpl{overflow:auto;min-height:150px}#pgpl div{display:flex;gap:10px;padding:2px 0;line-height:1.35}#pgpl span{width:1em;color:var(--ac)}#pgpl b{margin-left:auto}#pgpl .ok{color:var(--mut)}#pgpl .ya{color:var(--fg);font-weight:700;animation:pgp 1s ease-in-out infinite alternate}@keyframes pgp{to{opacity:.45}}@media (prefers-reduced-motion:reduce){#pgpl .ya{animation:none}}
 #und{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;display:none;gap:8px;align-items:center;max-width:736px;margin:0 auto;padding:8px 8px 8px 14px;background:var(--card);border:2px solid var(--ac);border-radius:10px}
 #und span{flex:1;min-width:0}
 #vsbox{position:relative;height:52vh;min-height:300px;margin-top:8px;border:2px solid var(--ln);border-radius:8px;overflow:hidden;background:#000}
@@ -103,6 +104,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 <div id="st"></div>
 <div id="app"></div>
 <div id="und" role="status"></div>
+<div id="pgp"></div>
 <datalist id="lib"></datalist>
 <div id="flo" onclick="FLtap()"><div id="flb" onclick="event.stopPropagation()"></div></div>
 <script>
@@ -552,7 +554,7 @@ function FLtm(){var f=FLs();f.m=f.m=='fijo'?'int':'fijo';FLrun()}
 function FLhz(){var f=FLs();f.hz=f.hz>=3?1:f.hz+1;FLrun()}
 function FLm(v){FLs().m=v;save()}
 function FLh(v){FLs().hz=Math.min(3,Math.max(1,parseInt(v,10)||2));save()}
-document.addEventListener('keydown',function(e){if(e.key=='Escape'&&flOn){FLclose();R()}});
+document.addEventListener('keydown',function(e){if(e.key=='Escape'&&PGcan&&PGl.length&&$('#pgpx')){PGstop();return}if(e.key=='Escape'&&flOn){FLclose();R()}});
 var BKp=null,BKmsg='',BKtxt=false,BKd=null;
 try{if(typeof window!=='undefined'&&window.claude&&window.claude.use){window.claude.use('downloads').then(function(d){BKd=d;if(S.tab=='bk')R()}).catch(function(){})}}catch(e){}
 function BKdata(ni){
@@ -625,7 +627,7 @@ function BKsave(){
  });
 }
 /* ---- compartir evento y biblioteca ---- */
-var SHmsg='',SHp=null,SHow=false,APPV='ltm-v22',NEWV=false,SHcan=false;
+var SHmsg='',SHp=null,SHow=false,APPV='ltm-v23',NEWV=false,SHcan=false;
 try{SHcan=typeof navigator!=='undefined'&&typeof navigator.canShare=='function'&&typeof File=='function'&&navigator.canShare({files:[new File(['x'],'a.json',{type:'application/json'})]})}catch(e){SHcan=false}
 function SHname(k){var d=new Date().toISOString().slice(0,10);if(k=='lib')return'biblioteca-equipos-'+d+'.json';var n=String(S.bolos[S.cur].n||(EN?'show':'evento')).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||(EN?'show':'evento');return(EN?'show-':'evento-')+n+'-'+d+'.json'}
 function SHclone(o){return JSON.parse(JSON.stringify(o))}
@@ -718,7 +720,7 @@ function vSh(){
   h+='<div class="pos" style="margin-top:10px"><b>'+esc(SHp.res)+'</b>';
   if(SHp.tipo=='lib'&&SHp.dif)h+='<label style="flex-direction:row;align-items:center;margin-top:8px;font-size:calc(16px*var(--z));color:var(--fg)"><input type="checkbox" style="width:24px;min-height:24px"'+(SHow?' checked':'')+(' onchange="SHow=this.checked;R()"> '+(EN?'Use the file\'s power and weight for those':'Usar el consumo y peso del archivo en esos')+' ')+SHp.dif+(' '+(EN?'fixtures':'equipos')+'</label>');
   if(SHp.tipo=='mq')h+=vMQ();if(SHp.tipo=='pg')h+=vPG();
-  h+='<div class="row" style="margin-top:8px"><button onclick="SHapply()" style="flex:2">'+(SHp.tipo=='lib'?(EN?'Add to my library':'Añadir a mi biblioteca'):SHp.tipo=='pg'&&SHp.cur?(EN?'Add to the show':'Añadir al evento'):(EN?'Add as a new show':'Añadir como evento nuevo'))+('</button><button class="x" onclick="SHcancel()">'+(EN?'Cancel':'Cancelar')+'</button></div></div>');
+  h+='<div class="row" style="margin-top:8px"><button onclick="SHgo()" style="flex:2">'+(SHp.tipo=='lib'?(EN?'Add to my library':'Añadir a mi biblioteca'):SHp.tipo=='pg'&&SHp.cur?(EN?'Add to the show':'Añadir al evento'):(EN?'Add as a new show':'Añadir como evento nuevo'))+('</button><button class="x" onclick="SHcancel()">'+(EN?'Cancel':'Cancelar')+'</button></div></div>');
  }
  return h+'</div>';
 }
@@ -2341,7 +2343,7 @@ var TUC;function LGk9(){TUC=[
  c:[(EN?'Your other shows do not change, and neither does the MagicQ file.':'Tus otros eventos no cambian y el archivo del show tampoco.'),(EN?'The MagicQ addresses are kept. If you would rather have the app assign them, press «Assign again» in Patch.':'Las direcciones del show se respetan. Si prefieres que las reparta la app, pulsa «Repartir de nuevo» en Patch.')],
  g:[[(EN?'Go to import':'Ir a importar'),'bk',(EN?'Share with colleagues':'Compartir con compañeros')]]},
 {k:'plano',t:(EN?'Start from the PDF plans':'Empezar desde los planos en PDF'),d:(EN?'The app reads the scale, key and drawings on the plans, and builds the patch, the power distribution, the Plot and the Visualiser.':'La app lee la escala, la leyenda y los dibujos de los planos, y monta el patch, la corriente, el Plot y el Visor.'),
- s:[(EN?'In the «Show:» panel, choose the PDFs in «Upload plan (PDF)». You can pick several at once: you review them one by one.':'En la ficha «Evento:», elige los PDF en «Subir plano (PDF)». Puedes marcar varios a la vez: se revisan de uno en uno.'),(EN?'Check «Show details». Anything you have already written stays as it is.':'Repasa «Datos del evento». Lo que ya hayas escrito no se cambia.'),(EN?'Check «Real width of the sheet (m)». It comes from the scale drawn on the plan; if there is none, enter it yourself.':'Comprueba «Ancho real de la hoja (m)». Sale de la escala dibujada en el plano; si no la trae, escríbelo tú.'),(EN?'For each group of fixtures, set «Which fixture it is», its mode and its «Position».':'En cada grupo de focos, di «Qué foco es», su modo y su «Colocación».'),(EN?'If the same symbol stands for two models, press «There is another model» and tap the ones of the second model on the plan.':'Si el mismo símbolo vale para dos modelos, pulsa «Hay otro modelo» y toca en el plano los que sean del segundo.'),(EN?'In «Unidentified items», say what each piece marked with «?» is. In «New for your library», leave ticked the ones you want to save.':'En «Elementos sin identificar», di qué es cada pieza marcada con «?». En «Nuevos para tu biblioteca», deja marcados los que quieras guardar.'),(EN?'Untick any objects you do not want, check the heights and press «Add to the show».':'Desmarca los objetos que no quieras, revisa las alturas y pulsa «Añadir al evento».')],
+ s:[(EN?'In the «Show:» panel, choose the PDFs in «Upload plan (PDF)». You can pick several at once: you review them one by one.':'En la ficha «Evento:», elige los PDF en «Subir plano (PDF)». Puedes marcar varios a la vez: se revisan de uno en uno.'),(EN?'A window tells you what it is doing and how much it finds. If you chose the wrong plan, press «Cancel».':'Una ventana te va diciendo qué hace y cuánto encuentra. Si te equivocas de plano, pulsa «Cancelar».'),(EN?'Check «Show details». Anything you have already written stays as it is.':'Repasa «Datos del evento». Lo que ya hayas escrito no se cambia.'),(EN?'Check «Real width of the sheet (m)». It comes from the scale drawn on the plan; if there is none, enter it yourself.':'Comprueba «Ancho real de la hoja (m)». Sale de la escala dibujada en el plano; si no la trae, escríbelo tú.'),(EN?'For each group of fixtures, set «Which fixture it is», its mode and its «Position».':'En cada grupo de focos, di «Qué foco es», su modo y su «Colocación».'),(EN?'If the same symbol stands for two models, press «There is another model» and tap the ones of the second model on the plan.':'Si el mismo símbolo vale para dos modelos, pulsa «Hay otro modelo» y toca en el plano los que sean del segundo.'),(EN?'In «Unidentified items», say what each piece marked with «?» is. In «New for your library», leave ticked the ones you want to save.':'En «Elementos sin identificar», di qué es cada pieza marcada con «?». En «Nuevos para tu biblioteca», deja marcados los que quieras guardar.'),(EN?'Untick any objects you do not want, check the heights and press «Add to the show».':'Desmarca los objetos que no quieras, revisa las alturas y pulsa «Añadir al evento».')],
  c:[(EN?'The app remembers what it learns: items, symbols, key colours and which fixture you chose. You can see and delete items and symbols in Data, under «Learned from your plans».':'La app recuerda lo que aprende: elementos, símbolos, colores de la leyenda y qué foco elegiste. Lo ves y lo borras en Datos, en «Aprendido de tus planos».'),(EN?'Plans of the same venue line up automatically, even at different scales. Items that appear on more than one plan are not duplicated.':'Los planos del mismo sitio encajan solos, aunque vayan a otra escala. Lo que se repite de un plano a otro no se duplica.'),(EN?'The electrical plan gives the supplies, distros and cable runs with their lengths. The lighting plan also gives the trusses. Striped strips come in as cable ramps.':'Del plano eléctrico salen las tomas, los cuadros y las tiradas con sus metros. Del de iluminación, también los truss. Las tiras de rayas entran como pasacables.'),(EN?'It must be a PDF exported from the drawing program. A photo or a scan cannot be read.':'Tiene que ser un PDF exportado del programa de dibujo. Una foto o un escaneo no se puede interpretar.'),(EN?'It finds the fixtures by the lighting colour in the key. If there is no key, it uses the one from another plan of the show, or the usual colours.':'Busca los focos por el color de iluminación de la leyenda. Si no hay leyenda, usa la de otro plano del evento o los colores habituales.'),(EN?'The plan is opened on your device and is not sent anywhere.':'El plano se abre en tu dispositivo y no se envía a ningún sitio.'),(EN?'In the Visualiser you can remove the drawing from the floor with «Plan on the floor», under «Layers».':'En el Visor puedes quitar el dibujo del suelo con «Plano en el suelo», en «Capas».')],
  g:[[(EN?'Choose the plan':'Elegir el plano'),'dip',(EN?'Show:':'Evento:')]]},
 {k:'datos',t:(EN?'Data: backups and sharing':'Datos: copias y compartir'),d:(EN?'Everything is saved only on this device. If you lose it or clear the browser, all you have left is the backup you made.':'Todo se guarda solo en este dispositivo. Si lo pierdes o borras el navegador, solo te queda la copia que hayas hecho.'),
@@ -2572,7 +2574,12 @@ function PGscale(D){
  return B;
 }
 // interpreta las figuras: K = puntos por metro. Todo sale en metros desde la esquina del plano
-function PGana(D,K,co){
+// el análisis va por tramos: cada «yield» dice qué empieza y cuánto encontró el tramo anterior
+function PGall(g){for(;;){var r=g.next();if(r.done)return r.value}}
+function PGana(D,K,co){return PGall(PGanaG(D,K,co))}
+function* PGanaG(D,K,co){
+ var nn=0;function cn(){var d=R.obj.length-nn;nn=R.obj.length;return d}
+ yield [(EN?'Finding key':'Buscando leyenda')];
  var col={},sw=[],R={luz:[],obj:[],no:[],W:D.W/K,H:D.H/K},T=D.t,ps=D.p.filter(function(p){return p.c&&p.b[2]-p.b[0]+p.b[3]-p.b[1]>.1});
  // leyenda: cuadradito de color justo a la izquierda de la palabra
  T.forEach(function(t){
@@ -2585,6 +2592,7 @@ function PGana(D,K,co){
  });
  // una sola palabra suelta («ESCENARIO») no es una leyenda
  var kc={};Object.keys(col).forEach(function(c){kc[col[c]]=1});R.ley=Object.keys(kc).length>1;
+ yield [(EN?'Reading power':'Leyendo corriente'),Object.keys(kc).length];
  R.el=PGelec(D,K);
  if(!R.ley){sw=[];col=R.el?{}:co||APcol()}
  R.co=R.ley?col:null;
@@ -2594,6 +2602,7 @@ function PGana(D,K,co){
  function near(z,re,d){var B=null;T.forEach(function(t){var m=re.exec(t.s);if(!m)return;var q=Math.hypot(t.x/K-z.x,t.y/K-z.y)-Math.max(z.w,t.w/K)/2;if(q<d&&(!B||q<B.d))B={d:q,m:m,t:t}});return B}
  function dis(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
  function ob(k,n,z,o){o=o||{};R.obj.push(Object.assign({k:k,g:n,x:z.x,y:z.y,r:z.r},o))}
+ yield [(EN?'Finding fixtures':'Buscando focos'),R.el?R.el.n.length:0];
  // focos: círculos y barras; las tiras largas y las hileras de trocitos son cintas o vallas
  var L=pcs(cat('luz')).filter(function(z){return z.w>=.12}),by={};
  L.forEach(function(z){z.ch=!z.red&&L.filter(function(y){return y!=z&&!y.red&&Math.abs(y.w-z.w)<.15&&dis(y,z)<.95}).length});
@@ -2609,12 +2618,15 @@ function PGana(D,K,co){
  // los símbolos detallados (cabezas móviles) se separan por tamaño
  ['c','m','p','b'].forEach(function(t){var G=[];(by[t]||[]).sort(function(a,b){return b.w-a.w}).forEach(function(z){var g=t=='m'&&G.filter(function(g){return Math.abs(g[0].w-z.w)<.07})[0];if(t!='m')g=G[0];if(g)g.push(z);else G.push([z])});
   G.forEach(function(g){R.luz.push({t:t,w:g.reduce(function(a,z){return a+z.w},0)/g.length,l:g.map(function(z){return{x:z.x,y:z.y,r:z.r}})})})});
-  R.tr=PGtruss(D,K);
+  yield [(EN?'Finding truss':'Buscando truss'),R.luz.reduce(function(a,g){return a+g.l.length},0)];
+ R.tr=PGtruss(D,K);
+ yield [(EN?'Finding ramps':'Buscando pasacables'),R.tr.length];
  // pasacables: tira larga con tramos, dos bordes paralelos o hilera de rayas en diagonal
  function pasa(x,y,r,w){ob('pasa',(EN?'Cable ramp':'Pasacables'),{x:x,y:y,r:r},{W:Math.round(w*10)/10,D:.3})}
  var dl=[];R.no.forEach(function(z){if(z.w<1.9||z.fi)return;if(z.h>=.2&&z.h<.5&&z.c.length>=6){pasa(z.x,z.y,z.r,z.w);return}if(z.h<.15){var q=dl.filter(function(q){return Math.abs(q.w-z.w)<.1&&dis(q,z)<.45})[0];if(q)pasa((q.x+z.x)/2,(q.y+z.y)/2,z.r,z.w);else dl.push(z)}});
  var ch=R.no.filter(function(z){return z.fi});
  while(ch.length){var g=[ch.pop()],gi,gj;for(gi=0;gi<g.length;gi++)for(gj=ch.length-1;gj>=0;gj--)if(dis(g[gi],ch[gj])<.95)g.push(ch.splice(gj,1)[0]);if(g.length<5)continue;var go=PGobb(g.map(function(z){return[z.x*K,z.y*K]}));if(go.h/K<.3)pasa(go.x/K,go.y/K,go.r,go.w/K+.5)}
+ yield [(EN?'Finding screens':'Buscando pantallas'),cn()];
  // pantallas
  var M=/(\d+(?:[.,]\d+)?)\s*x\s*(\d+(?:[.,]\d+)?)\s*m?\b/i,f=function(v){return parseFloat(v.replace(',','.'))};
  pcs(cat('vid')).forEach(function(z){
@@ -2625,6 +2637,7 @@ function PGana(D,K,co){
   else if(z.w>=2.4)ob('led',(EN?'LED screen':'Pantalla LED'),z,{W:Math.round(z.w*10)/10,f:1});
   else ob('tv',(EN?'Screen on stand':'Pantalla con pie'),z,{W:Math.round(z.w*100)/100,H:Math.round(z.w*56)/100,f:1});
  });
+ yield [(EN?'Measuring risers':'Midiendo tarimas'),cn()];
  // tarimas (con medida escrita) y moquetas
  pcs(cat('moq')).forEach(function(z){
   if(z.w<1||z.h<.6)return;var B=null,C=PGras(z.c,.15*K).F,q=z.r*Math.PI/180,co=Math.cos(q),si=Math.sin(q);
@@ -2642,19 +2655,23 @@ function PGana(D,K,co){
   var B=null;ps.forEach(function(p){if(p.p.length<4||(p.b[2]-p.b[0])<b*.8*K||(p.b[2]-p.b[0])>(a+b)*K)return;var o=PGobb(p.p),d=Math.hypot(o.x-t.x,o.y-t.y)/K-a/2;if(Math.abs(o.w/K-a)<a*.06&&Math.abs(o.h/K-b)<b*.06&&d<3.5&&(!B||d<B.d))B={d:d,o:o}});
   if(B)ob('tarima',((EN?'Riser':'Tarima')+' ')+a+' × '+b+' m',{x:B.o.x/K,y:B.o.y/K,r:B.o.r},{W:a,D:b,md:1});
  });
+ yield [(EN?'Finding tables':'Buscando mesas'),cn()];
  // atril: el dibujo pequeño más cercano a la palabra
  T.forEach(function(t){
   if(!/^(atril|lectern)\b/i.test(t.s))return;var B=null;ps.forEach(function(p){var w=(p.b[2]-p.b[0])/K,h=(p.b[3]-p.b[1])/K,d=Math.hypot((p.b[0]+p.b[2])/2-t.x,(p.b[1]+p.b[3])/2-t.y)/K;if(Math.max(w,h)<.3||Math.max(w,h)>1||Math.min(w,h)<.2||d>1.6)return;if(!B||d<B.d)B={d:d,x:(p.b[0]+p.b[2])/2/K,y:(p.b[1]+p.b[3])/2/K}});if(B)ob('atril',(EN?'Lecterns':'Atriles'),{x:B.x,y:B.y,r:0});
  });
  // mesas rectangulares
  ps.forEach(function(p){if(!p.f||de(p.c)!='mob'||Math.min.apply(null,PGrgb(p.c))>240||p.p.length<4||p.b[2]-p.b[0]>3*K||p.b[3]-p.b[1]>3*K)return;var o=PGobb(p.p),w=o.w/K,h=o.h/K;if(w<1.3||w>2.7||h<.55||h>1.1||p.a>0&&p.a<o.w*o.h*.45)return;var z={x:o.x/K,y:o.y/K,r:o.r};if(!R.obj.some(function(q){return q.k=='mesa'&&dis(q,z)<.6}))ob('mesa',(EN?'Tables':'Mesas'),z,{W:Math.round(w*10)/10,D:Math.round(h*10)/10,si:0})});
+ yield [(EN?'Finding speakers':'Buscando altavoces'),cn()];
  // sonido
  pcs(cat('son')).forEach(function(z){if(z.w<.22||z.w>1.5||z.h<.12)return;if(z.h>=.33)ob('altavoz',(EN?'Speakers':'Altavoces'),z,{f:1});else ob('cuna',(EN?'Monitors and front fills':'Monitores y front fill'),z,{f:1})});
+ yield [(EN?'Finding scenery':'Buscando decorado'),cn()];
  // paneles de decorado
  pcs(cat('dec')).forEach(function(z){if(z.w>=1.5&&z.h<z.w*.15)ob('bast',(EN?'Scenic flat or photocall':'Panel decorado o photocall'),z,{W:Math.round(z.w*10)/10,f:1})});
  // plantas: manchas verdes con mucho detalle que no están en la leyenda
  var vs={};ps.forEach(function(p){if(!p.f||de(p.c))return;var c=PGrgb(p.c);if(c[1]>c[0]+30&&c[1]>c[2]+20)(vs[p.c]=vs[p.c]||[]).push(p)});
  Object.keys(vs).forEach(function(k){pcs(vs[k]).forEach(function(z){if(z.w>.3&&z.w<1.6&&z.h>z.w*.5&&z.c.length>25)ob('planta',(EN?'Plants':'Plantas'),z,{W:Math.round(z.w*100)/100,D:Math.round(z.w*100)/100})})});
+ yield [(EN?'Counting tables':'Contando mesas'),cn()];
  // mesas redondas: piezas grises repetidas con un círculo grande dentro; lo que sobra son las sillas
  var gs={};ps.forEach(function(p){if(!p.f)return;var c=PGrgb(p.c);if(Math.max(c[0],c[1],c[2])-Math.min(c[0],c[1],c[2])<12&&c[0]>90&&c[0]<250)(gs[p.c]=gs[p.c]||[]).push(p)});
  Object.keys(gs).forEach(function(k){
@@ -2672,6 +2689,7 @@ function PGana(D,K,co){
   });
   if(l.length>2)l.forEach(function(z){ob('mesar',(EN?'Round tables':'Mesas redondas'),z,{W:z.W,D:z.W,si:z.si})});
  });
+ yield [(EN?'Finding drapes':'Buscando cortinas'),cn()];
  // cortinas: zigzag negro con muchísimos trazos por metro
  var bl=ps.filter(function(p){return PGdc(p.c,'#000000')<40&&p.b[2]-p.b[0]<.14*K&&p.b[3]-p.b[1]<.14*K&&p.b[2]-p.b[0]+p.b[3]-p.b[1]>.02*K});
  PGcomp(bl,.035*K).forEach(function(c){
@@ -2689,6 +2707,7 @@ function PGana(D,K,co){
    ob('telon',(EN?'Curtains (pipe & drape)':'Cortinas (pipe & drape)'),{x:B.p[0]+B.u[0]*m-B.u[1]*of,y:B.p[1]+B.u[1]*m+B.u[0]*of,r:Math.atan2(B.u[1],B.u[0])*180/Math.PI},{W:Math.round(w*10)/10});
   }
  });
+ yield [(EN?'Turning objects':'Orientando objetos'),cn()];
  // pantallas, altavoces y decorados miran hacia el centro de lo montado
  var al=[];R.luz.forEach(function(g){al=al.concat(g.l)});R.obj.forEach(function(o){if(o.k=='mesar')al=al.concat([o,o])});
  R.obj.filter(function(o){return o.k=='mesa'}).forEach(function(o){if(R.obj.some(function(m){return m.k=='mesar'&&dis(m,o)<1}))o.q=1});R.obj=R.obj.filter(function(o){return!o.q});R.sg=PGsig(D,K);
@@ -2700,11 +2719,13 @@ function PGana(D,K,co){
    delete o.f}
   o.r=Math.round(((o.r%360)+360)%360*10)/10;if(o.r>180)o.r-=360;
  });
+ yield [(EN?'Reading title':'Leyendo título'),0];
  // título y lugar: los dos textos más grandes de la parte de arriba
  var fe=null;T.forEach(function(t){var m=/(?:^|[^\d])(\d{1,2})[\/.\-](\d{1,2})[\/.\-](20\d\d|\d\d)(?!\d)/.exec(t.s),e;if(!m||+m[1]>31||+m[2]>12||!+m[1]||!+m[2])return;e=/evento|montaje|show|gala|event\b/i.test(t.s);if(!fe||e&&!fe.ev)fe={d:(m[3].length<3?'20':'')+m[3]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2),ev:e}});R.fe=fe;
  R.cli='';T.forEach(function(t){var m=/^(?:cliente|client)\s*[:.\-]?\s*(.{2,60})$/i.exec(t.s);if(m&&!R.cli)R.cli=m[1]});
  var ti=T.filter(function(t){return Math.abs(t.r)<2&&t.y<D.H*.22&&/[a-z]{3}/i.test(t.s)}).sort(function(a,b){return b.h-a.h});
  R.tit=ti[0]?ti[0].s:'';R.lug=ti[1]&&ti[1].h>T.reduce(function(a,t){return a+t.h},0)/T.length?ti[1].s:'';
+ yield [(EN?'Unknown items':'Piezas dudosas')];
  R.un=R.el?[]:PGunk();
  // piezas de color, del tamaño de un objeto, que no son nada de lo anterior
  function PGunk(){
@@ -2824,34 +2845,73 @@ function PGfit(A,B){
 /* abrir, revisar e importar */
 var PGdoc=null;
 var PGcol=[],PGev=false,PGsum=[0,0,0];
-function PGfail(m){PGdoc=null;SHp=null;SHmsg=m;R()}
+// ventana que va diciendo qué se está haciendo
+var PGpk=0,PGl=[],PGtot=1,PGcan=false;
+function PGpop(nm,can){
+ PGl=[];PGcan=can;var u=$('#pgp'),i=PGtot-PGcol.length;if(u){u.style.display='flex';
+ u.innerHTML='<div class="pgp" role="dialog" aria-modal="true" aria-labelledby="pgpt"><b id="pgpt">'+(can?(EN?'Reading plan':'Leyendo plano'):(EN?'Adding plan':'Añadiendo plano'))+(PGev&&PGtot>1?' '+i+' / '+PGtot:'')+'</b><small>'+esc(PLshort(nm||'',34))+'</small><div id="pgpl" role="log" aria-live="polite"></div>'+(can?('<button id="pgpx" onclick="PGstop()">'+(EN?'Cancel':'Cancelar')+'</button>'):'')+'</div>';
+ try{$('#app').inert=true;$('#pgpx').focus()}catch(e){}}
+ return++PGpk;
+}
+function PGst(t,n){
+ if(PGl.length&&n>0)PGl[PGl.length-1].n=n;if(t)PGl.push({t:t});var u=$('#pgpl');if(!u)return;
+ u.innerHTML=PGl.map(function(x,i){var f=!t||i<PGl.length-1;return'<div class="'+(f?'ok':'ya')+'"><span aria-hidden="true">'+(f?'✓':'›')+'</span>'+x.t+(x.n?'<b>'+x.n.toLocaleString(EN?'en-GB':(EN?'en-GB':'es-ES'))+'</b>':'')+'</div>'}).join('');u.scrollTop=1e5;
+}
+function PGwait(){return new Promise(function(r){setTimeout(r,60)})}
+function PGhide(){var u=$('#pgp');if(u){u.style.display='none';u.innerHTML=''}try{$('#app').inert=false}catch(e){}}
+function PGstop(){if(!PGcan)return;PGpk++;PGhide();PGcol=[];PGdoc=null;SHp=null;SHmsg=(EN?'Reading cancelled.':'Lectura cancelada.');R()}
+// hace un tramo, enseña el siguiente y deja respirar a la pantalla entre medias
+function PGsteps(g,k,ok,mal){
+ (function st(){
+  if(k!==PGpk)return;var r;try{r=g.next()}catch(e){PGpk++;PGhide();mal(e);return}
+  if(k!==PGpk)return;
+  if(!r.done){PGst(r.value[0],r.value[1]);setTimeout(st,110);return}
+  PGst((EN?'All done':'Todo listo'));PGst(null);setTimeout(function(){if(k!==PGpk)return;PGhide();ok()},350);
+ })();
+}
+function PGgo(){
+ if(!SHp||!SHp.K||!SHp.A){SHapply();return}
+ var c=SHp.cur||PGemp(S.bolos[S.cur]),n=S.bolos.length,k=PGpop(SHp.nm,false);
+ PGsteps(PGapplyG(),k,PGend,function(){SHp=null;PGdoc=null;PGcol=[];if(c)UNback();else if(S.bolos.length>n){S.bolos.pop();BOsw(Math.min(S.cur,S.bolos.length-1))}SHmsg=(EN?'The plan could not be added. The show is unchanged.':'No se pudo añadir el plano. El evento queda como estaba.');R()});
+}
+function SHgo(){if(SHp&&SHp.tipo=='pg')PGgo();else SHapply()}
+function PGfail(m){PGpk++;PGhide();PGdoc=null;SHp=null;SHmsg=m;R()}
 // desde la tarjeta Evento: uno o varios PDF, que se revisan de uno en uno
 function PGfiles(inp){
  var l=[].slice.call(inp.files||[]);try{inp.value=''}catch(e){}if(!l.length)return;
- var o=l.filter(function(f){return/\.pdf$/i.test(f.name)||f.type=='application/pdf'});PGev=true;S.bo=true;if(!o.length){SHp=null;SHmsg=(EN?'Choose plans in PDF format.':'Elige planos en PDF.');R();return}PGcol=o.slice(1);PGsum=[0,0,0];PGopen(o[0],true);
+ var o=l.filter(function(f){return/\.pdf$/i.test(f.name)||f.type=='application/pdf'});PGev=true;S.bo=true;if(!o.length){SHp=null;SHmsg=(EN?'Choose plans in PDF format.':'Elige planos en PDF.');R();return}PGcol=o.slice(1);PGtot=o.length;PGsum=[0,0,0];PGopen(o[0],true);
 }
 function PGnext(){if(PGcol.length){S.bo=true;PGopen(PGcol.shift(),true);return true}return false}
 function PGskip(){SHcancel();if(!PGnext())PGev=false;R()}
 function PGopen(f,ev){
  PGev=!!ev;SHp=null;PGdoc=null;SHmsg=(EN?'Reading the plan…':'Leyendo el plano…');R();
- f.arrayBuffer().then(function(ab){IMlib(function(L){
+ var k=PGpop(f.name,true);PGst((EN?'Opening file':'Abriendo archivo'));
+ f.arrayBuffer().then(function(ab){if(k!==PGpk)return;PGst((EN?'Loading reader':'Cargando lector'));IMlib(function(L){
+  if(k!==PGpk)return;
   if(!L)return PGfail((EN?'Opening a PDF needs a connection this time (the reader is downloaded). Connect and try again.':'Para abrir un PDF hace falta conexión esta vez (se descarga el lector). Conéctate e inténtalo de nuevo.'));
-  L.getDocument({data:ab}).promise.then(function(d){PGdoc={d:d,L:L,nm:f.name};PGpage(1)}).catch(function(){PGfail((EN?'The PDF could not be read (is it password-protected or damaged?).':'No se pudo leer el PDF (¿tiene contraseña o está dañado?).'))});
- })}).catch(function(){PGfail((EN?'The file could not be read.':'No se pudo leer el archivo.'))});
+  L.getDocument({data:ab}).promise.then(function(d){if(k!==PGpk)return;PGdoc={d:d,L:L,nm:f.name};PGpage(1,k)}).catch(function(){if(k===PGpk)PGfail((EN?'The PDF could not be read (is it password-protected or damaged?).':'No se pudo leer el PDF (¿tiene contraseña o está dañado?).'))});
+ })}).catch(function(){if(k===PGpk)PGfail((EN?'The file could not be read.':'No se pudo leer el archivo.'))});
 }
-function PGpage(n){
+function PGpage(n,k){
  var G=PGdoc;if(!G)return;n=Math.max(1,Math.min(G.d.numPages,Math.floor(num(n,1))));SHp=null;SHmsg=(EN?'Reading the plan…':'Leyendo el plano…');R();
- G.d.getPage(n).then(function(pg){return Promise.all([pg.getOperatorList(),pg.getTextContent()]).then(function(a){
+ if(!k)k=PGpop(G.nm,true);PGst((EN?'Reading drawing':'Leyendo dibujo'));function no(){return k!==PGpk}
+ G.d.getPage(n).then(function(pg){return Promise.all([pg.getOperatorList(),pg.getTextContent()]).then(function(a){if(no())return;PGst((EN?'Sorting shapes':'Ordenando figuras'));return PGwait().then(function(){return a})}).then(function(a){
+  if(no())return;
   var D=PGprims(G.L,pg,a[0],a[1]),v=pg.getViewport({scale:2200/Math.max(D.W,D.H)}),cv=document.createElement('canvas');cv.width=Math.round(v.width);cv.height=Math.round(v.height);
   var cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);
+  PGst((EN?'Drawing plan':'Pintando plano'),D.p.length);
   return pg.render({canvasContext:cx,viewport:v}).promise.then(function(){
+   if(no())return;
    if(D.p.length<20)return PGfail((EN?'This PDF is a photo or a scan: it has no shapes that can be read. You can use it as a background in Plot, under “Background plan”.':'Este PDF es una foto o un escaneo: no trae figuras que se puedan interpretar. Puedes ponerlo de fondo en Plot, en «Plano de fondo».'));
-   PGstart(D,{cv:cv,url:cv.toDataURL('image/jpeg',.7),nm:G.nm,pag:n,np:G.d.numPages});
+   PGst((EN?'Finding scale':'Buscando escala'));
+   PGset(D,{cv:cv,url:cv.toDataURL('image/jpeg',.7),nm:G.nm,pag:n,np:G.d.numPages});
+   var q=SHp;SHp=null;PGsteps((function*(){SHp=q;yield* PGrunG();yield [(EN?'Filling details':'Rellenando datos')];PGdat()})(),k,R,function(){PGfail((EN?'The PDF page could not be read.':'No se pudo leer la página del PDF.'))});
   });
- })}).catch(function(){PGfail((EN?'The PDF page could not be read.':'No se pudo leer la página del PDF.'))});
+ })}).catch(function(){if(!no())PGfail((EN?'The PDF page could not be read.':'No se pudo leer la página del PDF.'))});
 }
-function PGstart(D,o){
- var k=PGscale(D);SHp=Object.assign({tipo:'pg',D:D,K:k&&k.k,de:k&&k.de,tar:.4,tel:3,htr:5,z:1,ox:0,oy:0,cur:PGev,ev:PGev,elon:true},o);SHmsg='';PGrun();PGdat();R();
+function PGstart(D,o){PGset(D,o);PGrun();PGdat();R()}
+function PGset(D,o){
+ var k=PGscale(D);SHp=Object.assign({tipo:'pg',D:D,K:k&&k.k,de:k&&k.de,tar:.4,tel:3,htr:5,z:1,ox:0,oy:0,cur:PGev,ev:PGev,elon:true},o);SHmsg='';
 }
 // equipo y modo que se proponen para cada símbolo
 var PGPRE={c:/astra\s*par\s*7/i,b:/ecl\s*cyc/i,m:/pixie\s*wash/i};
@@ -2868,15 +2928,18 @@ function PGmode(v){
  p[0].split('|').forEach(function(n){if(r<0)r=f.m.findIndex(function(m){return k(m.n)==k(n)&&m.c==p[1]})});
  return r<0?0:r;
 }
-function PGrun(){
+function PGrun(){PGall(PGrunG())}
+function* PGrunG(){
  var p=SHp;if(!p.K){p.res=(EN?'Plan read. The scale is missing: enter the width of the sheet in metres.':'Plano leído. Falta la escala: escribe cuántos metros mide de ancho la hoja.');p.rows=[];p.pt=[];p.ob=[];return}
  var A,by={},P=S.plot,m=P.m,L=p.cur?BGall(P):[],co=null;L.forEach(function(g){if(g.co)co=g.co});
- A=p.A=PGana(p.D,p.K,co);p.fit=null;
+ A=p.A=yield* PGanaG(p.D,p.K,co);p.fit=null;
+ if(p.cur&&!p.man&&L.length)yield [(EN?'Matching plans':'Encajando planos'),A.un.length];
  // encaja este plano con los que ya tiene el evento, por los muros y pilares que comparten
  if(p.cur&&!p.man){
   p.ox=p.oy=0;L.forEach(function(g){if(!g.sg||g.r||!(g.mw>0))return;var old=S.plot.bg,k,z;S.plot.bg=g;k=BGwm()/g.mw;S.plot.bg=old;z=PGfit(g.sg.map(function(q){return[q[0]*k,q[1]*k,(g.x+q[2]*g.w*g.k)/40*m,(g.y+q[3]*g.h*g.k)/40*m]}),A.sg.map(function(q){return[q[0],q[1],q[2]*A.W,q[3]*A.H]}));if(z&&(!p.fit||z.n>p.fit.n))p.fit=z});
-  if(p.fit){var z=p.fit;if(Math.abs(z.s-1)>1e-5){p.K=p.K/z.s;A=p.A=PGana(p.D,p.K,co)}p.ox=z.x;p.oy=z.y}
+  if(p.fit){var z=p.fit;if(Math.abs(z.s-1)>1e-5){yield [(EN?'Adjusting scale':'Ajustando escala')];p.K=p.K/z.s;A=p.A=PGana(p.D,p.K,co)}p.ox=z.x;p.oy=z.y}
  }
+ yield [(EN?'Comparing show':'Comparando evento'),L.length?0:A.un.length];
  p.rows=[];p.pt=[];p.ob=[];p.dn=0;p.up=[];
  function W(q){return{x:q.x+p.ox,y:q.y+p.oy}}
  var F=p.cur?PLfx():[],O=p.cur?PLob():[],TR=p.cur?PLtr():[];
@@ -2897,7 +2960,7 @@ function PGrun(){
  p.el=A.el;if(p.el&&p.cur&&P.e.some(function(e){return e.t=='bd'&&p.el.n.some(function(n){var w=W(n);return Math.hypot(e.x*m-w.x,e.y*m-w.y)<1.5})})){p.dn+=p.el.n.length;p.el=null}
  var no=p.ob.reduce(function(a,o){return a+o.l.length},0),x=[];
  if(p.pt.length)x.push(BKpl(p.pt.length,(EN?'fixture':'foco'),(EN?'fixtures':'focos')));if(p.tr.length)x.push(p.tr.length+' '+'truss');if(no)x.push(BKpl(no,(EN?'object':'objeto'),(EN?'objects':'objetos')));if(p.el)x.push(BKpl(p.el.n.filter(function(n){return n.k=='toma'}).length,(EN?'supply':'toma de corriente'),(EN?'supplies':'tomas de corriente')),BKpl(p.el.n.filter(function(n){return n.k=='cua'}).length,(EN?'distro':'cuadro eléctrico'),(EN?'distros':'cuadros eléctricos')),BKpl(p.el.c.length,(EN?'power line':'línea de corriente'),(EN?'power lines':'líneas de corriente')));
- PGnew();if(p.un.length)x.push(BKpl(p.un.length,(EN?'unidentified item':'elemento sin identificar'),(EN?'unidentified items':'elementos sin identificar')));
+ yield [(EN?'Checking library':'Mirando biblioteca')];PGnew();if(p.un.length)x.push(BKpl(p.un.length,(EN?'unidentified item':'elemento sin identificar'),(EN?'unidentified items':'elementos sin identificar')));
  p.act=0;p.res=((EN?'Plan read:':'Plano leído:')+' ')+(x.length?x.join(', '):(EN?'nothing new to add':'nada nuevo que añadir'))+(p.de?(EN?'. The scale comes from the plan itself.':'. La escala sale del propio plano.'):'.');
 }
 function PGauto(n){return!String(n||'').trim()||/^(evento|show)( \d+)?$/i.test(n)}
@@ -2980,7 +3043,11 @@ function PGelapply(el,ox,oy){
   var j=lib(function(o){return o.a==B.i[0]&&o.p==B.i[1]});if(j<0)j=lib(function(o){return o.p==B.i[1]});if(j>=0)B.from={n:A.id,j:j};
  });
 }
-function PGapply(){
+function PGapply(){PGall(PGapplyG());PGend()}
+// al terminar: siguiente plano de la cola o al Visor
+function PGend(){if(SHp||SHmsg){R();return}if(PGev&&PGnext())return;PGev=false;S.tab='vis';R()}
+function* PGapplyG(){
+ yield [(EN?'Opening show':'Abriendo evento')];
  var p=SHp,b,z,P,C,m,n=0,cur,bad;if(!p.K||!p.A){SHmsg=(EN?'Enter the real width of the sheet first.':'Escribe antes el ancho real de la hoja.');R();return}
  var ls=p.rows.map(function(r,i){return{r:r,l:r.f=='no'?[]:PGord(p.pt.filter(function(q){return q.i==i}))}}).filter(function(x){return x.l.length});
  cur=p.cur||PGemp(S.bolos[S.cur]);
@@ -2988,13 +3055,17 @@ function PGapply(){
  b.n=String(p.nom||b.n);b.l=String(p.lug||'');b.d=/^\d{4}-\d\d-\d\d$/.test(p.fec)?p.fec:'';if(p.cli){b.ds=b.ds||{};b.ds.cl=String(p.cli)}
  P=S.plot;m=P.m;C=p.A.c;z=b.z[b.z.length-1];if(!z){z={n:(EN?'Stage':'Escenario'),g:[]};b.z.push(z)}
  function X(v){return(v+p.ox)/m}function Y(v){return(v+p.oy)/m}
+ yield [(EN?'Placing truss':'Colocando truss')];
  var n0=PLfx().length,o0=PLob().length,tid=p.tr.map(function(t){if(t.off)return'';var e={id:PLid()+'t'+(n++).toString(36),t:'tr',x:X(t.x),y:Y(t.y),n:t.n,L:t.L,r:t.r,h:p.htr};P.e.push(e);return e.id});
+ yield [(EN?'Saving library':'Guardando biblioteca'),p.tr.filter(function(t){return!t.off}).length];
  APsave(ls);
+ yield [(EN?'Placing objects':'Colocando objetos'),p.apn];
  (p.un||[]).forEach(function(u){if(u.k&&u.k!='no')p.ob.push({g:u.n,k:u.k,on:true,pr:1,l:u.l.map(function(q){return Object.assign({W:u.w,D:u.h},q)})})});
  p.ob.forEach(function(o){if(o.on)o.l.forEach(function(q){
   var d=OBK[o.k],c=P.e.filter(function(e){return e.k==o.k}).length,e={id:PLid()+(n++).toString(36),t:'ob',k:o.k,x:X(q.x),y:Y(q.y),n:o.pr?o.g+(o.l.length>1?' '+(o.l.indexOf(q)+1):''):d.n+(c?' '+(c+1):''),r:q.r||0,W:q.W||d.W,H:q.H||(o.k=='tarima'?p.tar:o.k=='telon'||o.k=='bast'?p.tel:d.H),D:q.D||d.D,col:d.c};
   if(q.si!==undefined)e.si=q.si;if(o.k=='led')e.im='color';if(o.k=='tarima'&&q.H)e.col='#1c2f6b';if(o.k=='mesa'&&!q.si)e.col='#d8d8d8';if(o.pr&&q.c)e.col=q.c;P.e.push(e)})});
  (p.up||[]).forEach(function(u){var e=PLel(u.e),q=u.o;if(!e)return;e.x=X(q.x);e.y=Y(q.y);e.r=q.r||0;e.W=q.W||e.W;if(q.k=='tarima'){e.D=q.D||e.D;e.H=q.H||p.tar;e.col=OBK.tarima.c}else if(q.H)e.H=q.H});
+ yield [(EN?'Creating patch':'Creando patch'),PLob().length-o0];
  // los focos de truss miran a la tarima más grande
  var st=PLob().filter(function(e){return e.k=='tarima'&&e.H>.1}).sort(function(a,b){return b.W*b.D-a.W*a.D})[0];
  ls.forEach(function(x){
@@ -3013,19 +3084,20 @@ function PGapply(){
    }else{e.su=0;e.h=2.5;var a=(q.r||0)*Math.PI/180,u=[-Math.sin(a),Math.cos(a)];if(u[0]*(C.x-q.x)+u[1]*(C.y-q.y)<0)u=[-u[0],-u[1]];Object.assign(e,VSangles(e,[0,2.5,0],[u[0]*5,1,u[1]*5]))}
   });
  });
+ if(p.el&&p.elon)yield [(EN?'Connecting power':'Conectando corriente'),PLfx().length-n0];
  if(p.el&&p.elon)PGelapply(p.el,p.ox,p.oy);
+ yield [(EN?'Saving plan':'Guardando plano'),p.el&&p.elon?p.el.n.length:PLfx().length-n0];
  var cv=p.cv,nm=p.nm,mw=p.A.W,sg=p.A.sg,co=p.A.co,ox=p.ox,oy=p.oy,ev=p.ev,apn=p.apn;SHp=null;PGdoc=null;SHmsg='';
  if(cv){
   if(P.bg){P.bgs=P.bgs||[];P.bgs.push(P.bg);P.bg=null}
   IMfinish(cv,nm||(EN?'plan':'plano'),{mw:mw,msg:(EN?'Placed to scale.':'Colocado a escala.')});
   var g=P.bg;if(g){g.x=ox/m*40;g.y=oy/m*40;g.mw=mw;g.sg=sg;if(co)g.co=co;BGfit()}
  }
+ yield [(EN?'Preparing Visualiser':'Preparando Visor')];
  VSsel={};VSob=null;
  var q=VSroom();VScam.x=C.x+ox-q.cx;VScam.z=C.y+oy-q.cz;VScam.d=Math.min(60,Math.max(14,Math.min(q.w,mw)*.6));
  if(!ev)PGsum=[0,0,0];PGsum[0]+=PLfx().length-n0;PGsum[1]+=PLob().length-o0;PGsum[2]+=apn||0;
  VSmsg=(cur?(EN?'Plan added':'Plano añadido'):(EN?'Show created':'Evento creado'))+': '+BKpl(PGsum[0],(EN?'fixture':'foco'),(EN?'fixtures':'focos'))+(EN?' and ':' y ')+BKpl(PGsum[1],(EN?'object':'objeto'),(EN?'objects':'objetos'))+(EN?'. Check models in Patch and heights here.':'. Revisa modelos en Patch y alturas aquí.')+(PGsum[2]?' '+BKpl(PGsum[2],(EN?'new item saved':'elemento nuevo guardado'),(EN?'new items saved':'elementos nuevos guardados'))+(' '+(EN?'in your library.':'en tu biblioteca.')):'');
- if(ev&&PGnext())return;
- PGev=false;S.tab='vis';R();
 }
 /* planos del evento: P.bg es el que se ve y P.bgs los demás */
 function BGall(P){return[P.bg].concat(P.bgs||[]).filter(Boolean).sort(function(a,b){return a.i<b.i?-1:1})}
@@ -3042,7 +3114,7 @@ function vEvp(){
  h+=vBGs()+(l.length>1?('<p class="note" style="margin:6px 0 0">'+(EN?'The selected one is shown as the Plot background and on the Visualiser floor.':'El marcado es el que se ve de fondo en Plot y en el suelo del Visor.')+'</p>'):'');
  h+='<label style="margin-top:8px">'+(l.length?(EN?'Add more plans (PDF)':'Añadir más planos (PDF)'):(EN?'Upload plan (PDF)':'Subir plano (PDF)'))+'<input type="file" multiple accept=".pdf,application/pdf" onchange="PGfiles(this)"></label>';
  if(PGev&&SHmsg)h+='<p class="note" role="status" style="margin:8px 0 0"><b>'+esc(SHmsg)+'</b></p>';
- if(PGev&&SHp&&SHp.tipo=='pg')h+='<div class="pos" style="margin-top:10px"><b>'+esc(PLshort(SHp.nm||'',44))+'</b><br><b>'+esc(SHp.res)+'</b>'+vPG()+'<div class="row" style="margin-top:8px"><button onclick="SHapply()" style="flex:2">'+(SHp.cur?(EN?'Add to the show':'Añadir al evento'):(EN?'Create new show':'Crear evento nuevo'))+'</button><button class="x" onclick="PGskip()">'+(PGcol.length?(EN?'Skip this plan':'Saltar este plano'):(EN?'Cancel':'Cancelar'))+'</button></div>'+(PGcol.length?('<p class="note" style="margin:8px 0 0">'+(EN?'Next:':'Después:')+' ')+PGcol.map(function(f){return esc(PLshort(f.name,38))}).join(', ')+'</p>':'')+'</div>';
+ if(PGev&&SHp&&SHp.tipo=='pg')h+='<div class="pos" style="margin-top:10px"><b>'+esc(PLshort(SHp.nm||'',44))+'</b><br><b>'+esc(SHp.res)+'</b>'+vPG()+'<div class="row" style="margin-top:8px"><button onclick="PGgo()" style="flex:2">'+(SHp.cur?(EN?'Add to the show':'Añadir al evento'):(EN?'Create new show':'Crear evento nuevo'))+'</button><button class="x" onclick="PGskip()">'+(PGcol.length?(EN?'Skip this plan':'Saltar este plano'):(EN?'Cancel':'Cancelar'))+'</button></div>'+(PGcol.length?('<p class="note" style="margin:8px 0 0">'+(EN?'Next:':'Después:')+' ')+PGcol.map(function(f){return esc(PLshort(f.name,38))}).join(', ')+'</p>':'')+'</div>';
  return h;
 }
 /* el plano de fondo del Plot, dibujado en el suelo del Visor */
