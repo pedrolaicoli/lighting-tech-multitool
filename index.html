@@ -59,8 +59,8 @@ textarea{width:100%;box-sizing:border-box;color:var(--fg);background:var(--bg);b
 #flb{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;flex-wrap:wrap;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(0,0,0,.6)}
 
 nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.tg{grid-column:span 2;flex-direction:row;justify-content:center;min-width:0}
-@media(min-width:620px){nav{grid-template-columns:repeat(6,minmax(0,1fr)) auto}.tg{grid-column:auto}}
+.tg{flex-direction:column;justify-content:center;gap:1px;min-width:0;padding:0;font-size:13px}.tg i{transform:scale(.8);margin:-2px 0}
+@media(min-width:620px){nav{grid-template-columns:repeat(7,minmax(0,1fr)) auto}.tg{flex-direction:row;gap:8px;font-size:inherit}.tg i{transform:none;margin:0}}
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
 #und{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;display:none;gap:8px;align-items:center;max-width:736px;margin:0 auto;padding:8px 8px 8px 14px;background:var(--card);border:2px solid var(--ac);border-radius:10px}
 #und span{flex:1;min-width:0}
@@ -70,6 +70,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .vr{flex:1 1 45%}.vr input{padding:0;min-height:38px;accent-color:var(--ac)}.vr b{color:var(--fg)}
 :root[data-theme=red] input[type=color]{opacity:.3}
 .lg{background:#fff;padding:4px;border-radius:6px;line-height:0}.lg img{max-width:110px;max-height:40px}:root[data-theme=red] .lg{background:#c8362b}:root[data-theme=red] .lg img{filter:grayscale(1);mix-blend-mode:multiply}
+.tus{margin:0;padding-left:24px;line-height:1.45}.tus li{margin:0 0 8px}.tus .ui{color:var(--ac)}.tul{min-height:36px;padding:2px 10px;font-size:15px}.tuv{margin-left:auto;color:var(--mut);font-size:14px;font-weight:400;white-space:nowrap}.tuh{outline:4px solid var(--ac);outline-offset:2px}.tud{display:block;width:100%;max-width:420px;margin:0 auto 12px;fill:none;stroke:var(--mut);stroke-width:2}.tud text{fill:var(--fg);stroke:none;font-size:12px;text-anchor:middle}.tud .r{fill:var(--ac);stroke:none}
 .gbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}.gb{padding:3px;min-height:52px;aspect-ratio:1;min-width:0;border-radius:50%;overflow:hidden;font-size:13px}.gb.on{border-color:var(--ac);border-width:3px}.gb img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}:root[data-theme=red] .gb:has(img){background:#ff5a4d}:root[data-theme=red] .gb img{mix-blend-mode:multiply}
 .ck{flex-direction:row;align-items:center;margin-top:6px;font-size:16px;color:var(--fg)}.ck input{width:24px;min-height:24px;flex:none}
 .sw{flex:1;min-width:38px;min-height:44px;padding:0}
@@ -93,6 +94,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 <button class="tb" data-t="vis" onclick="T('vis')">Visor</button>
 <button class="tb" data-t="fl" onclick="T('fl')">Linterna</button>
 <button class="tb" data-t="bk" onclick="T('bk')">Datos</button>
+<button class="tb" data-t="tu" onclick="TUin()">Tutorial</button>
 <label class="tg"><input type="checkbox" id="th" onchange="TH()"><i></i><span>Rojo</span></label>
 </nav>
 <div id="sv" class="card" style="display:none;background:var(--bad-bg);color:var(--bad-fg);font-weight:700">⚠ LOS CAMBIOS NO SE ESTÁN GUARDANDO. El almacenamiento del dispositivo está lleno o bloqueado. Guarda una copia en la pestaña Datos ahora; si hay planos grandes, quítalos para liberar espacio.</div>
@@ -151,7 +153,8 @@ function FIX(o){
  if(o.cv!==undefined){var cv=parseFloat(o.cv);if(!isFinite(cv)||cv<0||cv>99){FIXN++;o.cv=10}}
  ['pcol','ex'].forEach(function(k){if(o[k]!==undefined&&!fo(o[k])){FIXN++;delete o[k]}});
  if(o.theme!==undefined&&o.theme!='red'&&o.theme!='normal'){FIXN++;delete o.theme}
- if(o.tab!==undefined&&['dip','load','plot','vis','fl','bk'].indexOf(o.tab)<0){FIXN++;delete o.tab}
+ if(o.tab!==undefined&&['dip','load','plot','vis','fl','bk','tu'].indexOf(o.tab)<0){FIXN++;delete o.tab}
+ if(o.tu!==undefined){if(!fo(o.tu)){FIXN++;delete o.tu}else{var tq={v:{},o:{}};['v','o'].forEach(function(k){if(fo(o.tu[k]))Object.keys(o.tu[k]).slice(0,60).forEach(function(c){if(/^[a-z]{1,10}$/.test(c)&&o.tu[k][c])tq[k][c]=1})});o.tu=tq}}
  return o;
 }
 try{
@@ -275,7 +278,7 @@ function RN(){
  document.documentElement.dataset.theme=S.theme;
  $('#th').checked=S.theme=='red';
  try{$('#st').innerHTML=BNR()}catch(e){}
- try{$('#app').innerHTML=(S.tab=='dip'||S.tab=='load'||S.tab=='plot'||S.tab=='vis'?vBolo():'')+(S.tab=='dip'?vDip():S.tab=='plot'?vPlot():S.tab=='vis'?vVis()+vDS():S.tab=='fl'?vFl():S.tab=='bk'?vBk():vLoad())}catch(e){RERR(e);return}
+ try{$('#app').innerHTML=(S.tab=='dip'||S.tab=='load'||S.tab=='plot'||S.tab=='vis'?vBolo():'')+(S.tab=='dip'?vDip():S.tab=='plot'?vPlot():S.tab=='vis'?vVis()+vDS():S.tab=='fl'?vFl():S.tab=='bk'?vBk():S.tab=='tu'?vTU():vLoad())}catch(e){RERR(e);return}
  $('#lib').innerHTML=Object.keys(S.lib).concat(S.fx.map(function(f){return f.n})).filter(function(k,t,a){return a.indexOf(k)==t}).map(function(k){return'<option value="'+esc(k)+'">'}).join('');
  document.querySelectorAll('.tb').forEach(function(b){b.classList.toggle('on',b.dataset.t==S.tab)});
  if(S.tab=='plot')PLinit();
@@ -602,7 +605,7 @@ function BKsave(){
  });
 }
 /* ---- compartir bolo y biblioteca ---- */
-var SHmsg='',SHp=null,SHow=false,APPV='ltm-v15',NEWV=false,SHcan=false;
+var SHmsg='',SHp=null,SHow=false,APPV='ltm-v16',NEWV=false,SHcan=false;
 try{SHcan=typeof navigator!=='undefined'&&typeof navigator.canShare=='function'&&typeof File=='function'&&navigator.canShare({files:[new File(['x'],'a.json',{type:'application/json'})]})}catch(e){SHcan=false}
 function SHname(k){var d=new Date().toISOString().slice(0,10);if(k=='lib')return'biblioteca-equipos-'+d+'.json';var n=String(S.bolos[S.cur].n||'bolo').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'bolo';return'bolo-'+n+'-'+d+'.json'}
 function SHclone(o){return JSON.parse(JSON.stringify(o))}
@@ -2237,6 +2240,136 @@ function vDS(){
  if(DSr)h+='<div class="pos" style="margin-top:10px"><b>Dossier listo: '+BKpl(DSr.n,'página','páginas')+', '+(DSr.b.size/1048576).toFixed(1).replace('.',',')+' MB</b><div class="row" style="margin-top:8px"><button style="flex:1" onclick="DSsave()">Guardar PDF</button>'+(DScan()?'<button style="flex:1" onclick="DSshare()">Compartir</button>':'')+'</div></div>';
  return h+(DSst||EXmsg?'<p class="note" role="status" style="margin:8px 0 0"><b>'+esc(DSst||EXmsg)+'</b></p>':'')+'</details>';
 }
+/* ---- tutorial ---- */
+// cada capítulo: k clave, t título, d para qué sirve, s pasos, c consejos, g botones [texto, pestaña, dónde, necesita selección]. Lo escrito entre «» es un texto real de la app (lo comprueba pruebas.js)
+var TUy=0,TUX='Ejemplo del tutorial';
+var TUC=[
+{k:'bolo',t:'El bolo',d:'Un bolo es un evento. Cada uno guarda su patch, sus cargas, su plot y sus escenas por separado.',
+ s:['En Patch, Cargas, Plot y Visor, abre la ficha «Bolo:» que está arriba del todo.','Pulsa «Nuevo» para empezar uno y escribe nombre, fecha y lugar.','Para cambiar de evento, elígelo en «Bolo actual».','Si un evento se parece a otro, usa «Duplicar» y cambia solo lo distinto.'],
+ c:['La tabla «Material del bolo» compara lo que has puesto en Patch, Cargas y Plot, y avisa si falta algo en las cargas o en el patch.','No hay botón de guardar: los cambios se guardan solos en este dispositivo.'],
+ g:[['Abrir la ficha del bolo','dip','Bolo:']]},
+{k:'patch',t:'Patch: direcciones DMX',d:'Dices qué aparatos llevas y la app reparte universos y direcciones sin partir ningún equipo entre dos universos.',
+ s:['En «Zonas», pon nombre a la zona (Escenario, Sala…).','Pulsa «Añadir equipos» y elige equipo, modo, cantidad y protocolo.','Lee la tabla de debajo: universo de la mesa, salida, primera dirección («Inicio») y última («Fin»).','Pon esa dirección de inicio en cada aparato.','Añade más zonas con «Añadir zona» si te ayuda a separar el montaje.'],
+ c:['El modo tiene que ser el mismo que lleve puesto el aparato. Si no, ocupará otros canales.','«⚠ FALTAN PUERTOS DMX» quiere decir que usas más universos por cable que salidas tiene la mesa. Pasa equipos a Art-Net o sACN, o corrige los puertos en «Mesa ChamSys».','Para aparatos antiguos, marca «Mostrar interruptores DIP (equipos antiguos)».'],
+ g:[['Ir a Zonas','dip','Zonas'],['Ir a Mesa ChamSys','dip','Mesa ChamSys']]},
+{k:'lib',t:'Biblioteca de equipos',d:'La lista de aparatos con sus modos y canales. Es común a todos los bolos.',
+ s:['En Patch, abre «Biblioteca de equipos» y después la marca.','Toca un equipo para ver o corregir sus modos y canales.','Si no está, pulsa «Añadir equipo» y escribe marca y modelo, los modos y los canales que indique el manual.'],
+ c:['El consumo y el peso no se ponen aquí: se escriben en Cargas la primera vez que usas el equipo, y la app los recuerda.'],
+ g:[['Abrir la biblioteca','dip','Biblioteca de equipos']]},
+{k:'hoja',t:'Imprimir la hoja de patch',d:'Una hoja con las direcciones para llevarla al montaje o mandarla al equipo.',
+ s:['En Patch, baja hasta «Exportar hoja de patch».','Marca las zonas, los equipos y las columnas que quieras.','Pulsa «Ver e imprimir (PDF)», o guárdala con «CSV para Excel», «Texto (.txt)» u «Hoja (.html)».'],
+ c:['Si tu móvil no imprime, guarda la hoja en .html y ábrela desde el navegador.'],
+ g:[['Ir a la hoja de patch','dip','Exportar hoja de patch']]},
+{k:'cargas',t:'Cargas: corriente y peso',d:'Suma vatios, amperios y kilos de cada vara, trípode o tirada de suelo, y avisa si te pasas.',
+ s:['Arriba, revisa «Tensión (V)» y «Máximo por línea (A)».','Pulsa «Añadir línea», ponle nombre y elige si es vara o truss, trípodes o suelo.','Elige un equipo en «Añadir del patch del bolo…». Se rellenan los datos que la app conozca.','Comprueba vatios (W), kilos (kg) y cantidad, y pulsa «Añadir». Hasta que no lo pulsas, no cuenta.','Escribe el límite del soporte en «Peso máx. (kg)» y «Aparatos máx.».','Mira el total de la línea y el reparto entre fases de arriba. Cambia líneas de fase para igualarlo.'],
+ c:['Los avisos «⚠ EXCEDE AMPERIOS», «⚠ EXCEDE PESO» y «⚠ EXCEDE APARATOS» salen junto a la línea o el soporte que se pasa.','Es una ayuda de cálculo. El peso no incluye cables ni accesorios y la decisión final es del responsable del montaje.'],
+ g:[['Ir a Cargas','load','']]},
+{k:'alim',t:'Tomas, cuadros y adaptadores',d:'Dibuja de dónde sale la corriente, para ver cuánto carga cada salida.',
+ s:['En Cargas, abre «Alimentación del bolo» y pulsa «Añadir toma». Elige amperios y si es monofásica o trifásica.','Elige un cuadro o caja en la lista y pulsa «Añadir cuadro o caja».','En el cuadro, usa «Conectada a» para decir de qué salida cuelga.','Baja a cada línea y elige su salida en «Alimentación». La fase se pone sola si la salida es monofásica.'],
+ c:['Repasa los amperios y las fases de cada salida: vienen con valores habituales y tu cuadro puede ser distinto.'],
+ g:[['Abrir la alimentación','load','Alimentación del bolo']]},
+{k:'plot',t:'Plot: el plano de planta',d:'Colocas aparatos, truss y objetos vistos desde arriba. El Visor 3D usa este mismo plano.',dib:1,
+ s:['Abre «Añadir al plot» y pulsa «Traer del patch»: aparecen todos los aparatos que falten.','Pulsa «Añadir truss». Tócalo en el plano y escribe su largo, su altura y su ángulo.','Toca un aparato y elige el truss en «Truss»: se cuelga a su altura. Si no va colgado, elige «En el suelo» en «Soporte».','Con «Mover» activo, arrastra cada cosa a su sitio. Si mueves un truss, sus aparatos van con él.','Para dibujar cables, pulsa «Corriente» o «Señal», toca el origen y termina tocando el destino.'],
+ c:['Arrastra el fondo para desplazar el plano. Si te pierdes, pulsa «Centrar».','El botón «Repartir los» … enganchados, en la ficha del truss, separa sus aparatos por igual.','En «Leyenda y recuento» ves qué letra y qué color tiene cada aparato.'],
+ g:[['Ir a Añadir al plot','plot','Añadir al plot']]},
+{k:'fondo',t:'Poner el plano de la sala',d:'Carga el plano de la sala y colócalo a escala debajo del plot.',
+ s:['En Plot, abre «Plano de fondo» y pulsa «Elegir archivo», «Hacer foto» o «Pegar imagen».','Pulsa «Escalar con una cota (dos puntos)», toca los dos extremos de una medida que conozcas y escribe cuánto mide.','Pulsa «Plano», sobre el mapa, y arrastra para colocarlo. Los aparatos no se mueven.','Ajusta «Opacidad del plano» para que no moleste. Vuelve a «Mover» cuando acabes.'],
+ c:['Un DXF entra ya a escala real. Un DWG hay que exportarlo antes a DXF o PDF.','Si el plano tiene fondo blanco, prueba «Invertir colores».'],
+ g:[['Abrir plano de fondo','plot','Plano de fondo']]},
+{k:'vis',t:'Visor: mirar y apuntar',d:'Ves el escenario en 3D con sus haces para preparar posiciones y enfoque.',dib:2,
+ s:['Arrastra para girar y usa dos dedos, o la rueda, para acercarte. Arriba cambias entre 3D, Planta, Frente y Lateral.','Toca un aparato para seleccionarlo, o elige varios de golpe en «Seleccionar».','Pulsa «Apuntar» y arrastra el haz hasta su sitio, o toca el punto exacto. Pulsa otra vez para dejar de apuntar.','En la ficha de la selección ajustas color, intensidad y apertura, y afinas con «Pan (°)» y «Tilt (°)».'],
+ c:['Mientras apuntas, arrastrar mueve el haz. Para mover la vista usa dos dedos, la rueda o el botón derecho.','Con varios aparatos elegidos, al mover un control se igualan todos.','«Solo selección» enseña solo los haces de lo que has elegido.','Los haces son aproximados: no calculan lux ni reciben señal de la mesa.'],
+ g:[['Ir al Visor','vis','']]},
+{k:'pos',t:'Posiciones, grupos y abanicos',d:'Para no apuntar los aparatos uno a uno.',
+ s:['Apunta un aparato al sitio, abre «Posiciones» y pulsa «Guardar adónde apunta».','Para algo que se pueda mover, como un atril, elígelo en «Seguir a un objeto»: la posición irá con él.','Selecciona otros aparatos y toca la posición: todos apuntan ahí.','Si siempre usas los mismos juntos, pulsa «Guardar la selección como grupo».','Con dos o más elegidos, abre «Abanico» y mueve «Cuánto» para abrirlos en pan, tilt, apertura, intensidad o color.'],
+ c:['Si mueves el truss o el objeto, los aparatos que siguen una posición se reenfocan solos.','Si cambias pan o tilt a mano, ese aparato deja de seguirla.'],
+ g:[['Ir a Posiciones','vis','Posiciones'],['Ir a Abanico','vis','Abanico',1]]},
+{k:'gobo',t:'Gobos, iris y cuchillas',d:'Da forma al haz: dibujos, logos, o un recorte justo sobre una pantalla o un atril.',
+ s:['Selecciona un aparato y abre «Gobo, iris y cuchillas».','Toca un dibujo para ponerlo. Cambia el giro, el desenfoque y el iris con los controles.','Para usar un logo tuyo, súbelo en «Subir un logo o imagen (este bolo)». Si sale al revés de claro y oscuro, pulsa «Invertir claros y oscuros».','Para recortar la luz sobre algo, elígelo en «Encuadrar un objeto»: la app apunta, abre y mete las cuchillas.'],
+ c:['Encuadrar cambia el pan, el tilt y la apertura que tuviera el aparato.','La app avisa si ese tipo de aparato no suele llevar gobos ni cuchillas.'],
+ g:[['Ir a Gobo, iris y cuchillas','vis','Gobo, iris y cuchillas',1]]},
+{k:'obj',t:'Objetos de escenario',d:'Tarimas, atriles, mesas, pantallas LED, bastidores, plantas, personas…',
+ s:['En el Visor, abre «Objetos de escenario», elige uno y pulsa «Añadir».','Arrástralo a su sitio mientras «Mover» esté activo.','Cambia su tamaño, su color y su giro en la ficha que se abre, y pulsa «Listo».','Usa «Duplicar» para poner varios iguales.'],
+ c:['Lo que pongas encima de una tarima sube a su altura.','También se añaden y se mueven desde Plot, vistos desde arriba.'],
+ g:[['Ir a Objetos','vis','Objetos de escenario']]},
+{k:'esc',t:'Escenas',d:'Guarda cómo está toda la luz y vuelve a ella cuando quieras.',
+ s:['Deja los aparatos como los quieres ver en un momento del evento.','Abre «Escenas», pulsa «Guardar escena nueva» y ponle nombre.','Cambia la luz y guarda otra escena.','Pulsa «Aplicar» para pasar de una a otra.'],
+ c:['Si retocas una escena, pulsa «Guardar lo actual» en ella. Si no, se queda como estaba.','«Imagen» guarda una foto de lo que ves. El humo y la luz de sala están en «Sala y vista».'],
+ g:[['Ir a Escenas','vis','Escenas'],['Ir a Sala y vista','vis','Sala y vista']]},
+{k:'dos',t:'Dossier para el cliente',d:'Un PDF con portada, vistas, escenas, plano, material y electricidad.',
+ s:['Coloca la vista 3D como quieras que salga en la portada.','Al final del Visor, abre «Dossier para el cliente (PDF)».','Rellena cliente, empresa, contacto y descripción. El logo y el color son opcionales.','Marca qué apartados quieres y pulsa «Crear dossier».','Pulsa «Guardar PDF», o «Compartir» si tu dispositivo lo permite.'],
+ c:['No incluye el patch ni las direcciones DMX.','Si las cantidades de Patch, Cargas y Plot no coinciden, avisa y pone la mayor.'],
+ g:[['Abrir el dossier','vis','Dossier para el cliente (PDF)']]},
+{k:'mq',t:'Traer un show de MagicQ',d:'Crea un bolo con los aparatos y las direcciones que ya tienes en la mesa.',
+ s:['Copia al dispositivo el archivo .shw de la mesa, o un CSV del patch.','En Datos, elígelo en «Recibir un bolo, una biblioteca o un show de MagicQ (.shw o CSV)».','Marca los tipos de aparato que quieras traer y si los colocas también en el Plot y el Visor.','Pulsa «Añadir como bolo nuevo».'],
+ c:['Tus otros bolos no cambian y el archivo del show tampoco.','Las direcciones del show se respetan. Si prefieres que las reparta la app, pulsa «Repartir de nuevo» en Patch.'],
+ g:[['Ir a importar','bk','Compartir con compañeros']]},
+{k:'datos',t:'Datos: copias y compartir',d:'Todo se guarda solo en este dispositivo. Si lo pierdes o borras el navegador, solo te queda la copia que hayas hecho.',
+ s:['En Datos, pulsa «Guardar copia en un archivo» después de cada cambio importante y guárdala fuera del dispositivo.','Para recuperarla, o pasar todo a otro móvil, elígela en «Archivo de copia» y pulsa «Sustituir mis datos».','Para mandar un solo evento a un compañero, usa «Guardar este bolo» o «Compartir bolo».','Quien lo recibe lo abre en su pestaña Datos y se añade a lo que ya tiene.'],
+ c:['Recuperar una copia sustituye todo lo que tengas. Si te equivocas, pulsa «Volver a los datos anteriores a la última importación».','Si no aparece el botón de guardar en archivo, copia el texto de «Ver la copia como texto».'],
+ g:[['Ir a la copia','bk','Copia de seguridad'],['Ir a compartir','bk','Compartir con compañeros']]},
+{k:'fl',t:'Linterna y modo rojo',d:'Para trabajar a oscuras.',
+ s:['En Linterna, toca R, G, B o W: la pantalla entera se enciende de ese color.','Toca la pantalla para mostrar u ocultar los controles.','Con «Modo» la pones fija o intermitente.','El interruptor «Rojo» de arriba cambia toda la app entre modo rojo, para no deslumbrarte, y modo normal.'],
+ c:['En modo rojo los colores de los botones se ven como texto. Para elegir colores, pasa a modo normal.'],
+ g:[['Ir a Linterna','fl','']]},
+{k:'ayuda',t:'Si algo no sale',d:'Lo que más suele pasar.',
+ s:['**He borrado algo sin querer.** Pulsa «Deshacer» en el aviso que sale abajo durante unos segundos.','**El Visor está vacío.** Muestra lo que hay en el Plot: coloca allí los aparatos o pulsa «Traer del patch».','**Un aparato no ilumina.** Mira si su intensidad está a 0 o si tienes activo «Solo selección».','**No puedo girar la vista.** Seguramente «Apuntar» o «Mover» está activo: púlsalo otra vez.','**Han desaparecido mis datos.** Mira si tienes elegido otro bolo en «Bolo actual». Si no están, recupera tu última copia en Datos.','**Sale que los cambios no se guardan.** El dispositivo está lleno: haz una copia en Datos y quita algún plano de fondo grande.'],c:[],g:[]}
+];
+function TUs(){if(!S.tu)S.tu={v:{},o:{}};return S.tu}
+function TUf(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/«(.+?)»/g,'<b class="ui">$1</b>')}
+function TUin(){T('tu');try{scrollTo(0,TUy)}catch(e){}}
+// va a una pestaña, abre el apartado que empieza por ese texto y lo señala
+function TUgo(t,x,sel){
+ try{TUy=window.scrollY||0}catch(e){}
+ if(sel&&!VSlist().length){var q=PLfx();if(q.length)q.forEach(function(e){if(e.f==q[0].f)VSsel[e.id]=1})}
+ T(t);if(!x){try{scrollTo(0,0)}catch(e){}return}
+ function f(){return[].slice.call(document.querySelectorAll('#app summary,#app h2')).filter(function(e){return e.textContent.trim().indexOf(x)==0})[0]}
+ var e=f(),p=e;while(p&&p.id!='app'){if(p.tagName=='DETAILS')p.open=true;p=p.parentNode}
+ setTimeout(function(){e=f();if(!e){scrollTo(0,0);return}var c=e.closest('.card')||e;c.scrollIntoView();c.classList.add('tuh');setTimeout(function(){c.classList.remove('tuh')},2500)},90);
+}
+function TUok(i,on){var u=TUs(),k=TUC[i].k;if(on)u.v[k]=1;else delete u.v[k];R()}
+function TUnx(i){
+ var u=TUs();u.v[TUC[i].k]=1;delete u.o[TUC[i].k];var n=TUC[i+1];if(n)u.o[n.k]=1;R();
+ var d=$('#tu_'+(n?n.k:'top'));if(d&&d.scrollIntoView)d.scrollIntoView();
+}
+// bolo de ejemplo para practicar; no toca los demás
+function TUex(){
+ var i=S.bolos.findIndex(function(b){return b.n==TUX});
+ if(i>=0){BOsw(i);return}
+ UNDO('Bolo de ejemplo añadido');
+ function fx(n,c){var j=S.fx.findIndex(function(f){return f.n==n});if(j<0)j=S.fx.findIndex(function(f){return PLcat(f.n)==c});return j<0?0:j}
+ var a=fx('Prolights Astra Profile 400','prof'),p=fx('Prolights EclProfile CT+','prof'),A=S.fx[a].n,E=S.fx[p].n,b=BOnew(TUX),F,G,t1,t2;
+ b.l='Auditorio';b.z[0].g=[{f:a,m:0,q:5,pr:'dmx'},{f:p,m:0,q:6,pr:'dmx'}];S.bolos.push(b);BOsw(S.bolos.length-1);
+ PWadd('toma');PWadd('c');S.pw[1].from={n:S.pw[0].id,j:0};S.po=false;
+ [['Truss fondo',A,5,620,27.6],['Truss frontal',E,6,264,11.2]].forEach(function(l,j){var w=S.lib[l[1]]||{w:l[3],k:l[4]};AL();var q=S.lines[j];q.name=l[0];q.ph=j+1;q.o={n:S.pw[1].id,j:j};q.pos[0].items.push({n:l[1],w:w.w,k:w.k,q:l[2]})});
+ t1=Object.assign(TRnew(),{x:8,y:2,L:12,h:6,n:'Truss fondo'});t2=Object.assign(TRnew(),{x:8,y:9,L:12,h:6,n:'Truss frontal'});
+ for(i=0;i<5;i++)PLnewfx(A,8,2);F=PLfx();for(i=0;i<6;i++)PLnewfx(E,8,9);G=PLfx().slice(5);TRhook(F,t1.id);TRhook(G,t2.id);
+ var O={};[['tarima',{x:8,y:4.5,W:12,D:5,H:.6}],['led',{x:8,y:2.8,W:5,H:2.8}],['mesa',{x:6.5,y:5}],['atril',{x:11,y:5.5}],['bast',{x:3.6,y:3.2,W:2,H:3}],['planta',{x:3,y:5}]].forEach(function(o){OBadd(o[0]);O[o[0]]=Object.assign(S.plot.e[S.plot.e.length-1],o[1])});S.vso=false;
+ F.forEach(function(e){Object.assign(e,{col:'#2f6bff',tilt:28,pan:0,zo:18,dim:80})});G.forEach(function(e){Object.assign(e,{pan:180,tilt:40,zo:22,dim:75})});
+ var ps=PSat(O.atril);if(ps){ps.id=PLid();ps.n='Atril';ps.o=O.atril.id;S.plot.ps=[ps];G[4].ps=ps.id}
+ S.plot.gr=[{n:'Fondo',ids:F.map(function(e){return e.id})},{n:'Frontal',ids:G.map(function(e){return e.id})}];
+ PSsync();SCadd();F.forEach(function(e,j){e.col='#ff8a1f';if(j%2==0)e.go='hojas'});SCadd();S.plot.sc[0].n='Apertura';S.plot.sc[1].n='Entrega de premios';SCap(S.plot.sc[0]);
+ VSsel={};VSob=null;VSmov=false;PLsel=null;VSmsg='';R();
+}
+function TUdib(n){
+ var h='<svg viewBox="0 0 320 130" role="img" aria-label="'+(n==1?'En el plot, el fondo del escenario queda arriba y el público abajo.':'Tilt inclina el haz desde la vertical. Pan 0 apunta hacia el público y pan 180 hacia el fondo.')+'" class="tud">';
+ if(n==1)h+='<rect x="70" y="20" width="180" height="84"/><path d="M85 34H235M85 90H235" stroke-width="5"/><g class="r"><circle cx="110" cy="34" r="6"/><circle cx="160" cy="34" r="6"/><circle cx="210" cy="34" r="6"/><circle cx="130" cy="90" r="6"/><circle cx="190" cy="90" r="6"/></g><text x="160" y="13">Fondo del escenario</text><text x="160" y="123">Público</text><text x="160" y="66">Escenario</text>';
+ else h+='<path d="M20 24H140M10 112H150" stroke-width="3"/><path d="M80 32V112" stroke-dasharray="4 4"/><path class="r" d="M80 32L104 112H140Z" opacity=".45"/><path d="M80 70A38 38 0 0 0 99 65"/><g class="r"><rect x="72" y="22" width="16" height="14"/><circle cx="240" cy="62" r="7"/></g><text x="80" y="14">Tilt (de lado)</text><path d="M240 52V34M235 40L240 32L245 40M240 72V90M235 84L240 92L245 84"/><text x="240" y="14">Pan (desde arriba)</text><text x="240" y="28">180: fondo</text><text x="240" y="106">0: público</text>';
+ return h+'</svg>';
+}
+function vTU(){
+ var u=TUs(),n=TUC.filter(function(c){return u.v[c.k]}).length,ex=S.bolos[S.cur].n==TUX;
+ var h='<div class="card" id="tu_top"><h2>Cómo funciona la app</h2><p style="margin:0 0 10px">El camino normal de un evento es este. Puedes usar solo las partes que necesites.</p><ol class="tus">'+
+ [['dip','Patch','apunta el material y saca las direcciones.'],['load','Cargas','comprueba corriente y peso.'],['plot','Plot','coloca todo en el plano.'],['vis','Visor','apunta, da color y guarda escenas.'],['bk','Datos','guarda una copia.']].map(function(x){return'<li><button class="tul" onclick="TUgo(\''+x[0]+'\',\'\')">'+x[1]+'</button> '+x[2]+'</li>'}).join('')+'</ol>'+
+ '<button class="big" style="margin:10px 0 0" onclick="TUex()"'+(ex?' disabled':'')+'>'+(ex?'Estás en el bolo de ejemplo':'Practicar con un bolo de ejemplo')+'</button><p class="note" role="status" style="margin:8px 0 0">'+esc(ex?'El bolo «'+TUX+'» está abierto. Practica sin miedo: tus otros bolos no cambian. Para volver al tuyo, elígelo en «Bolo actual».':'Crea un bolo aparte, ya montado, para probar cada paso. Tus bolos no cambian y lo puedes borrar cuando quieras.')+'</p></div>';
+ h+='<p class="note" style="margin:0 0 8px">'+(n?'Has visto '+n+' de '+TUC.length+' capítulos.':TUC.length+' capítulos cortos. Abre el que necesites.')+(n?' <button class="tul" onclick="TUs().v={};R()">Empezar de nuevo</button>':'')+'</p>';
+ return h+TUC.map(function(c,i){
+  return'<details class="card" id="tu_'+c.k+'"'+(u.o[c.k]?' open':'')+' ontoggle="if(this.open)TUs().o.'+c.k+'=1;else delete TUs().o.'+c.k+';save()"><summary>'+(i+1)+'. '+esc(c.t)+(u.v[c.k]?' <span class="tuv">✓ visto</span>':'')+'</summary><p style="margin:4px 0 10px">'+TUf(c.d)+'</p>'+(c.dib?TUdib(c.dib):'')+
+  '<ol class="tus">'+c.s.map(function(s){return'<li>'+TUf(s)+'</li>'}).join('')+'</ol>'+(c.c.length?'<div class="pos" style="margin-top:12px"><b>Ten en cuenta</b><ul class="tus">'+c.c.map(function(s){return'<li>'+TUf(s)+'</li>'}).join('')+'</ul></div>':'')+
+  '<div class="row" style="margin-top:12px">'+c.g.map(function(g){return'<button style="flex:1 1 40%" onclick="TUgo(\''+g[1]+'\',\''+g[2]+'\''+(g[3]?',1':'')+')">'+esc(g[0])+'</button>'}).join('')+'<button style="flex:1 1 40%" onclick="TUnx('+i+')">'+(i<TUC.length-1?'Siguiente':'Terminar')+'</button></div>'+(u.v[c.k]?'<p class="note" style="margin:8px 0 0"><button class="tul" onclick="TUok('+i+',false)">Marcar como no visto</button></p>':'')+'</details>';
+ }).join('');
+}
+/* ---- fin tutorial ---- */
 function calc(){
  var ph={1:0,2:0,3:0};
  S.lines.forEach(function(l){l.W=0;l.pos.forEach(function(p){p.q=0;p.m=0;p.w=0;p.items.forEach(function(x){p.q+=x.q;p.m+=x.k*x.q;p.w+=x.w*x.q});l.W+=p.w});l.A=l.W/S.v;var v=LV(l,l.A);ph[1]+=v[0];ph[2]+=v[1];ph[3]+=v[2]});
