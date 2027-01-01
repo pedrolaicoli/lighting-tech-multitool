@@ -118,6 +118,13 @@ function fixPw(a){return fa(a).filter(function(n){var k=fo(n);if(!k)FIXN++;retur
  n.o=fa(n.o).filter(fo).map(function(o){return{a:fn(o.a,16,1),p:+o.p==3?3:1,f:Math.floor(fn(o.f===undefined?1:o.f,1,1,3))}});if(!n.o.length){FIXN++;n.o=[{a:16,p:1,f:1}]}
  n.i=n.src?null:[fn(fa(n.i)[0],32,1),+fa(n.i)[1]==1?1:3];
  n.from=fo(n.from)?{n:fid(n.from.n,'x'),j:Math.floor(fn(n.from.j,0,0))}:null;return n})}
+function fixBg(g){
+ if(!fo(g)||!(g.w>0)||!(g.h>0)||!(g.k>0)||typeof g.i!='string'||!/^[\w-]+$/.test(g.i))return false;g.x=fn(g.x,0);g.y=fn(g.y,0);g.r=fn(g.r,0);g.op=fn(g.op,0.6,0.1,1);
+ if(g.mw!==undefined&&!(g.mw>0)){FIXN++;delete g.mw}
+ if(g.sg!==undefined)g.sg=fa(g.sg).filter(function(q){return Array.isArray(q)&&q.length==4&&q.every(function(v){return typeof v=='number'&&isFinite(v)})}).slice(0,260);
+ if(g.co!==undefined){if(!fo(g.co)){FIXN++;delete g.co}else Object.keys(g.co).forEach(function(k){if(!/^#[0-9a-f]{6}$/.test(k)||!/^(luz|son|vid|moq|dec|mob)$/.test(g.co[k])){FIXN++;delete g.co[k]}})}
+ return true;
+}
 function fo(v){return!!v&&typeof v=='object'&&!Array.isArray(v)}
 function fixZ(zs,nf){return fa(zs).filter(function(z){var k=fo(z);if(!k)FIXN++;return k}).map(function(z){z.n=fs(z.n,(EN?'Zone':'Zona'));z.g=fa(z.g).filter(function(g){var k=fo(g);if(!k)FIXN++;return k}).map(function(g){g.f=Math.floor(fn(g.f,0,0,Math.max(0,nf-1)));g.m=Math.floor(fn(g.m,0,0));g.q=Math.floor(fn(g.q,1,1,200));if(g.ad!==undefined){g.ad=fa(g.ad).filter(function(x){var k=Array.isArray(x)&&x[0]>=1&&x[0]<=9999&&x[1]>=1&&x[1]<=512;if(!k)FIXN++;return k}).map(function(x){return[Math.floor(+x[0]),Math.floor(+x[1]),Math.floor(+x[2])||0]});if(!g.ad.length)delete g.ad}return g});return z})}
 function fixVs(e){
@@ -126,7 +133,7 @@ function fixVs(e){
  if(e.tr!==undefined)e.tr=fid(e.tr,'x');if(e.ps!==undefined)e.ps=fid(e.ps,'x');if(e.fr!==undefined)e.fr=fid(e.fr,'x');if(e.go!==undefined)e.go=fid(e.go,'x');[['sh',0],['sa',-45]].forEach(function(q){if(e[q[0]]===undefined)return;if(!Array.isArray(e[q[0]])||e[q[0]].length!=4){FIXN++;delete e[q[0]]}else e[q[0]]=e[q[0]].map(function(v){return fn(v,0,q[1],q[1]?45:100)})});if(e.su!==undefined)e.su=e.su?1:0;if(e.k!==undefined)e.k=fid(e.k,'persona');return e}
 function fixL(ls){return fa(ls).filter(function(l){var k=fo(l);if(!k)FIXN++;return k}).map(function(l,li){l.name=fs(l.name,((EN?'Line':'Línea')+' ')+(li+1));if(['vara','tripode','suelo'].indexOf(l.type)<0){FIXN++;l.type='vara'}l.ph=Math.floor(fn(l.ph,1,1,3));if(l.o==null)delete l.o;else if(!(fo(l.o)&&l.o.n!==undefined&&l.o.j!==undefined)){FIXN++;delete l.o}else l.o={n:fid(l.o.n,'x'),j:Math.floor(fn(l.o.j,0,0))};l.pos=fa(l.pos).filter(function(p){var k=fo(p);if(!k)FIXN++;return k}).map(function(p){p.t=fs(p.t,(EN?'Support':'Soporte'));['kg','nd'].forEach(function(q){p[q]=(p[q]===''||p[q]==null)?'':fn(p[q],'',0)});p.items=fa(p.items).filter(function(it){var k=fo(it);if(!k)FIXN++;return k}).map(function(it){it.n=fs(it.n,(EN?'Fixture':'Equipo'));it.w=fn(it.w,0,0);it.k=fn(it.k,0,0);it.q=Math.floor(fn(it.q,1,1));return it});return p});if(!l.pos.length)l.pos.push({t:(EN?'Support':'Soporte'),kg:'',nd:'',items:[]});return l})}
 function FIX(o){
- var nf=2;
+ var nf=2;if(o.apr!==undefined)fixApr(o);
  if(o.fx!==undefined){
   if(!Array.isArray(o.fx)){FIXN++;delete o.fx}
   else{
@@ -143,14 +150,14 @@ function FIX(o){
   else{
    o.bolos=o.bolos.filter(function(b){var k=fo(b);if(!k)FIXN++;return k}).map(function(b,i){
     b.id=fid(b.id,'b'+(i+1));b.n=fs(b.n,((EN?'Show':'Evento')+' ')+(i+1)).replace(/^Bolo(?=( \d+)?( \(copia\))*$)/,function(){return(EN?'Show':'Evento')});b.d=fs(b.d,'');b.l=fs(b.l,'');b.z=fixZ(b.z,nf);b.lines=fixL(b.lines);b.pw=fixPw(b.pw);
-    if(b.ds!==undefined){if(!fo(b.ds)){FIXN++;delete b.ds}else{var dn=fo(b.ds.no)?b.ds.no:{},dx={cl:fs(b.ds.cl,''),nt:fs(b.ds.nt,''),no:{}};['vi','sc','pl','ma','po'].forEach(function(k){if(dn[k])dx.no[k]=1});b.ds=dx}}if(b.plot!==undefined){if(!fo(b.plot)){FIXN++;delete b.plot}else{b.plot.e=fa(b.plot.e).filter(function(e){var k=fo(e)&&['fx','bd','nt','tr','ob'].indexOf(e.t)>=0;if(!k)FIXN++;return k}).map(function(e){e.x=fn(e.x,0);e.y=fn(e.y,0);e.n=fs(e.n,'');e.id=fid(e.id,'p'+Math.random().toString(36).slice(2,7));if(e.node!==undefined)e.node=fid(e.node,'x');if(e.t=='fx')e.f=fs(e.f,(EN?'Fixture':'Equipo'));fixVs(e);return e});if(b.plot.sc!==undefined)b.plot.sc=fa(b.plot.sc).filter(fo).map(function(s){var v={};if(fo(s.v))Object.keys(s.v).forEach(function(k){if(fo(s.v[k]))v[fid(k,'x')]=fixVs(s.v[k])});return{n:fs(s.n,(EN?'Scene':'Escena')),v:v}});b.plot.l=fa(b.plot.l).filter(function(l){var k=fo(l);if(!k)FIXN++;return k}).map(function(l){l.id=fid(l.id,'p'+Math.random().toString(36).slice(2,7));l.pts=fa(l.pts).filter(fo).map(function(p){return p.e!==undefined?{e:fid(p.e,'x')}:{x:fn(p.x,0),y:fn(p.y,0)}});return l}).filter(function(l){return l.pts.length>1});if(b.plot.gb!==undefined)b.plot.gb=fa(b.plot.gb).filter(function(g){var k=fo(g)&&/^data:image\/(png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(g.d)&&g.d.length<400000;if(!k)FIXN++;return k}).slice(0,12).map(function(g){return{id:fid(g.id,'x'),n:fs(g.n,'Logo'),d:g.d}});if(b.plot.gr!==undefined)b.plot.gr=fa(b.plot.gr).filter(fo).map(function(g){return{n:fs(g.n,(EN?'Group':'Grupo')),ids:fa(g.ids).map(function(x){return fid(x,'x')})}});if(b.plot.ps!==undefined)b.plot.ps=fa(b.plot.ps).filter(fo).map(function(p){var q={id:fid(p.id,'x'),n:fs(p.n,(EN?'Position':'Posición')),x:fn(p.x,0),y:fn(p.y,0),h:fn(p.h,0,0,60)};if(p.o!==undefined)q.o=fid(p.o,'x');return q});b.plot.z=fn(b.plot.z,1,0.1,6);b.plot.x=fn(b.plot.x,20);b.plot.y=fn(b.plot.y,20);b.plot.m=fn(b.plot.m,1,0.01);if(!fo(b.plot.c))b.plot.c={};if(b.plot.bg===null)delete b.plot.bg;if(b.plot.bg!==undefined){var g=b.plot.bg;if(!fo(g)||!(g.w>0)||!(g.h>0)||!(g.k>0)||typeof g.i!='string'){FIXN++;delete b.plot.bg}else{g.x=fn(g.x,0);g.y=fn(g.y,0);g.r=fn(g.r,0);g.op=fn(g.op,0.6,0.1,1)}}}}
+    if(b.ds!==undefined){if(!fo(b.ds)){FIXN++;delete b.ds}else{var dn=fo(b.ds.no)?b.ds.no:{},dx={cl:fs(b.ds.cl,''),nt:fs(b.ds.nt,''),no:{}};['vi','sc','pl','ma','po'].forEach(function(k){if(dn[k])dx.no[k]=1});b.ds=dx}}if(b.plot!==undefined){if(!fo(b.plot)){FIXN++;delete b.plot}else{b.plot.e=fa(b.plot.e).filter(function(e){var k=fo(e)&&['fx','bd','nt','tr','ob'].indexOf(e.t)>=0;if(!k)FIXN++;return k}).map(function(e){e.x=fn(e.x,0);e.y=fn(e.y,0);e.n=fs(e.n,'');e.id=fid(e.id,'p'+Math.random().toString(36).slice(2,7));if(e.node!==undefined)e.node=fid(e.node,'x');if(e.t=='fx')e.f=fs(e.f,(EN?'Fixture':'Equipo'));fixVs(e);return e});if(b.plot.sc!==undefined)b.plot.sc=fa(b.plot.sc).filter(fo).map(function(s){var v={};if(fo(s.v))Object.keys(s.v).forEach(function(k){if(fo(s.v[k]))v[fid(k,'x')]=fixVs(s.v[k])});return{n:fs(s.n,(EN?'Scene':'Escena')),v:v}});b.plot.l=fa(b.plot.l).filter(function(l){var k=fo(l);if(!k)FIXN++;return k}).map(function(l){l.id=fid(l.id,'p'+Math.random().toString(36).slice(2,7));l.pts=fa(l.pts).filter(fo).map(function(p){return p.e!==undefined?{e:fid(p.e,'x')}:{x:fn(p.x,0),y:fn(p.y,0)}});return l}).filter(function(l){return l.pts.length>1});if(b.plot.gb!==undefined)b.plot.gb=fa(b.plot.gb).filter(function(g){var k=fo(g)&&/^data:image\/(png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(g.d)&&g.d.length<400000;if(!k)FIXN++;return k}).slice(0,12).map(function(g){return{id:fid(g.id,'x'),n:fs(g.n,'Logo'),d:g.d}});if(b.plot.gr!==undefined)b.plot.gr=fa(b.plot.gr).filter(fo).map(function(g){return{n:fs(g.n,(EN?'Group':'Grupo')),ids:fa(g.ids).map(function(x){return fid(x,'x')})}});if(b.plot.ps!==undefined)b.plot.ps=fa(b.plot.ps).filter(fo).map(function(p){var q={id:fid(p.id,'x'),n:fs(p.n,(EN?'Position':'Posición')),x:fn(p.x,0),y:fn(p.y,0),h:fn(p.h,0,0,60)};if(p.o!==undefined)q.o=fid(p.o,'x');return q});b.plot.z=fn(b.plot.z,1,0.1,6);b.plot.x=fn(b.plot.x,20);b.plot.y=fn(b.plot.y,20);b.plot.m=fn(b.plot.m,1,0.01);if(!fo(b.plot.c))b.plot.c={};if(b.plot.bg===null)delete b.plot.bg;if(b.plot.bg!==undefined&&!fixBg(b.plot.bg)){FIXN++;delete b.plot.bg}if(b.plot.bgs!==undefined)b.plot.bgs=fa(b.plot.bgs).filter(function(g){var k=fixBg(g);if(!k)FIXN++;return k}).slice(0,20)}}
     return b});
    if(!o.bolos.length)delete o.bolos;
   }
  }
  ['v','amax'].forEach(function(k){if(o[k]!==undefined)o[k]=fn(o[k],k=='v'?230:16,0.1)});
  if(o.fl!==undefined&&!(fo(o.fl)&&/^[rgbw]$/.test(o.fl.c)&&(o.fl.m=='fijo'||o.fl.m=='int')&&[1,2,3].indexOf(o.fl.hz)>=0)){FIXN++;delete o.fl}
- if(o.vs!==undefined){if(!fo(o.vs)){FIXN++;delete o.vs}else{o.vs.haze=fn(o.vs.haze,50,0,100);o.vs.amb=fn(o.vs.amb,25,0,100)}}
+ if(o.vs!==undefined){if(!fo(o.vs)){FIXN++;delete o.vs}else{o.vs.haze=fn(o.vs.haze,50,0,100);o.vs.amb=fn(o.vs.amb,25,0,100);if(o.vs.oc!==undefined&&!fo(o.vs.oc)){FIXN++;delete o.vs.oc}}}
  if(o.ds!==undefined){if(!fo(o.ds)){FIXN++;delete o.ds}else{var d0=o.ds;o.ds={emp:fs(d0.emp,''),con:fs(d0.con,'')};if(/^#[0-9a-f]{6}$/i.test(d0.col))o.ds.col=d0.col;if(typeof d0.lo=='string'&&/^data:image\/(png|jpeg);base64,[A-Za-z0-9+\/=]+$/.test(d0.lo)&&d0.lo.length<900000)o.ds.lo=d0.lo}}
  if(o.cur!==undefined)o.cur=Math.floor(fn(o.cur,0,0));
  if(o.cv!==undefined){var cv=parseFloat(o.cv);if(!isFinite(cv)||cv<0||cv>99){FIXN++;o.cv=10}}
@@ -237,6 +244,11 @@ if(S.cv<10){
   if(b.plot){(b.plot.e||[]).forEach(function(e){if(e.f==OLD)e.f=NEW});rn(b.plot.c)}
  });
  S.cv=10;
+}
+if(S.cv<11){
+ var PX='Prolights Pixie Wash XB';if(!S.fx.some(function(f){return f.n==PX}))S.fx.push({n:PX,m:[13,15,16,18,22,23,27].map(function(c){return{n:c+' Ch',c:c}})});
+ if(!S.lib[PX])S.lib[PX]={w:240,k:13.6};
+ S.cv=11;
 }
 if(!S.bolos||!S.bolos.length){S.bolos=[BOnew((EN?'Show 1':'Evento 1'))];S.cur=0}
 if(!(S.cur>=0&&S.cur<S.bolos.length))S.cur=0;
@@ -544,7 +556,7 @@ document.addEventListener('keydown',function(e){if(e.key=='Escape'&&flOn){FLclos
 var BKp=null,BKmsg='',BKtxt=false,BKd=null;
 try{if(typeof window!=='undefined'&&window.claude&&window.claude.use){window.claude.use('downloads').then(function(d){BKd=d;if(S.tab=='bk')R()}).catch(function(){})}}catch(e){}
 function BKdata(ni){
- var pl={},o;S.bolos.forEach(function(b){var g=b.plot&&b.plot.bg;if(g&&IMdata[g.i])pl[g.i]=IMdata[g.i]});
+ var pl={},o;S.bolos.forEach(function(b){if(b.plot)BGall(b.plot).forEach(function(g){if(IMdata[g.i])pl[g.i]=IMdata[g.i]})});
  o={app:'herramientas-bolo',version:1,exportado:new Date().toISOString(),datos:SNAP()};
  if(!ni&&Object.keys(pl).length)o.planos=pl;
  return JSON.stringify(o,null,1);
@@ -613,11 +625,11 @@ function BKsave(){
  });
 }
 /* ---- compartir evento y biblioteca ---- */
-var SHmsg='',SHp=null,SHow=false,APPV='ltm-v21',NEWV=false,SHcan=false;
+var SHmsg='',SHp=null,SHow=false,APPV='ltm-v22',NEWV=false,SHcan=false;
 try{SHcan=typeof navigator!=='undefined'&&typeof navigator.canShare=='function'&&typeof File=='function'&&navigator.canShare({files:[new File(['x'],'a.json',{type:'application/json'})]})}catch(e){SHcan=false}
 function SHname(k){var d=new Date().toISOString().slice(0,10);if(k=='lib')return'biblioteca-equipos-'+d+'.json';var n=String(S.bolos[S.cur].n||(EN?'show':'evento')).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||(EN?'show':'evento');return(EN?'show-':'evento-')+n+'-'+d+'.json'}
 function SHclone(o){return JSON.parse(JSON.stringify(o))}
-function SHlib(){return JSON.stringify({app:'herramientas-bolo',tipo:'biblioteca',version:1,exportado:new Date().toISOString(),fx:SHclone(S.fx),lib:SHclone(S.lib)},null,1)}
+function SHlib(){return JSON.stringify({app:'herramientas-bolo',tipo:'biblioteca',version:1,exportado:new Date().toISOString(),fx:SHclone(S.fx),lib:SHclone(S.lib),apr:S.apr?{ob:SHclone(S.apr.ob),si:SHclone(S.apr.si),co:SHclone(S.apr.co)}:undefined},null,1)}
 function SHbolo(){
  var b=S.bolos[S.cur],idx={},eq=[],used={},lib={};
  var add=function(f){if(f&&!(f.n in idx)){idx[f.n]=eq.length;eq.push(SHclone(f))}};
@@ -629,7 +641,7 @@ function SHbolo(){
  var bb=SHclone(b);
  bb.z.forEach(function(z){z.g.forEach(function(g){var f=S.fx[g.f];g.f=f&&f.n in idx?idx[f.n]:0})});
  var o={app:'herramientas-bolo',tipo:'bolo',version:1,exportado:new Date().toISOString(),bolo:bb,equipos:eq,lib:lib};
- if(b.plot&&b.plot.bg&&IMdata[b.plot.bg.i]){o.planos={};o.planos[b.plot.bg.i]=IMdata[b.plot.bg.i]}
+ if(b.plot)BGall(b.plot).forEach(function(g){if(IMdata[g.i]){o.planos=o.planos||{};o.planos[g.i]=IMdata[g.i]}});
  return JSON.stringify(o,null,1);
 }
 function SHsave(k){SHmsg='';EXsave(SHname(k),k=='lib'?SHlib():SHbolo(),'application/json')}
@@ -665,10 +677,10 @@ function SHparse(t){
    SHp={tipo:'bolo',bolo:b,eq:fx.fx||[],lib:fx.lib||{},planos:fo(o.planos)?o.planos:{},
     res:(EN?'Show “':'Evento «')+(b.n||(EN?'untitled':'sin nombre'))+'»'+(b.d?' ('+BOf(b.d)+')':'')+': '+BKpl(b.z.length,(EN?'zone':'zona'),(EN?'zones':'zonas'))+(EN?' with ':' con ')+BKpl(na,(EN?'fixture':'aparato'),(EN?'fixtures':'aparatos'))+(' '+(EN?'in the patch,':'en el patch,')+' ')+BKpl(b.lines.length,(EN?'line':'línea'),(EN?'lines':'líneas'))+(' '+(EN?'in Power':'de cargas'))+(b.plot&&b.plot.e&&b.plot.e.length?', '+b.plot.e.length+(' '+(EN?'items on the plot':'elementos en el plot')):'')+(b.plot&&b.plot.bg?(' '+(EN?'and a background plan':'y un plano de fondo')):'')+((EN?'. Fixtures:':'. Equipos:')+' ')+d.nuevos+(' '+(EN?'new and':'nuevos y')+' ')+d.exist+(' '+(EN?'you already have':'que ya tienes'))+(d.modos?(' '+(EN?'(also adds':'(se añadirán')+' ')+BKpl(d.modos,(EN?'mode':'modo'),(EN?'modes':'modos'))+(' '+(EN?'you are missing)':'que te faltan)')):'')+(d.dif?(EN?'. In ':'. En ')+BKpl(d.dif,(EN?'fixture':'equipo'),(EN?'fixtures':'equipos'))+(' '+(EN?'the power or weight is different: yours is kept':'el consumo o el peso es distinto: se mantiene el tuyo')):'')+'.'};
   }else{
-   fx=FIX({fx:Array.isArray(o.fx)?o.fx:[],lib:fo(o.lib)?o.lib:{}});
+   fx=FIX(Object.assign({fx:Array.isArray(o.fx)?o.fx:[],lib:fo(o.lib)?o.lib:{}},o.apr!==undefined?{apr:o.apr}:{}));
    if(!fx.fx)throw 0;
    var d2=SHdiff(fx.fx,fx.lib);
-   SHp={tipo:'lib',eq:fx.fx,lib:fx.lib||{},res:((EN?'Library with':'Biblioteca con')+' ')+fx.fx.length+(' '+(EN?'fixtures:':'equipos:')+' ')+d2.nuevos+(' '+(EN?'new and':'nuevos y')+' ')+d2.exist+(' '+(EN?'you already have':'que ya tienes'))+(d2.modos?((EN?', with':', con')+' ')+d2.modos+(' '+(EN?'new modes':'modos nuevos')):'')+((EN?'. Different power or weight in':'. Consumo o peso distinto en')+' ')+d2.dif+(' '+(EN?'fixtures.':'equipos.')),dif:d2.dif};
+   SHp={tipo:'lib',apr:fx.apr,eq:fx.fx,lib:fx.lib||{},res:((EN?'Library with':'Biblioteca con')+' ')+fx.fx.length+(' '+(EN?'fixtures:':'equipos:')+' ')+d2.nuevos+(' '+(EN?'new and':'nuevos y')+' ')+d2.exist+(' '+(EN?'you already have':'que ya tienes'))+(d2.modos?((EN?', with':', con')+' ')+d2.modos+(' '+(EN?'new modes':'modos nuevos')):'')+((EN?'. Different power or weight in':'. Consumo o peso distinto en')+' ')+d2.dif+(' '+(EN?'fixtures.':'equipos.')),dif:d2.dif};
   }
  }catch(e){SHp=null;SHmsg=(EN?'The file is damaged or incomplete and cannot be used.':'El archivo está dañado o incompleto y no se puede usar.');R();return}
  SHmsg=FIXN?((EN?'File read; repaired':'Archivo leído; se repararon')+' ')+FIXN+(' '+(EN?'damaged items.':'datos dañados.')):(EN?'File read.':'Archivo leído.');R();
@@ -686,7 +698,7 @@ function SHmerge(eq,lib,over){
 }
 function SHapply(){
  if(!SHp)return;if(SHp.tipo=='mq'){MQapply();return}if(SHp.tipo=='pg'){PGapply();return}var p=SHp,m;
- if(p.tipo=='lib'){m=SHmerge(p.eq,p.lib,SHow);SHmsg=((EN?'Library received:':'Biblioteca recibida:')+' ')+m.nuevos+(' '+(EN?'new fixtures,':'equipos nuevos,')+' ')+m.modos+(' '+(EN?'modes added':'modos añadidos'))+(m.pisados?(' '+(EN?'and power or weight updated in':'y consumo o peso actualizado en')+' ')+m.pisados+(' '+(EN?'fixtures':'equipos')):'')+'.'}
+ if(p.tipo=='lib'){m=SHmerge(p.eq,p.lib,SHow);APmerge(p.apr);SHmsg=((EN?'Library received:':'Biblioteca recibida:')+' ')+m.nuevos+(' '+(EN?'new fixtures,':'equipos nuevos,')+' ')+m.modos+(' '+(EN?'modes added':'modos añadidos'))+(m.pisados?(' '+(EN?'and power or weight updated in':'y consumo o peso actualizado en')+' ')+m.pisados+(' '+(EN?'fixtures':'equipos')):'')+'.'}
  else{
   m=SHmerge(p.eq,p.lib,false);var b=p.bolo;
   b.id=BOnew('').id;if(S.bolos.some(function(x){return x.n==b.n}))b.n=(b.n||(EN?'Show':'Evento'))+(' '+(EN?'(received)':'(recibido)'));
@@ -702,11 +714,11 @@ function vSh(){
  h+=('<div class="row"><button onclick="SHsave(\'bolo\')" style="flex:1">'+(EN?'Save this show':'Guardar este evento')+'</button>')+(SHcan?('<button onclick="SHshare(\'bolo\')" style="flex:1">'+(EN?'Share show':'Compartir evento')+'</button>'):'')+'</div>';
  h+=('<div class="row" style="margin-top:8px"><button onclick="SHsave(\'lib\')" style="flex:1">'+(EN?'Save the library':'Guardar la biblioteca')+'</button>')+(SHcan?('<button onclick="SHshare(\'lib\')" style="flex:1">'+(EN?'Share library':'Compartir biblioteca')+'</button>'):'')+'</div>';
  h+=('<label style="margin-top:12px">'+(EN?'Receive a show, a library, a MagicQ show (.shw or CSV) or a PDF plan':'Recibir un evento, una biblioteca, un show de MagicQ (.shw o CSV) o un plano en PDF')+'<input type="file" onchange="SHfile(this)"></label>');
- if(SHp){
+ if(SHp&&!PGev){
   h+='<div class="pos" style="margin-top:10px"><b>'+esc(SHp.res)+'</b>';
   if(SHp.tipo=='lib'&&SHp.dif)h+='<label style="flex-direction:row;align-items:center;margin-top:8px;font-size:calc(16px*var(--z));color:var(--fg)"><input type="checkbox" style="width:24px;min-height:24px"'+(SHow?' checked':'')+(' onchange="SHow=this.checked;R()"> '+(EN?'Use the file\'s power and weight for those':'Usar el consumo y peso del archivo en esos')+' ')+SHp.dif+(' '+(EN?'fixtures':'equipos')+'</label>');
   if(SHp.tipo=='mq')h+=vMQ();if(SHp.tipo=='pg')h+=vPG();
-  h+='<div class="row" style="margin-top:8px"><button onclick="SHapply()" style="flex:2">'+(SHp.tipo=='lib'?(EN?'Add to my library':'Añadir a mi biblioteca'):(EN?'Add as a new show':'Añadir como evento nuevo'))+('</button><button class="x" onclick="SHcancel()">'+(EN?'Cancel':'Cancelar')+'</button></div></div>');
+  h+='<div class="row" style="margin-top:8px"><button onclick="SHapply()" style="flex:2">'+(SHp.tipo=='lib'?(EN?'Add to my library':'Añadir a mi biblioteca'):SHp.tipo=='pg'&&SHp.cur?(EN?'Add to the show':'Añadir al evento'):(EN?'Add as a new show':'Añadir como evento nuevo'))+('</button><button class="x" onclick="SHcancel()">'+(EN?'Cancel':'Cancelar')+'</button></div></div>');
  }
  return h+'</div>';
 }
@@ -730,7 +742,7 @@ function vBk(){
  if(BKp)h+=('<div class="pos" style="margin-top:10px"><b>'+(EN?'Everything you have now will be replaced by this backup.':'Se sustituirá todo lo que tienes ahora por esta copia.')+'</b><div class="note">')+esc(BKresumen(BKp))+('.</div><div class="row" style="margin-top:8px"><button onclick="BKapply()" style="flex:2">'+(EN?'Replace my data':'Sustituir mis datos')+'</button><button class="x" onclick="BKcancel()">'+(EN?'Cancel':'Cancelar')+'</button></div></div>');
  if(prev)h+=('<button style="margin-top:10px;width:100%" onclick="BKundo()">'+(EN?'Go back to the data from before the last import':'Volver a los datos anteriores a la última importación')+'</button>');
  h+='</div>';
- return h+vSh()+vVer()+BKbad();
+ return h+vSh()+vAP()+vVer()+BKbad();
 }
 function BKbad(){
  var b=null;try{b=localStorage.getItem('bolo_corrupto')}catch(e){}
@@ -743,14 +755,14 @@ function BOsw(v){S.cur=+v;VSsel={};VSob=null;VSmov=false;VSaim=false;VSmsg='';VS
 function BOnewf(){S.bolos.push(BOnew(((EN?'Show':'Evento')+' ')+(S.bolos.length+1)));BOsw(S.bolos.length-1)}
 function BOdup(){var b=JSON.parse(JSON.stringify(S.bolos[S.cur]));b.id=BOnew('').id;b.n=(b.n||(EN?'Show':'Evento'))+(' '+(EN?'(copy)':'(copia)'));S.bolos.splice(S.cur+1,0,b);BOsw(S.cur+1)}
 function BOdelAsk(){BOask=true;R()}
-function BOdel(){if(S.bolos.length<2)return;var gb=S.bolos[S.cur].plot&&S.bolos[S.cur].plot.bg;S.bolos.splice(S.cur,1);if(gb)IMfree(gb.i);BOsw(Math.min(S.cur,S.bolos.length-1))}
+function BOdel(){if(S.bolos.length<2)return;var gb=S.bolos[S.cur].plot?BGall(S.bolos[S.cur].plot):[];S.bolos.splice(S.cur,1);gb.forEach(function(g){IMfree(g.i)});BOsw(Math.min(S.cur,S.bolos.length-1))}
 function BOmat(){
  var p={},c={};
  S.pz.z.forEach(function(z){z.g.forEach(function(g){var f=S.fx[g.f];if(!f)return;p[f.n]=(p[f.n]||0)+Math.max(0,Math.floor(num(g.q,0)))})});
  S.lines.forEach(function(l){l.pos.forEach(function(q){q.items.forEach(function(x){var n=String(x.n).split(' · ')[0];c[n]=(c[n]||0)+x.q})})});
  return{p:p,c:c};
 }
-function BOpend(){var m=BOmat(),o=[];Object.keys(m.p).forEach(function(n){var r=m.p[n]-(m.c[n]||0);if(r>0)o.push([n,r])});return o}
+function BOpend(){var m=BOmat(),o=[];Object.keys(m.p).forEach(function(n){var r=m.p[n]-(m.c[n]||0);if(r>0&&!PGbat(n))o.push([n,r])});return o}
 function PP(i,j,v){
  if(v==='')return;
  var o=BOpend()[+v];if(!o)return;
@@ -759,14 +771,15 @@ function PP(i,j,v){
 function vBolo(){
  var b=S.bolos[S.cur],m=BOmat(),pa='bolos.'+S.cur,
  names=Object.keys(m.p).concat(Object.keys(m.c).filter(function(n){return!(n in m.p)}));
- var h='<details class="card"'+(S.bo?' open':'')+(' ontoggle="S.bo=this.open"><summary>'+(EN?'Show:':'Evento:')+' ')+esc(b.n||(EN?'Untitled':'Sin nombre'))+(b.d?' · '+esc(BOf(b.d)):'')+'</summary>';
+ var h='<details class="card"'+(S.bo||S.bo===undefined&&PGemp(b)?' open':'')+(' ontoggle="S.bo=this.open"><summary>'+(EN?'Show:':'Evento:')+' ')+esc(b.n||(EN?'Untitled':'Sin nombre'))+(b.d?' · '+esc(BOf(b.d)):'')+'</summary>'+(PGemp(b)||PGev&&(SHp||SHmsg)?vEvp():'');
  h+=('<div style="margin-top:8px"><label>'+(EN?'Current show':'Evento actual')+'<select onchange="BOsw(this.value)">')+S.bolos.map(function(x,i){return'<option value="'+i+'"'+(i==S.cur?' selected':'')+'>'+esc(x.n||(EN?'Untitled':'Sin nombre'))+(x.d?' · '+esc(BOf(x.d)):'')+'</option>'}).join('')+'</select></label></div>';
  h+=('<div class="row" style="margin-top:8px"><button onclick="BOnewf()" style="flex:1">'+(EN?'New':'Nuevo')+'</button><button onclick="BOdup()" style="flex:1">'+(EN?'Duplicate':'Duplicar')+'</button>')+(S.bolos.length>1?('<button class="x" onclick="BOdelAsk()">'+(EN?'Delete':'Borrar')+'</button>'):'')+'</div>';
  if(BOask)h+=('<div class="pos" style="margin-top:8px"><b>'+(EN?'Delete “':'¿Borrar «'))+esc(b.n||(EN?'Untitled':'Sin nombre'))+('»?</b><div class="note">'+(EN?'Its patch and power data will be lost.':'Se pierden su patch y sus cargas.')+'</div><div class="row" style="margin-top:8px"><button onclick="BOdel()" style="flex:2">'+(EN?'Yes, delete':'Sí, borrar')+'</button><button class="x" onclick="BOask=false;R()">'+(EN?'Cancel':'Cancelar')+'</button></div></div>');
  h+=('<div class="row" style="margin-top:8px"><label>'+(EN?'Name':'Nombre')+'<input value="')+esc(b.n)+'" onchange="SET(\''+pa+('.n\',this.value)"></label><label>'+(EN?'Date':'Fecha')+'<input type="date" value="')+esc(b.d)+'" onchange="SET(\''+pa+('.d\',this.value)"></label><label>'+(EN?'Venue':'Lugar')+'<input value="')+esc(b.l)+'" onchange="SET(\''+pa+'.l\',this.value)"></label></div>';
+ if(!(PGemp(b)||PGev&&(SHp||SHmsg)))h+=vEvp();
  h+=('<h2 style="margin-top:12px">'+(EN?'Show equipment':'Material del evento')+'</h2>');
  if(!names.length)h+=('<p class="note">'+(EN?'There is no equipment in this show yet.':'Todavía no hay material en este evento.')+'</p>');
- else h+=('<div class="scroll"><table><tr><th>'+(EN?'Fixture':'Equipo')+'</th><th>Patch</th><th>'+(EN?'Power':'Cargas')+'</th><th>Plot</th><th></th></tr>')+names.map(function(n){var p=m.p[n]||0,c=m.c[n]||0;return'<tr><td style="white-space:normal;min-width:130px">'+PLicon(n)+esc(n)+'</td><td>'+p+'</td><td>'+c+'</td><td>'+PLcount(n)+'</td><td>'+(p==c?'✓':p>c?((EN?'short':'faltan')+' ')+(p-c)+(' '+(EN?'in Power':'en cargas')):((EN?'short':'faltan')+' ')+(c-p)+(' '+(EN?'in patch':'en patch')))+'</td></tr>'}).join('')+'</table></div>';
+ else h+=('<div class="scroll"><table><tr><th>'+(EN?'Fixture':'Equipo')+'</th><th>Patch</th><th>'+(EN?'Power':'Cargas')+'</th><th>Plot</th><th></th></tr>')+names.map(function(n){var p=m.p[n]||0,c=m.c[n]||0;return'<tr><td style="white-space:normal;min-width:130px">'+PLicon(n)+esc(n)+'</td><td>'+p+'</td><td>'+c+'</td><td>'+PLcount(n)+'</td><td>'+(p==c?'✓':p>c&&PGbat(n)?(EN?'battery, no power needed':'de batería, sin corriente'):p>c?((EN?'short':'faltan')+' ')+(p-c)+(' '+(EN?'in Power':'en cargas')):((EN?'short':'faltan')+' ')+(c-p)+(' '+(EN?'in patch':'en patch')))+'</td></tr>'}).join('')+'</table></div>';
  return h+('<p class="note">'+(EN?'Enter the equipment once in the patch and bring it into Power with “Add from the show\'s patch”. This table compares the two tabs.':'Introduce el material una vez en el patch y tráelo a las cargas con «Añadir del patch del evento». Esta tabla cruza las dos pestañas.')+'</p><button style="margin-top:8px;width:100%" onclick="DSopen()">'+(EN?'Create Dossier (PDF)':'Generar Dossier (PDF)')+'</button></details>');
 }
 function PWrep(n,a,p){var r=[];for(var i=0;i<n;i++)r.push([a,p]);return r}
@@ -878,7 +891,7 @@ function PLcat(n){
  if(/gobo/i.test(n))return'gobo';
  if(/panel/i.test(n))return'panel';
  if(/cyc|barra|\bbar\b/i.test(n))return'bar';
- if(/astra profile|cabeza|moving|m[oó]vil/i.test(n))return'mh';
+ if(/astra profile|pixie|cabeza|moving|m[oó]vil/i.test(n))return'mh';
  if(/fresnel|leonardo|sisti|fos\/4/i.test(n))return'fres';
  if(/profile|source four|recorte|ellips/i.test(n))return'prof';
  if(/par|lumipar|superled|smartbat|eventspot|tribe/i.test(n))return'par';
@@ -1057,7 +1070,7 @@ function PLbgSvg(){
 var IMdata={},IMurls={},IMmsg='',IMcal=null,IMpdf=null,IMask=false;
 function IMdb(cb){try{var r=indexedDB.open('ltm-planos',1);r.onupgradeneeded=function(){r.result.createObjectStore('p')};r.onsuccess=function(){cb(r.result)};r.onerror=function(){cb(null)};r.onblocked=function(){cb(null)}}catch(e){cb(null)}}
 function IMput(k,v,cb){IMdata[k]=v;IMdb(function(db){if(!db){cb&&cb(false);return}try{var t=db.transaction('p','readwrite');t.objectStore('p').put(v,k);t.oncomplete=function(){cb&&cb(true)};t.onerror=t.onabort=function(){cb&&cb(false)}}catch(e){cb&&cb(false)}})}
-function IMfree(k){if(!k||S.bolos.some(function(b){return b.plot&&b.plot.bg&&b.plot.bg.i==k}))return;delete IMdata[k];if(IMurls[k]){try{URL.revokeObjectURL(IMurls[k])}catch(e){}delete IMurls[k]}IMdb(function(db){if(!db)return;try{db.transaction('p','readwrite').objectStore('p').delete(k)}catch(e){}})}
+function IMfree(k){if(!k||S.bolos.some(function(b){return b.plot&&BGall(b.plot).some(function(g){return g.i==k})}))return;delete IMdata[k];if(IMurls[k]){try{URL.revokeObjectURL(IMurls[k])}catch(e){}delete IMurls[k]}IMdb(function(db){if(!db)return;try{db.transaction('p','readwrite').objectStore('p').delete(k)}catch(e){}})}
 function IMload(){IMdb(function(db){if(!db)return;try{var rq=db.transaction('p').objectStore('p').openCursor();rq.onsuccess=function(){var c=rq.result;if(c){if(IMdata[c.key]===undefined)IMdata[c.key]=c.value;c.continue()}else R()}}catch(e){}})}
 function IMurl(k){
  if(IMurls[k])return IMurls[k];var d=IMdata[k];if(!d)return'';
@@ -1257,7 +1270,7 @@ function BGang(){var v=num($('#bgA').value,NaN);if(!isFinite(v))return BGsay((EN
 function BGop(v){var g=S.plot.bg;if(!g)return;g.op=Math.max(0.1,Math.min(1,v/100));PLdraw();save()}
 function BGon(v){S.plot.bg.on=v;R()}
 function BGinv(v){S.plot.bg.inv=v;R()}
-function BGdel(){var g=S.plot.bg;if(!g)return;S.plot.bg=null;IMask=false;IMfree(g.i);IMmsg=(EN?'Plan removed.':'Plano quitado.');R()}
+function BGdel(){var g=S.plot.bg;if(!g)return;S.plot.bg=(S.plot.bgs||[]).pop()||null;IMask=false;IMfree(g.i);IMmsg=(EN?'Plan removed.':'Plano quitado.');R()}
 function IMcalStart(){IMcal={pts:[]};PLln=null;PLtool='cal';R()}
 function IMcalReset(){IMcal={pts:[]};R()}
 function IMcalEnd(){IMcal=null;PLtool='sel';R()}
@@ -1392,7 +1405,7 @@ var VSfix=null;
 function VSroom(){
  if(VSfix)return VSfix;
  var m=S.plot.m,x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,H=5;
- S.plot.e.forEach(function(e){if(e.t!='fx'&&e.t!='tr'&&e.t!='ob')return;var a=e.t=='fx'?0:(e.r||0)*Math.PI/180,l=e.t=='tr'?e.L/2:e.t=='ob'?OBv(e,'W')/2:0,l2=e.t=='ob'?OBv(e,'D')/2:0,dx=Math.abs(Math.cos(a)*l)+Math.abs(Math.sin(a)*l2),dy=Math.abs(Math.sin(a)*l)+Math.abs(Math.cos(a)*l2);x0=Math.min(x0,e.x*m-dx);x1=Math.max(x1,e.x*m+dx);y0=Math.min(y0,e.y*m-dy);y1=Math.max(y1,e.y*m+dy);H=Math.max(H,e.t=='tr'?e.h:e.t=='ob'?OBh(e)+OBv(e,'H')-.5:VG(e,'h'))});
+ S.plot.e.forEach(function(e){if(e.t!='fx'&&e.t!='tr'&&e.t!='ob'&&e.t!='bd')return;var a=e.t=='fx'?0:(e.r||0)*Math.PI/180,l=e.t=='tr'?e.L/2:e.t=='ob'?OBv(e,'W')/2:0,l2=e.t=='ob'?OBv(e,'D')/2:0,dx=Math.abs(Math.cos(a)*l)+Math.abs(Math.sin(a)*l2),dy=Math.abs(Math.sin(a)*l)+Math.abs(Math.cos(a)*l2);x0=Math.min(x0,e.x*m-dx);x1=Math.max(x1,e.x*m+dx);y0=Math.min(y0,e.y*m-dy);y1=Math.max(y1,e.y*m+dy);H=Math.max(H,e.t=='tr'?e.h:e.t=='ob'?OBh(e)+OBv(e,'H')-.5:VG(e,'h'))});
  if(x0>x1){x0=y0=0;x1=y1=1}
  var w=Math.max(8,x1-x0+4),d=Math.max(8,y1-y0+5);
  return{cx:(x0+x1)/2,cz:(y0+y1)/2,w:w,d:d,H:H+1.5,back:-d/2};
@@ -1427,24 +1440,25 @@ function VSbuild(){
  var w=r.w/2,d=r.d/2,i,E=[[1,0,0],[0,1,0],[0,0,1]];
  quad([-w,0,-d],[w,0,-d],[w,0,d],[-w,0,d],[0,1,0],[.2,.2,.22]);
  if(r.wall)quad([-w,0,-d-.01],[w,0,-d-.01],[w,r.H,-d-.01],[-w,r.H,-d-.01],[0,0,1],[.15,.15,.17]);
- for(i=Math.ceil(-w);i<=w;i++)line([i,.01,-d],[i,.01,d],[.2,.2,.22]);
- for(i=Math.ceil(-d);i<=d;i++)line([-w,.01,i],[w,.01,i],[.2,.2,.22]);
- if(!PLob().some(function(e){return e.k=='persona'}))box([0,.85,d-2.2],E[0],E[1],E[2],.2,.85,.12,[.45,.45,.48]);
- r.all=PLob().map(function(e){return OBbox(e,r)});r.sol=r.all.filter(function(b){return b.s});r.sol.forEach(function(b,j){b.i=j});
+ if(LYon('rej'))for(i=Math.ceil(-w);i<=w;i++)line([i,.01,-d],[i,.01,d],[.2,.2,.22]);
+ if(LYon('rej'))for(i=Math.ceil(-d);i<=d;i++)line([-w,.01,i],[w,.01,i],[.2,.2,.22]);
+ LYdraw(r,box,line);
+ if(LYon('per')&&!PLob().some(function(e){return e.k=='persona'}))box([0,.85,d-2.2],E[0],E[1],E[2],.2,.85,.12,[.45,.45,.48]);
+ r.all=PLob().filter(LYob).map(function(e){return OBbox(e,r)});r.sol=r.all.filter(function(b){return b.s});r.sol.forEach(function(b,j){b.i=j});
  r.all.forEach(function(b){OBdraw(b,box,P);if(b.id!=VSob)return;
   var g=function(i,j,k){return[0,1,2].map(function(w){return b.c[w]+b.X[w]*(b.q[0]+.04)*i+E[1][w]*(b.q[1]+.04)*j+b.Z[w]*(b.q[2]+.04)*k})},y=[1,.85,.2];[-1,1].forEach(function(i){[-1,1].forEach(function(j){line(g(i,j,-1),g(i,j,1),y);line(g(i,-1,j),g(i,1,j),y);line(g(-1,i,j),g(1,i,j),y)})})});
- if(v.lab!==false)PSs().forEach(function(p){var o=[p.x*S.plot.m-r.cx,p.h,p.y*S.plot.m-r.cz],c=[.35,1,.6];[[.18,0,0],[0,.18,0],[0,0,.18]].forEach(function(q){line([o[0]-q[0],o[1]-q[1],o[2]-q[2]],[o[0]+q[0],o[1]+q[1],o[2]+q[2]],c)})});
+ if(LYon('pos'))PSs().forEach(function(p){var o=[p.x*S.plot.m-r.cx,p.h,p.y*S.plot.m-r.cz],c=[.35,1,.6];[[.18,0,0],[0,.18,0],[0,0,.18]].forEach(function(q){line([o[0]-q[0],o[1]-q[1],o[2]-q[2]],[o[0]+q[0],o[1]+q[1],o[2]+q[2]],c)})});
  var Ls=[];
- PLtr().forEach(function(t){
+ if(LYon('tr'))PLtr().forEach(function(t){
   var a=t.r*Math.PI/180,X=[Math.cos(a),0,Math.sin(a)],Z=[-Math.sin(a),0,Math.cos(a)],o=[t.x*S.plot.m-r.cx,t.h+.15,t.y*S.plot.m-r.cz],c=[.62,.62,.66],s,at=function(x,y,z){return[o[0]+X[0]*x+Z[0]*z,o[1]+y,o[2]+X[2]*x+Z[2]*z]};
   [[-.13,-.13],[-.13,.13],[.13,-.13],[.13,.13]].forEach(function(q){box(at(0,q[0],q[1]),X,E[1],Z,t.L/2,.025,.025,c)});
   for(s=-t.L/2;s<t.L/2-.01;s+=.5){var e=Math.min(s+.5,t.L/2);line(at(s,-.13,.13),at(e,.13,.13),c);line(at(s,.13,-.13),at(e,-.13,-.13),c);line(at(s,-.13,-.13),at(e,-.13,.13),c)}
  });
- PLfx().forEach(function(e){
+ PLfx().filter(LYfx).forEach(function(e){
   var o=VSpos(e,r),D=VSdir(e),AX=GOaxes(e),X=AX.X,Y=AX.Y,q0=GOon(e)?GOshape(e):null,sel=VSsel[e.id],c=VSrgb(VG(e,'col')),zo=VG(e,'zo'),R0=Math.tan(Math.min(150,zo)*Math.PI/360),dim=VG(e,'dim')/100,f=Math.max(.35,Math.min(1.6,22/zo)),i,rim=[];
   box(o,X,Y,D,.13,.13,.2,sel?[.5,.8,1]:[.4,.4,.42]);
   if(sel)[[X,Y],[X,D],[Y,D]].forEach(function(q){for(i=0;i<16;i++){var g=function(j){var a=j/8*Math.PI;return[0,1,2].map(function(w){return o[w]+.42*(q[0][w]*Math.cos(a)+q[1][w]*Math.sin(a))})};line(g(i),g(i+1),[.4,.75,1])}});
-  if(dim<=0||(v.solo===true&&!sel&&VSlist().length))return;
+  if(dim<=0||!LYon('haz')||(v.solo===true&&!sel&&VSlist().length))return;
   var near=r.sol.filter(function(s){var q=[s.c[0]-o[0],s.c[1]-o[1],s.c[2]-o[2]],al=vd(q,D);return al>-s.R&&Math.sqrt(Math.max(0,vd(q,q)-al*al))<Math.max(0,al)*R0+s.R*Math.sqrt(1+R0*R0)}),bo=dim*VSs().haze/100*.9*f,po=dim*.65*Math.min(1.2,f);
   function uv(x,y){return VShit(o,vn([0,1,2].map(function(w){return D[w]+(X[w]*x+Y[w]*y)*R0})),r,near)}
   function ray(i,k){var a=i/VSG*2*Math.PI;return VShit(o,k?vn([0,1,2].map(function(w){return D[w]+(X[w]*Math.cos(a)+Y[w]*Math.sin(a))*R0*k})):D,r,near)}
@@ -1550,8 +1564,8 @@ function VSdraw(z){
  var x=VSlb.getContext('2d'),pa=v.lab!==false?VSpatch():null;x.setTransform(q,0,0,q,0,0);x.clearRect(0,0,w,h);
  if(!pa)return;
  x.font='600 12px system-ui,sans-serif';x.textAlign='center';x.lineWidth=3;x.strokeStyle='#000';x.lineJoin='round';
- var few=PLfx().length<=40;PLfx().forEach(function(e){if(!few&&v.solo===true&&!VSsel[e.id]&&VSlist().length)return;var s=VSproj(C,VSpos(e,VSm),w,h);if(!s)return;x.fillStyle=S.theme=='red'?'#ff5a4d':VSsel[e.id]?'#8fd0ff':'#fff';[[e.n,-24],[pa[e.id]&&(few||VSsel[e.id])?VSad(pa[e.id]):'',-11]].forEach(function(t){if(!t[0])return;x.strokeText(t[0],s[0],s[1]+t[1]);x.fillText(t[0],s[0],s[1]+t[1])})});
- PSs().forEach(function(p){var s=VSproj(C,[p.x*S.plot.m-VSm.cx,p.h,p.y*S.plot.m-VSm.cz],w,h);if(!s)return;x.fillStyle=S.theme=='red'?'#ff5a4d':'#7dffb0';x.strokeText(p.n,s[0],s[1]-9);x.fillText(p.n,s[0],s[1]-9)});
+ var few=PLfx().filter(LYfx).length<=40;PLfx().filter(LYfx).forEach(function(e){if(!few&&v.solo===true&&!VSsel[e.id]&&VSlist().length)return;var s=VSproj(C,VSpos(e,VSm),w,h);if(!s)return;x.fillStyle=S.theme=='red'?'#ff5a4d':VSsel[e.id]?'#8fd0ff':'#fff';[[e.n,-24],[pa[e.id]&&(few||VSsel[e.id])?VSad(pa[e.id]):'',-11]].forEach(function(t){if(!t[0])return;x.strokeText(t[0],s[0],s[1]+t[1]);x.fillText(t[0],s[0],s[1]+t[1])})});
+ if(LYon('pos'))PSs().forEach(function(p){var s=VSproj(C,[p.x*S.plot.m-VSm.cx,p.h,p.y*S.plot.m-VSm.cz],w,h);if(!s)return;x.fillStyle=S.theme=='red'?'#ff5a4d':'#7dffb0';x.strokeText(p.n,s[0],s[1]-9);x.fillText(p.n,s[0],s[1]-9)});
 }
 var VSptr={},VSmv=0,VSpd=null,VSdrag=false,VStwo=false,VSgr=null,VSp0=null;
 function VSxy(e){var r=VScv.getBoundingClientRect();return[(e.clientX-r.left)*VScv.clientWidth/r.width,(e.clientY-r.top)*VScv.clientHeight/r.height]}
@@ -1601,7 +1615,7 @@ function VStap(x,y){
   if(!VSlist().length){VSmsg=(EN?'Select a fixture first.':'Selecciona antes algún aparato.');VSaim=false;R();return}
   VSmsg=VSaimAt(x,y)?'':(EN?'That point is outside the floor and the back wall.':'Ese punto queda fuera del suelo y del fondo.');R();return;
  }
- var b=null,bd=28;PLfx().forEach(function(e){var s=VSproj(C,VSpos(e,r),w,h);if(!s)return;var d=Math.hypot(s[0]-x,s[1]-y);if(d<bd){bd=d;b=e}});
+ var b=null,bd=28;PLfx().filter(LYfx).forEach(function(e){var s=VSproj(C,VSpos(e,r),w,h);if(!s)return;var d=Math.hypot(s[0]-x,s[1]-y);if(d<bd){bd=d;b=e}});
  if(b){if(VSsel[b.id])delete VSsel[b.id];else VSsel[b.id]=1;VSob=null;VSmov=false;R();return}
  var k=VSray(C,x,y,w,h),t=1e9,o=null;(r.all||[]).forEach(function(s){var q=OBray(k.o,k.d,s);if(q&&q[0]<t){t=q[0];o=s.id}});
  if(o!=VSob){VSob=o;VSmov=!!o;VSmsg='';R()}
@@ -1650,6 +1664,7 @@ function vVis(){
  h+='<p class="note" role="status" style="margin:6px 0">'+esc(VSmsg||EXmsg||(VSmov&&VSob?(EN?'Drag to move “':'Arrastra para mover «')+PLel(VSob).n+(EN?'”. To move the view use two fingers, or the wheel and the right button.':'». Para mover la vista usa dos dedos, o la rueda y el botón derecho.'):VSaim?(EN?'Drag to take the beam where you want it, or tap a point. To move the view use two fingers, or the wheel and the right button.':'Arrastra para llevar el haz a su sitio, o toca un punto. Para mover la vista usa dos dedos, o la rueda y el botón derecho.'):L.length?(L.length==1?e.n+' · '+e.f:L.length+(' '+(EN?'fixtures selected':'aparatos seleccionados'))):(EN?'Tap a fixture or an object to select it. Drag to rotate; two fingers or the wheel to zoom.':'Toca un aparato o un objeto para seleccionarlo. Arrastra para girar; dos dedos o rueda para acercar.')))+'</p>';
  h+=('<div class="row"><label style="flex:2 1 180px">'+(EN?'Select':'Seleccionar')+'<select onchange="VSpick(this.value)"><option value="">'+(EN?'Add to selection…':'Añadir a la selección…')+'</option><option value="*">'+(EN?'All (':'Todos ('))+F.length+(')</option><option value="0">'+(EN?'None':'Ninguno')+'</option>')+ty.map(function(n){return'<option value="f'+esc(n)+'">'+esc(n)+'</option>'}).join('')+PLtr().map(function(t){return'<option value="t'+t.id+('">'+(EN?'On':'En')+' ')+esc(t.n)+'</option>'}).join('')+GRs().map(function(g,i){return'<option value="g'+i+('">'+(EN?'Group':'Grupo')+' ')+esc(g.n)+'</option>'}).join('')+'</select></label><button class="pt'+(VSaim?' on':'')+'" onclick="VSaim=!VSaim;VSmov=false;VSmsg=\'\';R()"'+(L.length?'':' disabled')+('>'+(EN?'Aim':'Dirigir')+'</button><button class="pt" onclick="VSpng()">'+(EN?'Image':'Imagen')+'</button><button class="pt')+(v.solo===true?' on':'')+'" aria-pressed="'+(v.solo===true)+('" onclick="VSs().solo=!VSs().solo;R()">'+(EN?'Selection only':'Solo selección')+'</button></div>');
  if(miss)h+=('<div class="row" style="margin-top:8px"><button style="flex:1" onclick="PLfromPatch()">'+(EN?'Place':'Colocar')+' ')+(miss==1?(EN?'the missing fixture':'el aparato que falta'):(EN?'the ':'los ')+miss+(' '+(EN?'missing fixtures':'aparatos que faltan')))+(' '+(EN?'from the patch':'del patch')+'</button></div>');
+ h+=vLY();
  var ob=VSob&&PLel(VSob);
  if(ob)h+='<div class="card" style="margin-top:12px;border-color:var(--ac)"><h2>'+esc(OBd(ob).n)+('</h2><div class="row"><label>'+(EN?'Name':'Nombre')+'<input value="')+esc(ob.n)+'" onchange="OBset(\''+ob.id+'\',\'n\',this.value)"></label><button class="pt'+(VSmov?' on':'')+('" style="flex:0 1 auto" onclick="VSmov=!VSmov;VSaim=false;R()">'+(EN?'Move':'Mover')+'</button><button style="flex:0 1 auto" onclick="OBpick(\'')+ob.id+('\')">'+(EN?'Done':'Listo')+'</button></div>')+vOb(ob)+'</div>';
  if(e){
@@ -1663,7 +1678,7 @@ function vVis(){
  h+=vObs()+'<details class="card"'+(S.vst?' open':'')+(' ontoggle="S.vst=this.open"><summary>'+(EN?'Truss (':'Truss ('))+PLtr().length+')</summary>'+PLtr().map(function(t){var q=function(k,l){return'<label style="min-width:80px">'+l+'<input type="number" inputmode="decimal" step="any" value="'+t[k]+'" onchange="TRset(\''+t.id+'\',\''+k+'\',this.value)"></label>'};return('<div class="pos"><div class="row"><label>'+(EN?'Name':'Nombre')+'<input value="')+esc(t.n)+'" onchange="TRset(\''+t.id+'\',\'n\',this.value)"></label><button class="x" onclick="PLsel=\''+t.id+('\';PLdel()">'+(EN?'Remove':'Quitar')+'</button></div><div class="row" style="margin-top:8px">')+q('L',(EN?'Length (m)':'Largo (m)'))+q('h',(EN?'Height (m)':'Altura (m)'))+q('r',(EN?'Angle (°)':'Ángulo (°)'))+'</div><button style="margin-top:8px;width:100%" onclick="TRspread(\''+t.id+('\')">'+(EN?'Spread the':'Repartir los')+' ')+TRk(t.id).length+(' '+(EN?'attached':'enganchados')+'</button></div>')}).join('')+('<button class="big" style="margin:8px 0 0" onclick="VSaddtr()">'+(EN?'Add truss':'Añadir truss')+'</button><p class="note">'+(EN?'To move it around the venue, drag it in the Plot tab: the attached fixtures go with it.':'Para moverlo por la sala, arrástralo en la pestaña Plot: los aparatos enganchados van con él.')+'</p></details>');
  var sc=S.plot.sc||[];
  h+='<details class="card"'+(S.vsc?' open':'')+(' ontoggle="S.vsc=this.open"><summary>'+(EN?'Scenes (':'Escenas ('))+sc.length+')</summary>'+sc.map(function(s,i){return('<div class="pos"><div class="row"><label>'+(EN?'Name':'Nombre')+'<input value="')+esc(s.n)+'" onchange="SET(\'plot.sc.'+i+'.n\',this.value)"></label><button onclick="SCgo('+i+(')">'+(EN?'Apply':'Aplicar')+'</button></div><div class="row" style="margin-top:8px"><button style="flex:1" onclick="SCup(')+i+(')">'+(EN?'Save current look':'Guardar lo actual')+'</button><button class="x" onclick="SCdel(')+i+(')">'+(EN?'Delete':'Borrar')+'</button></div></div>')}).join('')+('<button class="big" style="margin:8px 0 0" onclick="SCadd()">'+(EN?'Save new scene':'Guardar escena nueva')+'</button><p class="note">'+(EN?'Saves intensity, colour, zoom, pan, tilt, gobo, iris and shutters of every fixture.':'Guarda intensidad, color, apertura, pan, tilt, gobo, iris y cuchillas de todos los aparatos.')+'</p></details>');
- h+='<details class="card"'+(S.vse?' open':'')+(' ontoggle="S.vse=this.open"><summary>'+(EN?'Venue and view':'Sala y vista')+'</summary><div class="row" style="margin-top:8px">')+VSsl('haze',(EN?'Haze (%)':'Humo (%)'),v.haze,0,100,1,1)+VSsl('amb',(EN?'House light (%)':'Luz de sala (%)'),v.amb,0,100,1,1)+'</div><div class="row" style="margin-top:8px">'+VSck('lab',(EN?'Labels and DMX':'Etiquetas y DMX'))+VSck('wall',(EN?'Back wall':'Fondo de escenario'))+(S.plot.bg?VSck('pla',(EN?'Plan on the floor':'Plano en el suelo')):'')+'</div></details>';
+ h+='<details class="card"'+(S.vse?' open':'')+(' ontoggle="S.vse=this.open"><summary>'+(EN?'Venue and view':'Sala y vista')+'</summary><div class="row" style="margin-top:8px">')+VSsl('haze',(EN?'Haze (%)':'Humo (%)'),v.haze,0,100,1,1)+VSsl('amb',(EN?'House light (%)':'Luz de sala (%)'),v.amb,0,100,1,1)+'</div></details>';
  return h+('<p class="note">'+(EN?'Approximate beams for preparing positions, focus and colour: it does not calculate lux or receive signal from the console. The top of the Plot is upstage. Each floor square measures 1 m.':'Haces aproximados para preparar posiciones, enfoque y color: no calcula lux ni recibe señal de la mesa. Arriba en el Plot es el fondo del escenario. Cada cuadro del suelo mide 1 m.')+'</p>');
 }
 /* ---- objetos de escenario (plot y visor) ---- */
@@ -1687,6 +1702,7 @@ var OBK;function LGk5(){OBK={
  planta:{n:(EN?'Plant':'Planta'),W:.8,H:1.5,D:.8,c:'#2f8f3f',s:0,p:'c'},
  altavoz:{n:(EN?'Speaker on stand':'Altavoz con pie'),W:.38,H:2,D:.38,c:'#2a2a2a',s:0,p:'c'},
  cuna:{n:(EN?'Wedge monitor':'Monitor de cuña'),W:.6,H:.38,D:.45,c:'#2a2a2a',s:2,p:'f',r:180},
+ pasa:{n:(EN?'Cable ramp':'Pasacables'),W:1,H:.07,D:.3,c:'#e8c400',s:0,p:'f'},
  persona:{n:(EN?'Person':'Persona'),W:.45,H:1.75,D:.28,c:'#8a7f78',s:2,p:'c'}
 }}LGk5();
 var VSob=null,VSmov=false;
@@ -1699,8 +1715,9 @@ function OBtop(x,y,id){
 }
 function OBh(e){return OBv(e,'h')+(e.k=='tarima'?0:OBtop(e.x,e.y,e.id))}
 function OBadd(k){
+ var ap=/^a:\d+$/.test(k)&&S.apr?S.apr.ob[+k.slice(2)]:null;if(ap)k=ap.k;
  if(!Object.prototype.hasOwnProperty.call(OBK,k))return;
- var d=OBK[k],n=PLob().filter(function(e){return e.k==k}).length,m=S.plot.m,x,y,e;
+ var d=ap?Object.assign({},OBK[k],{W:ap.W,H:ap.H,D:ap.D,c:ap.col,n:ap.n||OBK[k].n}):OBK[k],n=PLob().filter(function(e){return e.k==k}).length,m=S.plot.m,x,y,e;
  if(S.tab=='vis'){var r=VSroom(),z=d.p=='b'?r.back+1.2:d.p=='f'?r.d/2-1.6:.5;x=(r.cx+n%5*(d.W+.3))/m;y=(r.cz+z)/m}else{var c=PLctr();x=c.x;y=c.y}
  e={id:PLid(),t:'ob',k:k,x:OBsn(x),y:OBsn(y),n:d.n+(n?' '+(n+1):''),r:d.r||0,W:d.W,H:d.H,D:d.D,col:d.c};if(d.h)e.h=d.h;if(k=='led')e.im='color';
  S.plot.e.push(e);S.vso=true;
@@ -1720,7 +1737,7 @@ function OBlive(id,k,v){var e=PLel(id);if(!e)return;e[k]=v;var b=$('#ob_'+k);if(
 function OBdup(id){var e=PLel(id);if(!e)return;var c=SHclone(e),a=OBv(e,'r')*Math.PI/180,d=(OBv(e,'W')+.1)/S.plot.m;c.id=PLid();c.x=e.x+Math.cos(a)*d;c.y=e.y+Math.sin(a)*d;c.n=OBd(e).n+' '+(PLob().filter(function(o){return o.k==e.k}).length+1);S.plot.e.push(c);if(S.tab=='vis')VSob=c.id;else PLsel=c.id;R()}
 function OBdel(id){PLsel=id;PLdel()}
 function OBpick(id){VSob=VSob==id?null:id;VSmov=!!VSob;VSaim=false;VSmsg='';R()}
-function OBopts(){return Object.keys(OBK).map(function(k){return'<option value="'+k+'">'+OBK[k].n+'</option>'}).join('')}
+function OBopts(){return Object.keys(OBK).map(function(k){return'<option value="'+k+'">'+OBK[k].n+'</option>'}).join('')+APopts()}
 function vOb(e){
  var id=e.id,q=function(k,t){return'<label style="min-width:80px">'+t+'<input type="number" inputmode="decimal" step="any" value="'+Math.round(OBv(e,k)*100)/100+'" onchange="OBset(\''+id+'\',\''+k+'\',this.value)"></label>'},h='';
  h+='<div class="row" style="margin-top:8px">'+q('W',(EN?'Width (m)':'Ancho (m)'))+q('H',(EN?'Height (m)':'Alto (m)'))+(e.k=='bast'||e.k=='led'||e.k=='proy'||e.k=='mesar'?'':q('D',(EN?'Depth (m)':'Fondo (m)')))+q('h',e.k=='tarima'?(EN?'Elevation (m)':'Elevación (m)'):(EN?'Gap from floor (m)':'Separación del suelo (m)'))+(e.k=='mesa'||e.k=='mesar'?q('si',(EN?'Chairs':'Sillas')):'')+'</div>';
@@ -1796,6 +1813,7 @@ function OBdraw(B,box,P){
    var p0=at(0,n,0),p1=at(ca*R*.6-sa*w,y*.92,sa*R*.6*D/W+ca*w),p2=at(ca*R*.6+sa*w,y*.92,sa*R*.6*D/W-ca*w),p3=at(ca*R,y*.86,sa*R*D/W);tri(p0,p1,p2,m);tri(p1,p3,p2,m)}
  }
  else if(k=='altavoz'){n=.6;bx(0,H-n/2,0,W,n,D,c);bx(0,H-n*.35,D/2+.005,W*.6,n*.3,.01,[.07,.07,.07]);bx(0,(H-n)/2,0,.04,H-n,.04,me);bx(0,.02,0,W*1.6,.03,.05,me);bx(0,.02,0,.05,.03,D*1.6,me)}
+ else if(k=='pasa'){n=Math.max(1,Math.min(40,Math.round(W)));bx(0,H*.25,0,W,H*.5,D,[.06,.06,.06]);bx(0,H*.6,0,W,H*.8,D*.55,[.09,.09,.09]);for(i=0;i<n;i++)bx(-W/2+W*(i+.5)/n,H*.96,0,W/n-.06,H*.12,D*.42,c)}
  else if(k=='cuna'){t=til(.75);bx(0,H*.3,-D*.12,W,H*.6,D*.7,c);box(at(0,H*.52,D*.06),X,t.U,t.N,W/2,D*.45,.03,[.08,.08,.08])}
  else{bx(0,H*.68,0,W,H*.36,D*.8,c);[-1,1].forEach(function(s){bx(s*W*.2,H*.25,0,W*.32,H*.5,D*.7,c.map(function(v){return v*.6}))});bx(0,H*.93,0,W*.42,H*.14,D*.75,[.72,.55,.45])}
 }
@@ -2263,7 +2281,7 @@ function vDS(){
 var TUy=0,TUX,TUX2;function LGk8(){TUX=(EN?'Tutorial example':'Ejemplo del tutorial');TUX2=(EN?'Ejemplo del '+'tutorial':'Tutorial '+'example')}LGk8();
 var TUC;function LGk9(){TUC=[
 {k:'bolo',t:(EN?'The show':'El evento'),d:(EN?'Create one for each job. Each show keeps its own patch, power data, plot and scenes.':'Crea uno por cada trabajo. Cada evento guarda su patch, sus cargas, su plot y sus escenas por separado.'),
- s:[(EN?'In Patch, Power, Plot and Visualiser, open the «Show:» card at the very top.':'En Patch, Cargas, Plot y Visor, abre la ficha «Evento:» que está arriba del todo.'),(EN?'Press «New» to start one and enter its name, date and venue.':'Pulsa «Nuevo» para empezar uno y escribe nombre, fecha y lugar.'),(EN?'To switch shows, choose one in «Current show».':'Para cambiar de evento, elígelo en «Evento actual».'),(EN?'If an event is similar to another, use «Duplicate» and change only what is different.':'Si un evento se parece a otro, usa «Duplicar» y cambia solo lo distinto.')],
+ s:[(EN?'In Patch, Power, Plot and Visualiser, open the «Show:» card at the very top.':'En Patch, Cargas, Plot y Visor, abre la ficha «Evento:» que está arriba del todo.'),(EN?'Press «New» to start one. If you have the plan as a PDF, upload it in «Upload plan (PDF)»: it fills in the details, the patch, the Plot and the Visualiser.':'Pulsa «Nuevo» para empezar uno. Si tienes el plano en PDF, súbelo en «Subir plano (PDF)»: rellena los datos, el patch, el Plot y el Visor.'),(EN?'If there is no plan, enter the name, date and venue.':'Si no hay plano, escribe nombre, fecha y lugar.'),(EN?'To switch shows, choose one in «Current show».':'Para cambiar de evento, elígelo en «Evento actual».'),(EN?'If an event is similar to another, use «Duplicate» and change only what is different.':'Si un evento se parece a otro, usa «Duplicar» y cambia solo lo distinto.')],
  c:[(EN?'The «Show equipment» table compares what you have put in Patch, Power and Plot, and warns you if anything is missing from Power or Patch.':'La tabla «Material del evento» compara lo que has puesto en Patch, Cargas y Plot, y avisa si falta algo en las cargas o en el patch.'),(EN?'There is no save button: changes are saved automatically on this device.':'No hay botón de guardar: los cambios se guardan solos en este dispositivo.')],
  g:[[(EN?'Open the show card':'Abrir la ficha del evento'),'dip',(EN?'Show:':'Evento:')]]},
 {k:'patch',t:(EN?'Patch: DMX addresses':'Patch: direcciones DMX'),d:(EN?'You say which fixtures you are taking and the app assigns universes and addresses without splitting any fixture between two universes.':'Dices qué aparatos llevas y la app reparte universos y direcciones sin partir ningún equipo entre dos universos.'),
@@ -2296,7 +2314,7 @@ var TUC;function LGk9(){TUC=[
  g:[[(EN?'Open background plan':'Abrir plano de fondo'),'plot',(EN?'Background plan':'Plano de fondo')]]},
 {k:'vis',t:(EN?'Visualiser: look and aim':'Visor: mirar y dirigir'),d:(EN?'You see the stage in 3D with its beams, to prepare positions and focus.':'Ves el escenario en 3D con sus haces para preparar posiciones y enfoque.'),dib:2,
  s:[(EN?'Drag to rotate and use two fingers, or the wheel, to zoom in. At the top you switch between 3D, Top, Front and Side.':'Arrastra para girar y usa dos dedos, o la rueda, para acercarte. Arriba cambias entre 3D, Planta, Frente y Lateral.'),(EN?'Tap a fixture to select it, or choose several at once in «Select».':'Toca un aparato para seleccionarlo, o elige varios de golpe en «Seleccionar».'),(EN?'Press «Aim» and drag the beam into place, or tap the exact point. Press it again to stop aiming.':'Pulsa «Dirigir» y arrastra el haz hasta su sitio, o toca el punto exacto. Pulsa otra vez para dejar de dirigir.'),(EN?'On the selection card you set colour, intensity and zoom, and fine-tune with «Pan (°)» and «Tilt (°)». If they run the opposite way to your console, invert them in Settings.':'En la ficha de la selección ajustas color, intensidad y apertura, y afinas con «Pan (°)» y «Tilt (°)». Si van al revés que en tu mesa, inviértelos en Ajustes.')],
- c:[(EN?'While you are aiming, dragging moves the beam. To move the view use two fingers, the wheel or the right button.':'Mientras diriges, arrastrar mueve el haz. Para mover la vista usa dos dedos, la rueda o el botón derecho.'),(EN?'With several fixtures selected, moving a control sets them all the same.':'Con varios aparatos elegidos, al mover un control se igualan todos.'),(EN?'«Selection only» shows just the beams of what you have selected.':'«Solo selección» enseña solo los haces de lo que has elegido.'),(EN?'The beams are approximate: they do not calculate lux or receive signal from the console.':'Los haces son aproximados: no calculan lux ni reciben señal de la mesa.')],
+ c:[(EN?'While you are aiming, dragging moves the beam. To move the view use two fingers, the wheel or the right button.':'Mientras diriges, arrastrar mueve el haz. Para mover la vista usa dos dedos, la rueda o el botón derecho.'),(EN?'With several fixtures selected, moving a control sets them all the same.':'Con varios aparatos elegidos, al mover un control se igualan todos.'),(EN?'«Selection only» shows just the beams of what you have selected.':'«Solo selección» enseña solo los haces de lo que has elegido.'),(EN?'In «Layers» you switch items on and off by group: lighting, power, signal, video and sound, scenery and references. Images and the dossier use the layers you have on.':'En «Capas» enciendes y apagas por grupos: iluminación, corriente, señal, vídeo y sonido, escenografía y referencias. Las imágenes y el dossier salen con las capas que tengas puestas.'),(EN?'«Create signal lines from the patch» links the fixtures of each universe in order. Battery fixtures are left out unless you tick «Include battery fixtures».':'«Crear líneas de señal según el patch» une los focos de cada universo en orden. Los de batería quedan fuera si no marcas «Incluir los focos de batería».'),(EN?'The beams are approximate: they do not calculate lux or receive signal from the console.':'Los haces son aproximados: no calculan lux ni reciben señal de la mesa.')],
  g:[[(EN?'Go to the Visualiser':'Ir al Visor'),'vis','']]},
 {k:'pos',t:(EN?'Positions, groups and fans':'Posiciones, grupos y abanicos'),d:(EN?'So you do not have to aim fixtures one by one.':'Para no dirigir los aparatos uno a uno.'),
  s:[(EN?'Aim a fixture at the spot, open «Positions» and press «Save where it points».':'Dirige un aparato al sitio, abre «Posiciones» y pulsa «Guardar adónde apunta».'),(EN?'For something that may move, such as a lectern, choose it in «Follow an object»: the position will go with it.':'Para algo que se pueda mover, como un atril, elígelo en «Seguir a un objeto»: la posición irá con él.'),(EN?'Select other fixtures and tap the position: they all point there.':'Selecciona otros aparatos y toca la posición: todos apuntan ahí.'),(EN?'If you always use the same ones together, press «Save selection as group».':'Si siempre usas los mismos juntos, pulsa «Guardar la selección como grupo».'),(EN?'With two or more selected, open «Fan» and move «Amount» to fan them in pan, tilt, zoom, intensity or colour.':'Con dos o más elegidos, abre «Abanico» y mueve «Cuánto» para abrirlos en pan, tilt, apertura, intensidad o color.')],
@@ -2322,10 +2340,10 @@ var TUC;function LGk9(){TUC=[
  s:[(EN?'Copy the console\'s .shw file, or a CSV of the patch, to the device.':'Copia al dispositivo el archivo .shw de la mesa, o un CSV del patch.'),(EN?'In Data, choose it in «Receive a show, a library, a MagicQ show (.shw or CSV) or a PDF plan».':'En Datos, elígelo en «Recibir un evento, una biblioteca, un show de MagicQ (.shw o CSV) o un plano en PDF».'),(EN?'Tick the fixture types you want to bring in, and whether to place them in the Plot and the Visualiser too.':'Marca los tipos de aparato que quieras traer y si los colocas también en el Plot y el Visor.'),(EN?'Press «Add as a new show».':'Pulsa «Añadir como evento nuevo».')],
  c:[(EN?'Your other shows do not change, and neither does the MagicQ file.':'Tus otros eventos no cambian y el archivo del show tampoco.'),(EN?'The MagicQ addresses are kept. If you would rather have the app assign them, press «Assign again» in Patch.':'Las direcciones del show se respetan. Si prefieres que las reparta la app, pulsa «Repartir de nuevo» en Patch.')],
  g:[[(EN?'Go to import':'Ir a importar'),'bk',(EN?'Share with colleagues':'Compartir con compañeros')]]},
-{k:'plano',t:(EN?'Create a show from a PDF plan':'Crear un evento desde un plano PDF'),d:(EN?'The app reads the scale, key and drawings on the plan, and builds the patch, the Plot and the Visualiser.':'La app lee la escala, la leyenda y los dibujos del plano, y monta el patch, el Plot y el Visor.'),
- s:[(EN?'In Data, choose the PDF in «Receive a show, a library, a MagicQ show (.shw or CSV) or a PDF plan».':'En Datos, elige el PDF en «Recibir un evento, una biblioteca, un show de MagicQ (.shw o CSV) o un plano en PDF».'),(EN?'Check «Real width of the sheet (m)». It comes from the scale drawn on the plan; if there is none, enter it yourself.':'Comprueba «Ancho real de la hoja (m)». Sale de la escala dibujada en el plano; si no la trae, escríbelo tú.'),(EN?'For each group of fixtures, set «Which fixture it is», its mode and its «Position».':'En cada grupo de focos, di «Qué foco es», su modo y su «Colocación».'),(EN?'If the same symbol stands for two models, press «There is another model» and tap the ones of the second model on the plan.':'Si el mismo símbolo vale para dos modelos, pulsa «Hay otro modelo» y toca en el plano los que sean del segundo.'),(EN?'Untick any objects you do not want, check the heights and press «Add as a new show».':'Desmarca los objetos que no quieras, revisa las alturas y pulsa «Añadir como evento nuevo».')],
- c:[(EN?'It must be a PDF exported from the drawing program. A photo or a scan cannot be read.':'Tiene que ser un PDF exportado del programa de dibujo. Una foto o un escaneo no se puede interpretar.'),(EN?'It finds the fixtures by the lighting colour in the key. If there is no key, it uses yellow.':'Busca los focos por el color de iluminación de la leyenda. Si no hay leyenda, usa el amarillo.'),(EN?'The plan is opened on your device and is not sent anywhere.':'El plano se abre en tu dispositivo y no se envía a ningún sitio.'),(EN?'In the Visualiser you can remove the drawing from the floor with «Plan on the floor», under «Venue and view».':'En el Visor puedes quitar el dibujo del suelo con «Plano en el suelo», en «Sala y vista».')],
- g:[[(EN?'Choose the plan':'Elegir el plano'),'bk',(EN?'Share with colleagues':'Compartir con compañeros')]]},
+{k:'plano',t:(EN?'Start from the PDF plans':'Empezar desde los planos en PDF'),d:(EN?'The app reads the scale, key and drawings on the plans, and builds the patch, the power distribution, the Plot and the Visualiser.':'La app lee la escala, la leyenda y los dibujos de los planos, y monta el patch, la corriente, el Plot y el Visor.'),
+ s:[(EN?'In the «Show:» panel, choose the PDFs in «Upload plan (PDF)». You can pick several at once: you review them one by one.':'En la ficha «Evento:», elige los PDF en «Subir plano (PDF)». Puedes marcar varios a la vez: se revisan de uno en uno.'),(EN?'Check «Show details». Anything you have already written stays as it is.':'Repasa «Datos del evento». Lo que ya hayas escrito no se cambia.'),(EN?'Check «Real width of the sheet (m)». It comes from the scale drawn on the plan; if there is none, enter it yourself.':'Comprueba «Ancho real de la hoja (m)». Sale de la escala dibujada en el plano; si no la trae, escríbelo tú.'),(EN?'For each group of fixtures, set «Which fixture it is», its mode and its «Position».':'En cada grupo de focos, di «Qué foco es», su modo y su «Colocación».'),(EN?'If the same symbol stands for two models, press «There is another model» and tap the ones of the second model on the plan.':'Si el mismo símbolo vale para dos modelos, pulsa «Hay otro modelo» y toca en el plano los que sean del segundo.'),(EN?'In «Unidentified items», say what each piece marked with «?» is. In «New for your library», leave ticked the ones you want to save.':'En «Elementos sin identificar», di qué es cada pieza marcada con «?». En «Nuevos para tu biblioteca», deja marcados los que quieras guardar.'),(EN?'Untick any objects you do not want, check the heights and press «Add to the show».':'Desmarca los objetos que no quieras, revisa las alturas y pulsa «Añadir al evento».')],
+ c:[(EN?'The app remembers what it learns: items, symbols, key colours and which fixture you chose. You can see and delete items and symbols in Data, under «Learned from your plans».':'La app recuerda lo que aprende: elementos, símbolos, colores de la leyenda y qué foco elegiste. Lo ves y lo borras en Datos, en «Aprendido de tus planos».'),(EN?'Plans of the same venue line up automatically, even at different scales. Items that appear on more than one plan are not duplicated.':'Los planos del mismo sitio encajan solos, aunque vayan a otra escala. Lo que se repite de un plano a otro no se duplica.'),(EN?'The electrical plan gives the supplies, distros and cable runs with their lengths. The lighting plan also gives the trusses. Striped strips come in as cable ramps.':'Del plano eléctrico salen las tomas, los cuadros y las tiradas con sus metros. Del de iluminación, también los truss. Las tiras de rayas entran como pasacables.'),(EN?'It must be a PDF exported from the drawing program. A photo or a scan cannot be read.':'Tiene que ser un PDF exportado del programa de dibujo. Una foto o un escaneo no se puede interpretar.'),(EN?'It finds the fixtures by the lighting colour in the key. If there is no key, it uses the one from another plan of the show, or the usual colours.':'Busca los focos por el color de iluminación de la leyenda. Si no hay leyenda, usa la de otro plano del evento o los colores habituales.'),(EN?'The plan is opened on your device and is not sent anywhere.':'El plano se abre en tu dispositivo y no se envía a ningún sitio.'),(EN?'In the Visualiser you can remove the drawing from the floor with «Plan on the floor», under «Layers».':'En el Visor puedes quitar el dibujo del suelo con «Plano en el suelo», en «Capas».')],
+ g:[[(EN?'Choose the plan':'Elegir el plano'),'dip',(EN?'Show:':'Evento:')]]},
 {k:'datos',t:(EN?'Data: backups and sharing':'Datos: copias y compartir'),d:(EN?'Everything is saved only on this device. If you lose it or clear the browser, all you have left is the backup you made.':'Todo se guarda solo en este dispositivo. Si lo pierdes o borras el navegador, solo te queda la copia que hayas hecho.'),
  s:[(EN?'In Data, press «Save backup to a file» after every important change and keep it off the device.':'En Datos, pulsa «Guardar copia en un archivo» después de cada cambio importante y guárdala fuera del dispositivo.'),(EN?'To restore it, or move everything to another phone, choose it in «Backup file» and press «Replace my data».':'Para recuperarla, o pasar todo a otro móvil, elígela en «Archivo de copia» y pulsa «Sustituir mis datos».'),(EN?'To send a single show to a colleague, use «Save this show» or «Share show».':'Para mandar un solo evento a un compañero, usa «Guardar este evento» o «Compartir evento».'),(EN?'Whoever receives it opens it in their Data tab and it is added to what they already have.':'Quien lo recibe lo abre en su pestaña Datos y se añade a lo que ya tiene.')],
  c:[(EN?'Restoring a backup replaces everything you have. If you make a mistake, press «Go back to the data from before the last import».':'Recuperar una copia sustituye todo lo que tengas. Si te equivocas, pulsa «Volver a los datos anteriores a la última importación».'),(EN?'If the save-to-file button does not appear, copy the text in «View the backup as text».':'Si no aparece el botón de guardar en archivo, copia el texto de «Ver la copia como texto».')],
@@ -2459,7 +2477,7 @@ function vAJ(){
  ('<div class="card"><h2>'+(EN?'ChamSys console':'Mesa ChamSys')+'</h2><div class="row">')+[['ports',(EN?'DMX ports on the console':'Puertos DMX de la mesa')],['net',(EN?'First network universe':'Primer universo de red')],['ao',(EN?'Art-Net: output = console +':'Art-Net: salida = mesa +')],['so',(EN?'sACN: output = console +':'sACN: salida = mesa +')]].map(function(x){return'<label style="flex:1 1 40%">'+x[1]+'<input type="number" inputmode="numeric" value="'+c[x[0]]+'" onchange="SET(\'cs.'+x[0]+'\',this.value,\'n\')"></label>'}).join('')+('</div><p class="note" style="margin:8px 0 0">'+(EN?'Used in Patch to assign universes in all shows.':'Se usa en Patch para repartir universos en todos los eventos.')+'</p></div>')+
  ('<div class="card"><h2>'+(EN?'Visualiser pan and tilt':'Pan y tilt del Visor')+'</h2>')+AJck('ip',(EN?'Invert pan':'Invertir pan'))+AJck('it',(EN?'Invert tilt':'Invertir tilt'))+('<p class="note" style="margin:8px 0 0">'+(EN?'Turn this on if the controls run the opposite way to your console. It reverses the controls, the fan and the sign of the degrees. The fixtures do not move, and “Aim” still goes where you tap.':'Actívalo si los controles van al revés que en tu mesa. Cambia el sentido de los controles, del abanico y el signo de los grados. Los focos no se mueven y «Dirigir» sigue yendo a donde tocas.')+'</p></div><h2 style="margin:18px 0 8px">Tutorial</h2>')+vTU();
 }
-function LGre(){LGk0();LGk1();LGk2();LGk3();LGk4();LGk5();LGk6();LGk7();LGk8();LGk9();LGk10()}
+function LGre(){LGk0();LGk1();LGk2();LGk3();LGk4();LGk5();LGk6();LGk7();LGk8();LGk9();LGk10();LGk11()}
 /* ---- fin ajustes ---- */
 /* ---- leer un plano PDF: escala, leyenda, focos y objetos ---- */
 // figuras y textos de una página, en puntos y con el origen arriba a la izquierda
@@ -2537,7 +2555,9 @@ function PGras(c,s){
 }
 function PGrgb(c){return[1,3,5].map(function(i){return parseInt(c.substr(i,2),16)})}
 function PGdc(a,b){a=PGrgb(a);b=PGrgb(b);return Math.max(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1]),Math.abs(a[2]-b[2]))}
-var PGCAT=[['luz',/^(ilumina|luz|luces|light|lx\b)/],['son',/^(sonido|audio|sound|snd)/],['vid',/^(video|av\b|audiovisual|pantalla)/],['moq',/^(moqueta|carpet|tarima|escenario|stage)/],['dec',/^(decora|scen|escenograf|set\b)/]];
+var PGCAT=[['luz',/^(ilumina|luz|luces|light|lx\b)/],['son',/^(sonido|audio|sound|snd)/],['vid',/^(video|av\b|audiovisual|pantalla)/],['moq',/^(moqueta|carpet|tarima|escenario|stage)/],['dec',/^(decora|scen|escenograf|set\b)/],['mob',/^(mobiliario|muebles|furniture)/]];
+// colores habituales, para planos sin leyenda
+var PGPAL={'#ffff00':'luz','#00ff00':'son','#ff0000':'vid','#ff00ff':'dec','#00ffff':'dec','#7aafdf':'moq','#dcdcdc':'mob'};
 function PGn(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
 // puntos por metro: barra gráfica (0, 5, 10…) o escala escrita (1:100)
 function PGscale(D){
@@ -2552,22 +2572,25 @@ function PGscale(D){
  return B;
 }
 // interpreta las figuras: K = puntos por metro. Todo sale en metros desde la esquina del plano
-function PGana(D,K){
+function PGana(D,K,co){
  var col={},sw=[],R={luz:[],obj:[],no:[],W:D.W/K,H:D.H/K},T=D.t,ps=D.p.filter(function(p){return p.c&&p.b[2]-p.b[0]+p.b[3]-p.b[1]>.1});
  // leyenda: cuadradito de color justo a la izquierda de la palabra
  T.forEach(function(t){
   var c=PGCAT.filter(function(c){return c[1].test(PGn(t.s))})[0];if(!c||Math.abs(t.r)>2)return;
   ps.forEach(function(p){
    if(p.c=='#000000'||p.c=='#ffffff'||!p.f)return;var w=p.b[2]-p.b[0],h=p.b[3]-p.b[1],cx=(p.b[0]+p.b[2])/2,cy=(p.b[1]+p.b[3])/2,x0=t.x-t.w/2;
-   if(Math.max(w,h)>t.h*2.2||Math.max(w,h)<t.h*.3||cx>x0||x0-p.b[2]>t.h*2.5||Math.abs(cy-t.y)>t.h*.7)return;
+   if(Math.min(w,h)<Math.max(w,h)*.7||Math.max(w,h)>t.h*2.2||Math.max(w,h)<t.h*.3||cx>x0||x0-p.b[2]>t.h*2.5||Math.abs(cy-t.y)>t.h*.7)return;
    if(!col[p.c])col[p.c]=c[0];sw.push([cx,cy,t.h*1.6]);
   });
  });
- R.ley=Object.keys(col).length>0;
- if(!R.ley)col={'#ffff00':'luz','#00ff00':'son','#ff0000':'vid'};
+ // una sola palabra suelta («ESCENARIO») no es una leyenda
+ var kc={};Object.keys(col).forEach(function(c){kc[col[c]]=1});R.ley=Object.keys(kc).length>1;
+ R.el=PGelec(D,K);
+ if(!R.ley){sw=[];col=R.el?{}:co||APcol()}
+ R.co=R.ley?col:null;
  var cc={};function de(c){if(cc[c]===undefined){var b=65,r='';Object.keys(col).forEach(function(k){var d=PGdc(k,c);if(d<b){b=d;r=col[k]}});cc[c]=r}return cc[c]}
  function cat(k){return ps.filter(function(p){return de(p.c)==k&&!sw.some(function(s){return Math.abs((p.b[0]+p.b[2])/2-s[0])<s[2]&&Math.abs((p.b[1]+p.b[3])/2-s[1])<s[2]})})}
- function pcs(l){return PGcomp(l,.03*K).map(function(c){var q=PGpts(c),o=PGobb(q),z={x:o.x/K,y:o.y/K,w:o.w/K,h:o.h/K,r:o.r,c:c,k:c[0].c},m=0;q.forEach(function(p){m=Math.max(m,Math.hypot(p[0]-o.x,p[1]-o.y))});z.red=o.w>0&&o.h/o.w>.85&&m<o.w*.58;return z})}
+ function pcs(l){return PGcomp(l,.03*K).map(function(c){var q=PGpts(c),o=PGobb(q),z={x:o.x/K,y:o.y/K,w:o.w/K,h:o.h/K,r:o.r,c:c,k:c[0].c},m=0;q.forEach(function(p){m=Math.max(m,Math.hypot(p[0]-o.x,p[1]-o.y))});z.red=o.w>0&&o.h/o.w>(c.length>100?.78:.85)&&m<o.w*.6;return z})}
  function near(z,re,d){var B=null;T.forEach(function(t){var m=re.exec(t.s);if(!m)return;var q=Math.hypot(t.x/K-z.x,t.y/K-z.y)-Math.max(z.w,t.w/K)/2;if(q<d&&(!B||q<B.d))B={d:q,m:m,t:t}});return B}
  function dis(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
  function ob(k,n,z,o){o=o||{};R.obj.push(Object.assign({k:k,g:n,x:z.x,y:z.y,r:z.r},o))}
@@ -2576,18 +2599,27 @@ function PGana(D,K){
  L.forEach(function(z){z.ch=!z.red&&L.filter(function(y){return y!=z&&!y.red&&Math.abs(y.w-z.w)<.15&&dis(y,z)<.95}).length});
  L.forEach(function(z){z.fi=z.ch>1||(z.ch==1&&L.some(function(y){return y!=z&&y.ch>1&&Math.abs(y.w-z.w)<.15&&dis(y,z)<.95}))});
  L.forEach(function(z){
-  var t='';
-  if(z.red&&z.w<=1)t='c';else if(!z.red&&z.w<=1.8&&z.w>.35&&z.h<z.w*.45&&!z.fi)t='b';
+  var t='';// un PAR es un círculo lleno; el dibujo de una cabeza móvil deja huecos
+  var ar=z.c.reduce(function(s,p){return s+(p.f?p.a||0:0)},0)/K/K;z.de=z.red&&(z.h/z.w<.9||ar>0&&ar<z.w*z.w*.785*.955);
+  if(z.red&&z.w<=1)t=z.de?'m':'c';else if(!z.red&&z.w<=1.8&&z.w>.35&&z.h<z.w*.45&&!z.fi)t='b';
   if(!t){R.no.push(z);return}
-  if(t=='b')t=near(z,/panel/i,2.2)?'p':'b';
+  if(t=='b')t=near(z,/panel/i,2.2)||z.w<.92?'p':'b';
   (by[t]=by[t]||[]).push(z);
  });
- ['c','p','b'].forEach(function(t){if(by[t])R.luz.push({t:t,w:by[t].reduce(function(a,z){return a+z.w},0)/by[t].length,l:by[t].map(function(z){return{x:z.x,y:z.y,r:z.r}})})});
+ // los símbolos detallados (cabezas móviles) se separan por tamaño
+ ['c','m','p','b'].forEach(function(t){var G=[];(by[t]||[]).sort(function(a,b){return b.w-a.w}).forEach(function(z){var g=t=='m'&&G.filter(function(g){return Math.abs(g[0].w-z.w)<.07})[0];if(t!='m')g=G[0];if(g)g.push(z);else G.push([z])});
+  G.forEach(function(g){R.luz.push({t:t,w:g.reduce(function(a,z){return a+z.w},0)/g.length,l:g.map(function(z){return{x:z.x,y:z.y,r:z.r}})})})});
+  R.tr=PGtruss(D,K);
+ // pasacables: tira larga con tramos, dos bordes paralelos o hilera de rayas en diagonal
+ function pasa(x,y,r,w){ob('pasa',(EN?'Cable ramp':'Pasacables'),{x:x,y:y,r:r},{W:Math.round(w*10)/10,D:.3})}
+ var dl=[];R.no.forEach(function(z){if(z.w<1.9||z.fi)return;if(z.h>=.2&&z.h<.5&&z.c.length>=6){pasa(z.x,z.y,z.r,z.w);return}if(z.h<.15){var q=dl.filter(function(q){return Math.abs(q.w-z.w)<.1&&dis(q,z)<.45})[0];if(q)pasa((q.x+z.x)/2,(q.y+z.y)/2,z.r,z.w);else dl.push(z)}});
+ var ch=R.no.filter(function(z){return z.fi});
+ while(ch.length){var g=[ch.pop()],gi,gj;for(gi=0;gi<g.length;gi++)for(gj=ch.length-1;gj>=0;gj--)if(dis(g[gi],ch[gj])<.95)g.push(ch.splice(gj,1)[0]);if(g.length<5)continue;var go=PGobb(g.map(function(z){return[z.x*K,z.y*K]}));if(go.h/K<.3)pasa(go.x/K,go.y/K,go.r,go.w/K+.5)}
  // pantallas
  var M=/(\d+(?:[.,]\d+)?)\s*x\s*(\d+(?:[.,]\d+)?)\s*m?\b/i,f=function(v){return parseFloat(v.replace(',','.'))};
  pcs(cat('vid')).forEach(function(z){
   if(z.w<.6||z.h>z.w*.16)return;
-  var a=near(z,/(?:led|pantalla|screen).*?(\d+(?:[.,]\d+)?)\s*x\s*(\d+(?:[.,]\d+)?)/i,2.5),p=near(z,/^(\d{2,3})\s*(?:''|"|”|″|pulgadas|inch)/i,2.5);
+  var a=near(z,/(?:led|pantalla|screen).*?(\d+(?:[.,]\d+)?)\s*x\s*(\d+(?:[.,]\d+)?)/i,2.5),p=near(z,/(?:^|\s)(\d{2,3})\s*(?:''|"|”|″|pulgadas|inch)/i,2.5);
   if(a&&Math.abs(f(a.m[1])-z.w)<z.w*.2)ob('led',((EN?'LED screen':'Pantalla LED')+' ')+a.m[1]+' × '+a.m[2]+' m',z,{W:f(a.m[1]),H:f(a.m[2]),f:1});
   else if(p)ob('tv',((EN?'Screen,':'Pantalla de')+' ')+p.m[1]+'″',z,{W:Math.round(+p.m[1]*2.214)/100,H:Math.round(+p.m[1]*1.245)/100,f:1});
   else if(z.w>=2.4)ob('led',(EN?'LED screen':'Pantalla LED'),z,{W:Math.round(z.w*10)/10,f:1});
@@ -2600,9 +2632,22 @@ function PGana(D,K){
   if(B){
    // el hueco de ese tamaño que más superficie coge: así no cuentan rampas ni faldones
    var U=C.map(function(p){return[(p[0]*co+p[1]*si)/K,(-p[0]*si+p[1]*co)/K]}),best=function(i,w){var s=U.map(function(u){return u[i]}).sort(function(a,b){return a-b}),n=0,o=0,j,m=s[0];for(j=0;j<s.length;j++){while(s[j]-s[o]>w)o++;if(j-o>n){n=j-o;m=(s[j]+s[o])/2}}return m},u=best(0,B.w),v=best(1,B.h);
-   ob('tarima',((EN?'Riser':'Tarima')+' ')+String(B.w)+' × '+String(B.h)+' m',{x:u*co-v*si,y:u*si+v*co,r:z.r},{W:B.w,D:B.h});
-  }else ob('tarima',(EN?'Carpet':'Moqueta'),z,{W:Math.round(z.w*10)/10,D:Math.round(z.h*10)/10,H:.05});
+   ob('tarima',((EN?'Riser':'Tarima')+' ')+String(B.w)+' × '+String(B.h)+' m',{x:u*co-v*si,y:u*si+v*co,r:z.r},{W:B.w,D:B.h,md:1});
+  }else if(z.w*z.h<60)ob('tarima',(EN?'Carpet':'Moqueta'),z,{W:Math.round(z.w*10)/10,D:Math.round(z.h*10)/10,H:.05});
  });
+ // tarimas de otro color, con su medida escrita al lado
+ T.forEach(function(t){
+  var m=M.exec(t.s);if(!m)return;var a=f(m[1]),b=f(m[2]),tt=T.some(function(u){return/tarima|riser|escenario/i.test(u.s)&&Math.abs(u.x-t.x)<t.h*4&&Math.abs(u.y-t.y)<t.h*4.5});if(!tt||a<1.5||b<1)return;
+  if(R.obj.some(function(o){return o.k=='tarima'&&o.W==a&&o.D==b&&Math.hypot(o.x-t.x/K,o.y-t.y/K)<a+3}))return;
+  var B=null;ps.forEach(function(p){if(p.p.length<4||(p.b[2]-p.b[0])<b*.8*K||(p.b[2]-p.b[0])>(a+b)*K)return;var o=PGobb(p.p),d=Math.hypot(o.x-t.x,o.y-t.y)/K-a/2;if(Math.abs(o.w/K-a)<a*.06&&Math.abs(o.h/K-b)<b*.06&&d<3.5&&(!B||d<B.d))B={d:d,o:o}});
+  if(B)ob('tarima',((EN?'Riser':'Tarima')+' ')+a+' × '+b+' m',{x:B.o.x/K,y:B.o.y/K,r:B.o.r},{W:a,D:b,md:1});
+ });
+ // atril: el dibujo pequeño más cercano a la palabra
+ T.forEach(function(t){
+  if(!/^(atril|lectern)\b/i.test(t.s))return;var B=null;ps.forEach(function(p){var w=(p.b[2]-p.b[0])/K,h=(p.b[3]-p.b[1])/K,d=Math.hypot((p.b[0]+p.b[2])/2-t.x,(p.b[1]+p.b[3])/2-t.y)/K;if(Math.max(w,h)<.3||Math.max(w,h)>1||Math.min(w,h)<.2||d>1.6)return;if(!B||d<B.d)B={d:d,x:(p.b[0]+p.b[2])/2/K,y:(p.b[1]+p.b[3])/2/K}});if(B)ob('atril',(EN?'Lecterns':'Atriles'),{x:B.x,y:B.y,r:0});
+ });
+ // mesas rectangulares
+ ps.forEach(function(p){if(!p.f||de(p.c)!='mob'||Math.min.apply(null,PGrgb(p.c))>240||p.p.length<4||p.b[2]-p.b[0]>3*K||p.b[3]-p.b[1]>3*K)return;var o=PGobb(p.p),w=o.w/K,h=o.h/K;if(w<1.3||w>2.7||h<.55||h>1.1||p.a>0&&p.a<o.w*o.h*.45)return;var z={x:o.x/K,y:o.y/K,r:o.r};if(!R.obj.some(function(q){return q.k=='mesa'&&dis(q,z)<.6}))ob('mesa',(EN?'Tables':'Mesas'),z,{W:Math.round(w*10)/10,D:Math.round(h*10)/10,si:0})});
  // sonido
  pcs(cat('son')).forEach(function(z){if(z.w<.22||z.w>1.5||z.h<.12)return;if(z.h>=.33)ob('altavoz',(EN?'Speakers':'Altavoces'),z,{f:1});else ob('cuna',(EN?'Monitors and front fills':'Monitores y front fill'),z,{f:1})});
  // paneles de decorado
@@ -2646,6 +2691,7 @@ function PGana(D,K){
  });
  // pantallas, altavoces y decorados miran hacia el centro de lo montado
  var al=[];R.luz.forEach(function(g){al=al.concat(g.l)});R.obj.forEach(function(o){if(o.k=='mesar')al=al.concat([o,o])});
+ R.obj.filter(function(o){return o.k=='mesa'}).forEach(function(o){if(R.obj.some(function(m){return m.k=='mesar'&&dis(m,o)<1}))o.q=1});R.obj=R.obj.filter(function(o){return!o.q});R.sg=PGsig(D,K);
  R.c=al.length?{x:al.reduce(function(a,p){return a+p.x},0)/al.length,y:al.reduce(function(a,p){return a+p.y},0)/al.length}:{x:R.W/2,y:R.H/2};
  R.obj.forEach(function(o){
   if(o.f){var t=R.c,q=o.r*Math.PI/180;if(o.k=='bast'){var n=R.obj.filter(function(z){return z.k=='tarima'&&dis(z,o)<4}).sort(function(a,b){return dis(a,o)-dis(b,o)})[0];if(n)t=n}
@@ -2655,15 +2701,139 @@ function PGana(D,K){
   o.r=Math.round(((o.r%360)+360)%360*10)/10;if(o.r>180)o.r-=360;
  });
  // título y lugar: los dos textos más grandes de la parte de arriba
+ var fe=null;T.forEach(function(t){var m=/(?:^|[^\d])(\d{1,2})[\/.\-](\d{1,2})[\/.\-](20\d\d|\d\d)(?!\d)/.exec(t.s),e;if(!m||+m[1]>31||+m[2]>12||!+m[1]||!+m[2])return;e=/evento|montaje|show|gala|event\b/i.test(t.s);if(!fe||e&&!fe.ev)fe={d:(m[3].length<3?'20':'')+m[3]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2),ev:e}});R.fe=fe;
+ R.cli='';T.forEach(function(t){var m=/^(?:cliente|client)\s*[:.\-]?\s*(.{2,60})$/i.exec(t.s);if(m&&!R.cli)R.cli=m[1]});
  var ti=T.filter(function(t){return Math.abs(t.r)<2&&t.y<D.H*.22&&/[a-z]{3}/i.test(t.s)}).sort(function(a,b){return b.h-a.h});
  R.tit=ti[0]?ti[0].s:'';R.lug=ti[1]&&ti[1].h>T.reduce(function(a,t){return a+t.h},0)/T.length?ti[1].s:'';
+ R.un=R.el?[]:PGunk();
+ // piezas de color, del tamaño de un objeto, que no son nada de lo anterior
+ function PGunk(){
+  var G=[],by={},hec=R.obj.concat(R.tr.map(function(t){return{x:t.x,y:t.y,r:t.r,W:t.L,D:.8}}));R.luz.forEach(function(g){g.l.forEach(function(q){hec.push({x:q.x,y:q.y,r:0,W:g.w,D:g.w})})});
+  ps.forEach(function(p){
+   if(!p.f)return;var c=PGrgb(p.c),w=(p.b[2]-p.b[0])/K,h=(p.b[3]-p.b[1])/K;if(Math.max.apply(null,c)-Math.min.apply(null,c)<40||Math.max(w,h)>8||sw.some(function(s){return Math.abs((p.b[0]+p.b[2])/2-s[0])<s[2]&&Math.abs((p.b[1]+p.b[3])/2-s[1])<s[2]}))return;
+   var k=Object.keys(by).filter(function(k){return PGdc(k,p.c)<12})[0]||p.c;(by[k]=by[k]||[]).push(p);
+  });
+  Object.keys(by).forEach(function(k){if(by[k].length>6000)return;pcs(by[k]).forEach(function(z){
+   if(z.w<.35||z.w>8||z.h<.2||z.x<.5||z.y<.5||z.x>R.W-.5||z.y>R.H-.5)return;
+   // ha de estar bien rellena: descarta flechas, cotas y rótulos
+   var ar=z.c.reduce(function(s,p){return s+(p.a||0)},0)/K/K;if(ar<z.w*z.h*.6||PGras(z.c,.03*K).F.length*.0009<z.w*z.h*.6)return;
+   if(T.some(function(t){return Math.abs(t.x/K-z.x)<z.w/2+.05&&Math.abs(t.y/K-z.y)<z.h/2+.05&&t.h/K>z.h*.7}))return;
+   if(hec.some(function(o){var a=(o.r||0)*Math.PI/180,x=z.x-o.x,y=z.y-o.y,d=OBK[o.k]||{W:1,D:1};return Math.abs(x*Math.cos(a)+y*Math.sin(a))<(o.W||d.W)/2+.3&&Math.abs(-x*Math.sin(a)+y*Math.cos(a))<(o.D||d.D)/2+.3}))return;
+   var g=G.filter(function(g){return g.c==k&&Math.abs(g.w-z.w)<Math.max(.08,g.w*.1)&&Math.abs(g.h-z.h)<Math.max(.08,g.h*.1)})[0];
+   if(!g){var n=near(z,/^[a-záéíóúñü][a-záéíóúñü .\/-]{3,28}$/i,1.2);g={c:k,w:Math.round(z.w*100)/100,h:Math.round(z.h*100)/100,tx:n?n.t.s.trim():'',l:[]};G.push(g)}
+   g.l.push({x:z.x,y:z.y,r:z.r});
+  })});
+  return G.sort(function(a,b){return b.l.length-a.l.length||b.w*b.h-a.w*a.h}).slice(0,10);
+ }
  return R;
+}
+// tramos rectos dibujados: trazos, o tiras finas rellenas partidas en dos triángulos. Coordenadas en metros
+function PGseg(D,K,ok){
+ var o=[],P=D.p,i,j,k;
+ function add(a,b,c){var l=Math.hypot(a[0]-b[0],a[1]-b[1])/K;if(l>.2)o.push({a:[a[0]/K,a[1]/K],b:[b[0]/K,b[1]/K],l:l,c:c})}
+ function uq(q){var u=[];q.forEach(function(p){if(!u.some(function(v){return Math.hypot(v[0]-p[0],v[1]-p[1])<.02*K}))u.push(p)});return u}
+ for(i=0;i<P.length;i++){
+  var p=P[i];if(!ok(p.c))continue;
+  if(!p.f){for(j=1;j<p.p.length;j++)add(p.p[j-1],p.p[j],p.c);continue}
+  if(p.p.length>6)continue;
+  var u=uq(p.p),n=P[i+1];if(u.length==3&&n&&n.f&&n.c==p.c&&n.p.length<7){var v=uq(u.concat(n.p));if(v.length==4){u=v;i++}}
+  if(u.length!=4)continue;var b=PGobb(u);if(b.h>.5*K||b.w<b.h*1.5)continue;
+  k=b.r*Math.PI/180;add([b.x-Math.cos(k)*b.w/2,b.y-Math.sin(k)*b.w/2],[b.x+Math.cos(k)*b.w/2,b.y+Math.sin(k)*b.w/2],p.c);
+ }
+ return o;
+}
+function PGdseg(p,a,b){var x=b[0]-a[0],y=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*x+(p[1]-a[1])*y)/(x*x+y*y||1)));return Math.hypot(p[0]-a[0]-x*t,p[1]-a[1]-y*t)}
+// plano eléctrico: cuadros, tomas y tiradas con sus metros
+function PGelec(D,K){
+ var T=D.t.map(function(t){return Object.assign({},t,{us:0})}),N=[],C=[],cu=T.filter(function(t){return/^(sub)?cuadro\b|^caja\b|^distro\b/i.test(t.s)}),to=T.filter(function(t){return/^\d{2,3}\s*A(\s+(schuko|cetac|mono|tri)\S*)?$/i.test(t.s)});
+ if(!cu.length&&to.length<2)return null;
+ function cont(t,a,b,rd){var B=null;D.p.forEach(function(p){var w=p.b[2]-p.b[0],h=p.b[3]-p.b[1];if(p.b[0]>t.x||p.b[2]<t.x||p.b[1]>t.y||p.b[3]<t.y||Math.min(w,h)<a*K||Math.max(w,h)>b*K)return;if(rd?Math.abs(w-h)>w*.1||p.p.length<12:p.p.length>12||p.p.length<4)return;if(!B||w*h<B.a)B={a:w*h,b:p.b}});return B&&B.b}
+ function nd(k,t,b,o){b=b||[t.x-t.w/2,t.y-t.h,t.x+t.w/2,t.y+t.h];N.push(Object.assign({k:k,b:b.map(function(v){return v/K}),x:(b[0]+b[2])/2/K,y:(b[1]+b[3])/2/K,us:[]},o))}
+ cu.forEach(function(t){
+  var b=cont(t,.7,9),q=T.filter(function(u){return b?u.x>b[0]&&u.x<b[2]&&u.y>b[1]&&u.y<b[3]:Math.abs(u.x-t.x)<t.w*1.5&&Math.abs(u.y-t.y)<t.h*1.8}),s=q.map(function(u){u.us=1;return u.s}).join(' '),m=/(\d{2,3})\s*A/i.exec(s),o=/A\s*[-–>→]+\s*(\d{1,2})\s*[_x×*]\s*(\d{2,3})/i.exec(s),sk=/schuko/i.test(s);
+  nd('cua',t,b,{a:m?+m[1]:32,no:o?+o[1]:6,ao:o?+o[2]:16,sk:sk});
+ });
+ to.forEach(function(t){if(t.us)return;var b=cont(t,.5,3.5,1);if(!b&&!/schuko|cetac|mono|tri/i.test(t.s))return;t.us=1;nd('toma',t,b,{a:parseInt(t.s,10)})});
+ function dn(n,x,y){return Math.hypot(Math.max(n.b[0]-x,0,x-n.b[2]),Math.max(n.b[1]-y,0,y-n.b[3]))}
+ function cer(x,y,d){var B=null;N.forEach(function(n,i){var q=dn(n,x,y);if(q<d&&(!B||q<B.d))B={d:q,i:i}});return B}
+ // tiradas: tramos de color encadenados; las dos rayitas de la punta de flecha marcan el final
+ var g=PGseg(D,K,function(c){c=PGrgb(c);return Math.max(c[0],c[1],c[2])-Math.min(c[0],c[1],c[2])>90}),V=[],E=[];
+ function vt(p,c){var i;for(i=0;i<V.length;i++)if(V[i].c==c&&Math.hypot(V[i].x-p[0],V[i].y-p[1])<.5)return i;V.push({x:p[0],y:p[1],c:c,e:[]});return V.length-1}
+ g.forEach(function(s){var a=vt(s.a,s.c),b=vt(s.b,s.c);if(a==b)return;E.push({a:a,b:b,l:s.l});V[a].e.push(E.length-1);V[b].e.push(E.length-1)});
+ function ot(e,v){return E[e].a==v?E[e].b:E[e].a}
+ V.forEach(function(v,i){
+  if(v.e.length<3)return;var s=v.e.filter(function(e){return V[ot(e,i)].e.length==1&&E[e].l<1.5}),B=null;
+  s.forEach(function(a){s.forEach(function(b){if(a<b){var d=Math.abs(E[a].l-E[b].l);if(!B||d<B.d)B={d:d,a:a,b:b}}})});
+  if(B&&B.d<.25){v.tip=1;v.e=v.e.filter(function(e){return e!=B.a&&e!=B.b});[B.a,B.b].forEach(function(e){V[ot(e,i)].e=[]})}
+ });
+ var us={};
+ V.forEach(function(v,i){
+  if(v.e.length!=1||us[i])return;var p=[i],c=i,e=v.e[0],L=0;
+  while(e!==undefined){L+=E[e].l;us[c]=1;var n=ot(e,c);p.push(n);c=n;if(us[c])break;var x=V[c].e.filter(function(q){return q!=e});e=x.length==1?x[0]:undefined}us[c]=1;
+  if(L<.8)return;if(V[p[0]].tip)p.reverse();
+  var q=p.map(function(j){return[V[j].x,V[j].y]}),a=cer(q[0][0],q[0][1],3.5),b=cer(q[q.length-1][0],q[q.length-1][1],3.5);if(!a&&!b)return;if(a&&b&&a.i==b.i)b=null;
+  var B=null;T.forEach(function(t){var m=/^(\d{1,3}(?:[.,]\d+)?)\s*m$/i.exec(t.s);if(!m)return;for(var j=1;j<q.length;j++){var d=PGdseg([t.x/K,t.y/K],q[j-1],q[j]);if(d<3&&(!B||d<B.d))B={d:d,t:t,m:m[1]}}});
+  if(B)B.t.us=1;C.push({p:q,a:a?a.i:-1,b:b?b.i:-1,m:B?B.m:''});
+ });
+ // para qué es cada salida: las palabras de al lado
+ T.forEach(function(t){if(t.us||/^[\d.,]+\s*m?$|\d{5}|@|\d\d\/\d\d/i.test(t.s))return;var c=cer(t.x/K,t.y/K,3.2);if(!c)return;if(/adaptador|adapter/i.test(t.s)){N[c.i].ad=1;return}if(/\d+\s*A\b|cetac|^schuko|^shuko|^pared/i.test(t.s))return;N[c.i].us.push(t.s)});
+ return{n:N,c:C};
+}
+// truss: la palabra con su medida, y cerca dos rayas discontinuas paralelas de ese largo
+function PGtruss(D,K){
+ var T=D.t,o=[],sg=null;
+ T.forEach(function(t){
+  if(!/truss|puente|cercha/i.test(t.s))return;
+  var b=T.filter(function(u){return u==t||(Math.abs(u.x-t.x)<Math.max(u.w,t.w)*.6&&u.y>t.y&&u.y-t.y<t.h*2)}),s=b.map(function(u){return u.s}).join(' '),m=/(\d+(?:[.,]\d+)?)\s*m\b/i.exec(s);if(!m)return;
+  var L=parseFloat(m[1].replace(',','.')),x=t.x/K,y=t.y/K,cs=[];if(L<1||L>60)return;
+  if(!sg)sg=PGseg(D,K,function(c){return PGdc(c,'#000000')<70}).filter(function(s){return s.l>.2&&s.l<Math.max(3,L*1.05)});
+  sg.forEach(function(s){
+   var mx=(s.a[0]+s.b[0])/2,my=(s.a[1]+s.b[1])/2;if(Math.hypot(mx-x,my-y)>L+3)return;
+   var u=[(s.b[0]-s.a[0])/s.l,(s.b[1]-s.a[1])/s.l],q=[];
+   sg.forEach(function(z){var v=[(z.b[0]-z.a[0])/z.l,(z.b[1]-z.a[1])/z.l];if(Math.abs(u[0]*v[1]-u[1]*v[0])>.06)return;var d=Math.abs(((z.a[0]+z.b[0])/2-mx)*u[1]-((z.a[1]+z.b[1])/2-my)*u[0]);if(d>.1)return;var a=(z.a[0]-mx)*u[0]+(z.a[1]-my)*u[1],c=(z.b[0]-mx)*u[0]+(z.b[1]-my)*u[1];q.push([Math.min(a,c),Math.max(a,c)])});
+   q.sort(function(a,b){return a[0]-b[0]});var i,a=q[0][0],e=q[0][1];function fin(){if(a<=0&&e>=0&&Math.abs(e-a-L)<L*.07){var A=[mx+u[0]*a,my+u[1]*a],B=[mx+u[0]*e,my+u[1]*e],d=PGdseg([x,y],A,B);if(d<3.5)cs.push({x:(A[0]+B[0])/2,y:(A[1]+B[1])/2,u:u,d:d})}}
+   for(i=1;i<q.length;i++){if(q[i][0]-e>1){fin();a=q[i][0];e=q[i][1]}else e=Math.max(e,q[i][1])}fin();
+  });
+  cs.sort(function(a,b){return a.d-b.d});if(!cs.length)return;
+  var A=cs[0],g=cs.filter(function(c){return Math.hypot(c.x-A.x,c.y-A.y)<1}),B=g.filter(function(c){return Math.abs((c.x-A.x)*A.u[1]-(c.y-A.y)*A.u[0])>.15})[0]||A,r=Math.atan2(A.u[1],A.u[0])*180/Math.PI;if(r>90)r-=180;if(r<=-90)r+=180;
+  s=s.charAt(0).toUpperCase()+s.slice(1).toLowerCase();if(!o.some(function(z){return Math.hypot(z.x-(A.x+B.x)/2,z.y-(A.y+B.y)/2)<.5}))o.push({x:(A.x+B.x)/2,y:(A.y+B.y)/2,r:Math.round(r*10)/10,L:L,n:s});
+ });
+ return o;
+}
+// huella del edificio: figuras negras poco repetidas, para encajar unos planos con otros
+function PGsig(D,K){
+ var h={},o=[];
+ D.p.forEach(function(p){if(PGdc(p.c,'#000000')>60||p.p.length<3)return;var w=(p.b[2]-p.b[0])/K,l=(p.b[3]-p.b[1])/K,d=Math.hypot(w,l);if(d<.7||d>30||Math.min(w,l)<.08)return;var k=Math.round(w*12)+'_'+Math.round(l*12);(h[k]=h[k]||[]).push([w,l,(p.b[0]+p.b[2])/2/D.W,(p.b[1]+p.b[3])/2/D.H])});
+ Object.keys(h).forEach(function(k){if(h[k].length<4)o=o.concat(h[k])});
+ // las mejores son las grandes; se reparten para no quedarse en una esquina
+ o.sort(function(a,b){return b[0]+b[1]-a[0]-a[1]});return o.slice(0,260).map(function(q){return q.map(function(v){return Math.round(v*1e4)/1e4})});
+}
+// A y B: [ancho, alto, x, y] en metros. Devuelve cómo llevar B sobre A: x·s+tx
+function PGfit(A,B){
+ var m=[],v={},b=null,i,k;
+ A.forEach(function(a){B.forEach(function(c){if(Math.abs(a[0]-c[0])<.03+a[0]*.012&&Math.abs(a[1]-c[1])<.03+a[1]*.012)m.push([a[2],a[3],c[2],c[3]])})});
+ m.forEach(function(q){var x=Math.round((q[0]-q[2])/1.5),y=Math.round((q[1]-q[3])/1.5),i,j;for(i=-1;i<2;i++)for(j=-1;j<2;j++){k=(x+i)+'_'+(y+j);v[k]=(v[k]||0)+1;if(!b||v[k]>v[b])b=k}});
+ if(!b)return null;b=b.split('_');var f={s:1,x:b[0]*1.5,y:b[1]*1.5,n:0};
+ [3,1,.4,.25].forEach(function(t){
+  var q=m.filter(function(q){return Math.hypot(q[2]*f.s+f.x-q[0],q[3]*f.s+f.y-q[1])<t}),n=q.length;if(n<4){f.n=0;return}
+  var c=[0,0,0,0];q.forEach(function(z){for(i=0;i<4;i++)c[i]+=z[i]/n});var a=0,d=0;q.forEach(function(z){var x=z[2]-c[2],y=z[3]-c[3];a+=x*(z[0]-c[0])+y*(z[1]-c[1]);d+=x*x+y*y});
+  f.s=d>1?a/d:1;if(Math.abs(f.s-1)>.04)f.s=1;f.x=c[0]-c[2]*f.s;f.y=c[1]-c[3]*f.s;f.n=n;
+ });
+ return f.n>=6?f:null;
 }
 /* abrir, revisar e importar */
 var PGdoc=null;
+var PGcol=[],PGev=false,PGsum=[0,0,0];
 function PGfail(m){PGdoc=null;SHp=null;SHmsg=m;R()}
-function PGopen(f){
- SHp=null;PGdoc=null;SHmsg=(EN?'Reading the plan…':'Leyendo el plano…');R();
+// desde la tarjeta Evento: uno o varios PDF, que se revisan de uno en uno
+function PGfiles(inp){
+ var l=[].slice.call(inp.files||[]);try{inp.value=''}catch(e){}if(!l.length)return;
+ var o=l.filter(function(f){return/\.pdf$/i.test(f.name)||f.type=='application/pdf'});PGev=true;S.bo=true;if(!o.length){SHp=null;SHmsg=(EN?'Choose plans in PDF format.':'Elige planos en PDF.');R();return}PGcol=o.slice(1);PGsum=[0,0,0];PGopen(o[0],true);
+}
+function PGnext(){if(PGcol.length){S.bo=true;PGopen(PGcol.shift(),true);return true}return false}
+function PGskip(){SHcancel();if(!PGnext())PGev=false;R()}
+function PGopen(f,ev){
+ PGev=!!ev;SHp=null;PGdoc=null;SHmsg=(EN?'Reading the plan…':'Leyendo el plano…');R();
  f.arrayBuffer().then(function(ab){IMlib(function(L){
   if(!L)return PGfail((EN?'Opening a PDF needs a connection this time (the reader is downloaded). Connect and try again.':'Para abrir un PDF hace falta conexión esta vez (se descarga el lector). Conéctate e inténtalo de nuevo.'));
   L.getDocument({data:ab}).promise.then(function(d){PGdoc={d:d,L:L,nm:f.name};PGpage(1)}).catch(function(){PGfail((EN?'The PDF could not be read (is it password-protected or damaged?).':'No se pudo leer el PDF (¿tiene contraseña o está dañado?).'))});
@@ -2681,13 +2851,18 @@ function PGpage(n){
  })}).catch(function(){PGfail((EN?'The PDF page could not be read.':'No se pudo leer la página del PDF.'))});
 }
 function PGstart(D,o){
- var k=PGscale(D);SHp=Object.assign({tipo:'pg',D:D,K:k&&k.k,de:k&&k.de,tar:.4,tel:3,z:1,nom:'',lug:''},o);SHmsg='';PGrun();R();
+ var k=PGscale(D);SHp=Object.assign({tipo:'pg',D:D,K:k&&k.k,de:k&&k.de,tar:.4,tel:3,htr:5,z:1,ox:0,oy:0,cur:PGev,ev:PGev,elon:true},o);SHmsg='';PGrun();PGdat();R();
 }
 // equipo y modo que se proponen para cada símbolo
-var PGPRE={c:/astra\s*par\s*7/i,b:/ecl\s*cyc/i};
+var PGPRE={c:/astra\s*par\s*7/i,b:/ecl\s*cyc/i,m:/pixie\s*wash/i};
 // modo que se propone al elegir cada equipo: nombres posibles y canales
-var PGMOD={'Prolights EclProfile CT+':['Standard RGB|Standard',9],'Prolights Astra Profile 400':['Standard',39],'Prolights Astra Par7 Zip':['Standard',14],'Prolights Tribe Lumipar 12IP':['11 CH',11],'Mark Superled 818 IP':['10 CH',10],'Prolights EclCyc 100':['Tour 6 CH 2|Tour 6 CH',6],'ETC fos/4 Fresnel':['Expanded',11],'Prolights Smartbat Plus G2 (batería)':['Basic',5],'Prolights Smartbat Plus G1 (batería)':['10 CH',10],'Showtec EventSpot 1600 Q4 (batería)':['10 CH',10],'Prolights EclPanel TWC':['Theater 17 CH',17]};
-function PGfix(t){var re=t=='c'?/\bpar/i:t=='p'?/panel/i:/barra|\bbar\b/i,i=PGPRE[t]?S.fx.findIndex(function(f){return PGPRE[t].test(f.n)}):-1,c;if(i>=0)return String(i);c=S.fx.map(function(f,i){return i}).filter(function(i){return re.test(S.fx[i].n)});return c.length==1?String(c[0]):'new'}
+var PGMOD={'Prolights EclProfile CT+':['Standard RGB|Standard',9],'Prolights Astra Profile 400':['Standard',39],'Prolights Astra Par7 Zip':['Standard',14],'Prolights Tribe Lumipar 12IP':['11 CH',11],'Mark Superled 818 IP':['10 CH',10],'Prolights EclCyc 100':['Tour 6 CH 2|Tour 6 CH',6],'ETC fos/4 Fresnel':['Expanded',11],'Prolights Smartbat Plus G2 (batería)':['Basic',5],'Prolights Smartbat Plus G1 (batería)':['10 CH',10],'Showtec EventSpot 1600 Q4 (batería)':['10 CH',10],'Prolights EclPanel TWC':['Theater 17 CH',17],'Prolights Pixie Wash XB':['22 Ch',22]};
+function PGfix(t,w){
+ var re=t=='c'?/\bpar/i:t=='p'?/panel/i:t=='m'?/cabeza m[oó]vil|moving/i:/barra|\bbar\b/i,pre=t=='m'&&w>.38?/astra profile/i:PGPRE[t],i=pre?S.fx.findIndex(function(f){return pre.test(f.n)}):-1,c;
+ if(i>=0)return String(i);if(t=='m')return'new';
+ c=S.fx.map(function(f,i){return i}).filter(function(i){return re.test(S.fx[i].n)});return c.length==1?String(c[0]):'new';
+}
+function PGbat(n){return/bater[ií]a|battery|wireless|inal[aá]mbric/i.test(n)}
 function PGmode(v){
  var f=S.fx[+v],p=f&&PGMOD[f.n],r=-1;if(!p)return 0;function k(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,'')}
  p[0].split('|').forEach(function(n){if(r<0)r=f.m.findIndex(function(m){return k(m.n)==k(n)&&m.c==p[1]})});
@@ -2695,18 +2870,47 @@ function PGmode(v){
 }
 function PGrun(){
  var p=SHp;if(!p.K){p.res=(EN?'Plan read. The scale is missing: enter the width of the sheet in metres.':'Plano leído. Falta la escala: escribe cuántos metros mide de ancho la hoja.');p.rows=[];p.pt=[];p.ob=[];return}
- var A=p.A=PGana(p.D,p.K),by={};p.rows=[];p.pt=[];p.ob=[];if(!p.nom){p.nom=A.tit||String(p.nm||'').replace(/\.pdf$/i,'')||(EN?'Plan':'Plano');p.lug=A.lug}
+ var A,by={},P=S.plot,m=P.m,L=p.cur?BGall(P):[],co=null;L.forEach(function(g){if(g.co)co=g.co});
+ A=p.A=PGana(p.D,p.K,co);p.fit=null;
+ // encaja este plano con los que ya tiene el evento, por los muros y pilares que comparten
+ if(p.cur&&!p.man){
+  p.ox=p.oy=0;L.forEach(function(g){if(!g.sg||g.r||!(g.mw>0))return;var old=S.plot.bg,k,z;S.plot.bg=g;k=BGwm()/g.mw;S.plot.bg=old;z=PGfit(g.sg.map(function(q){return[q[0]*k,q[1]*k,(g.x+q[2]*g.w*g.k)/40*m,(g.y+q[3]*g.h*g.k)/40*m]}),A.sg.map(function(q){return[q[0],q[1],q[2]*A.W,q[3]*A.H]}));if(z&&(!p.fit||z.n>p.fit.n))p.fit=z});
+  if(p.fit){var z=p.fit;if(Math.abs(z.s-1)>1e-5){p.K=p.K/z.s;A=p.A=PGana(p.D,p.K,co)}p.ox=z.x;p.oy=z.y}
+ }
+ p.rows=[];p.pt=[];p.ob=[];p.dn=0;p.up=[];
+ function W(q){return{x:q.x+p.ox,y:q.y+p.oy}}
+ var F=p.cur?PLfx():[],O=p.cur?PLob():[],TR=p.cur?PLtr():[];
+ p.tr=A.tr.filter(function(t){var w=W(t),d=TR.some(function(e){return Math.hypot(e.x*m-w.x,e.y*m-w.y)<1});if(d)p.dn++;return!d});
  A.luz.forEach(function(g){
-  var f=PGfix(g.t);
-  p.rows.push({t:g.t,w:g.w,f:f,m:PGmode(f),nn:g.t=='c'?'PAR LED':g.t=='p'?(EN?'LED panel':'Panel LED'):(EN?'LED bar':'Barra LED'),ch:g.t=='p'?4:8,pl:g.t=='p'?'t':'s'});
-  g.l.forEach(function(q){p.pt.push({x:q.x,y:q.y,r:q.r,t:g.t,i:p.rows.length-1})});
+  var l=g.l.filter(function(q){var w=W(q),d=F.some(function(e){return Math.hypot(e.x*m-w.x,e.y*m-w.y)<.5});if(d)p.dn++;return!d}),nt=0;if(!l.length)return;
+  l.forEach(function(q){q.k=-1;p.tr.forEach(function(t,i){var a=t.r*Math.PI/180,x=(q.x-t.x)*Math.cos(a)+(q.y-t.y)*Math.sin(a),y=-(q.x-t.x)*Math.sin(a)+(q.y-t.y)*Math.cos(a);if(Math.abs(x)<t.L/2+.4&&Math.abs(y)<.6){q.k=i;nt++}})});
+  var f=PGfix(g.t,g.w),ap=APfx(g.t,g.w);if(ap)f=ap[0];
+  p.rows.push({t:g.t,w:g.w,f:f,m:ap?ap[1]:PGmode(f),nn:g.t=='c'?'PAR LED':g.t=='p'?(EN?'LED panel':'Panel LED'):g.t=='m'?(g.w>.38?(EN?'Moving head spot':'Cabeza móvil spot'):(EN?'Moving head wash':'Cabeza móvil wash')):(EN?'LED bar':'Barra LED'),ch:g.t=='p'?4:g.t=='m'?16:8,pl:nt>l.length/2?'r':g.t=='p'?'t':g.t=='m'?'c':'s'});
+  l.forEach(function(q){p.pt.push({x:q.x,y:q.y,r:q.r,k:q.k,t:g.t,i:p.rows.length-1})});
  });
- A.obj.forEach(function(o){if(!by[o.g]){by[o.g]={g:o.g,k:o.k,on:true,l:[]};p.ob.push(by[o.g])}by[o.g].l.push(o)});
- p.act=0;p.res=((EN?'Plan read:':'Plano leído:')+' ')+BKpl(p.pt.length,(EN?'fixture':'foco'),(EN?'fixtures':'focos'))+(EN?' and ':' y ')+BKpl(A.obj.length,(EN?'object':'objeto'),(EN?'objects':'objetos'))+(p.de?(EN?'. The scale comes from the plan itself.':'. La escala sale del propio plano.'):'.');
+ A.obj.forEach(function(o){
+  var w=W(o),d=O.filter(function(e){if(e.k!=o.k&&!(/^(altavoz|cuna)$/.test(e.k)&&/^(altavoz|cuna)$/.test(o.k))&&!(/^(led|tv)$/.test(e.k)&&/^(led|tv)$/.test(o.k)))return false;
+   var a=OBv(e,'r')*Math.PI/180,x=w.x-e.x*m,y=w.y-e.y*m,u=x*Math.cos(a)+y*Math.sin(a),v=-x*Math.sin(a)+y*Math.cos(a);return Math.abs(u)<OBv(e,'W')/2+.3&&Math.abs(v)<OBv(e,'D')/2+.5})[0];
+  // ya estaba: si este plano trae su medida escrita, se corrige el que había
+  if(d){p.dn++;if((o.k=='tarima'&&o.md&&OBv(d,'H')<.07)||(o.k=='telon'&&o.W>OBv(d,'W')*1.15)||(o.k=='led'&&o.H&&d.k=='led'&&OBv(d,'H')!=o.H))p.up.push({e:d.id,o:o});return}
+  if(!by[o.g]){by[o.g]={g:o.g,k:o.k,on:true,l:[]};p.ob.push(by[o.g])}by[o.g].l.push(o)});
+ p.el=A.el;if(p.el&&p.cur&&P.e.some(function(e){return e.t=='bd'&&p.el.n.some(function(n){var w=W(n);return Math.hypot(e.x*m-w.x,e.y*m-w.y)<1.5})})){p.dn+=p.el.n.length;p.el=null}
+ var no=p.ob.reduce(function(a,o){return a+o.l.length},0),x=[];
+ if(p.pt.length)x.push(BKpl(p.pt.length,(EN?'fixture':'foco'),(EN?'fixtures':'focos')));if(p.tr.length)x.push(p.tr.length+' '+'truss');if(no)x.push(BKpl(no,(EN?'object':'objeto'),(EN?'objects':'objetos')));if(p.el)x.push(BKpl(p.el.n.filter(function(n){return n.k=='toma'}).length,(EN?'supply':'toma de corriente'),(EN?'supplies':'tomas de corriente')),BKpl(p.el.n.filter(function(n){return n.k=='cua'}).length,(EN?'distro':'cuadro eléctrico'),(EN?'distros':'cuadros eléctricos')),BKpl(p.el.c.length,(EN?'power line':'línea de corriente'),(EN?'power lines':'líneas de corriente')));
+ PGnew();if(p.un.length)x.push(BKpl(p.un.length,(EN?'unidentified item':'elemento sin identificar'),(EN?'unidentified items':'elementos sin identificar')));
+ p.act=0;p.res=((EN?'Plan read:':'Plano leído:')+' ')+(x.length?x.join(', '):(EN?'nothing new to add':'nada nuevo que añadir'))+(p.de?(EN?'. The scale comes from the plan itself.':'. La escala sale del propio plano.'):'.');
 }
-function PGw(v){v=num(v,0);if(!(v>=2&&v<=2000)){SHmsg=(EN?'Enter a width between 2 and 2000 metres.':'Escribe un ancho entre 2 y 2000 metros.');R();return}SHp.K=SHp.D.W/v;SHp.de='';SHmsg='';PGrun();R()}
+function PGauto(n){return!String(n||'').trim()||/^(evento|show)( \d+)?$/i.test(n)}
+// casillas del evento: se respeta lo que ya esté escrito
+function PGdat(){
+ var p=SHp,A=p.A,b=p.cur?S.bolos[S.cur]:{};if(!A)return;
+ p.nom=b.n&&!PGauto(b.n)?b.n:A.tit||String(p.nm||'').replace(/\.pdf$/i,'')||(EN?'Plan':'Plano');p.lug=b.l||A.lug||'';p.cli=(b.ds&&b.ds.cl)||A.cli||'';p.fec=b.d||(A.fe&&A.fe.ev?A.fe.d:'');
+}
+function PGdst(v){SHp.cur=v=='c';SHp.man=false;PGrun();PGdat();R()}
+function PGmv(k,v){SHp[k]=num(v,0);SHp.man=true;PGrun();R()}
+function PGw(v){v=num(v,0);if(!(v>=2&&v<=2000)){SHmsg=(EN?'Enter a width between 2 and 2000 metres.':'Escribe un ancho entre 2 y 2000 metros.');R();return}SHp.K=SHp.D.W/v;SHp.de='';SHmsg='';PGrun();if(SHp.nom===undefined)PGdat();R()}
 function PGq(i){return SHp.pt.filter(function(q){return q.i==i}).length}
-function PGmas(i){var r=SHp.rows[i],n=SHclone(r);n.ex=1;n.f='new';if(r.t=='c')n.nn='PAR LED Zoom';else n.nn+=' 2';SHp.rows.push(n);SHp.act=SHp.rows.length-1;R()}
+function PGmas(i){var r=SHp.rows[i],n=SHclone(r);n.ex=1;n.f='new';if(r.t=='c'){n.nn='PAR LED Zoom';var b=S.fx.findIndex(function(f,j){return PGbat(f.n)&&!SHp.rows.some(function(x){return x.f===String(j)})});if(b>=0){n.f=String(b);n.m=PGmode(b)}}else n.nn+=' 2';SHp.rows.push(n);SHp.act=SHp.rows.length-1;R()}
 function PGtap(ev,el){
  var b=el.getBoundingClientRect(),p=SHp,A=p.A,x=(ev.clientX-b.left)/b.width*A.W,y=(ev.clientY-b.top)/b.height*A.H,B=null,m=26/b.width*A.W,r=p.rows[p.act];if(!r)return;
  p.pt.forEach(function(q){if(q.t!=r.t)return;var d=Math.hypot(q.x-x,q.y-y);if(d<m){m=d;B=q}});
@@ -2717,68 +2921,261 @@ function PGlt(i){return String.fromCharCode(65+i%26)}
 function vPG(){
  var p=SHp,h=p.np>1?('<label style="margin-top:8px">'+(EN?'Page (1 to':'Página (1 a')+' ')+p.np+')<input type="number" inputmode="numeric" min="1" max="'+p.np+'" value="'+p.pag+'" onchange="PGpage(this.value)"></label>':'';
  h+=('<label style="margin-top:8px">'+(EN?'Real width of the sheet (m)':'Ancho real de la hoja (m)')+'<input type="number" inputmode="decimal" value="')+(p.K?Math.round(p.D.W/p.K*10)/10:'')+'" onchange="PGw(this.value)"></label>';
+ var b0=S.bolos[S.cur],lle=!PGemp(b0);
+ if(lle)h+=('<label style="margin-top:8px">'+(EN?'Where it goes':'Dónde va'))+AJop(p.cur?'c':'n',[['c',(EN?'Add to':'Añadir a')+' «'+esc(b0.n)+'»'],['n',(EN?'New show':'Evento nuevo')]],'PGdst(this.value)')+'</label>';
  if(!p.K)return h;
- h+=('<div class="row" style="margin-top:8px"><label>'+(EN?'Name':'Nombre')+'<input value="')+esc(p.nom)+('" onchange="SHp.nom=this.value"></label><label>'+(EN?'Venue':'Lugar')+'<input value="')+esc(p.lug)+'" onchange="SHp.lug=this.value"></label></div>';
+ if(p.cur&&BGall(S.plot).length)h+='<p class="note" style="margin:8px 0 0">'+(p.fit?('<b>'+(EN?'Matched to the previous plan':'Encajado con el plano anterior')+'</b>: ')+p.fit.n+(' '+(EN?'shared points of the building.':'puntos comunes del edificio.')):p.man?(EN?'Placed by hand.':'Colocado a mano.'):('<b>'+(EN?'It could not be matched automatically.':'No he podido encajarlo solo.')+'</b> '+(EN?'Move it until the existing fixtures (empty circles) are in the right place.':'Muévelo hasta que los focos que ya había (círculos vacíos) queden en su sitio.')))+'</p>'+(p.fit?'':('<div class="row" style="margin-top:8px"><label>'+(EN?'Move right (m)':'Mover a la derecha (m)')+'<input type="number" inputmode="decimal" step="any" value="')+Math.round(p.ox*100)/100+('" onchange="PGmv(\'ox\',this.value)"></label><label>'+(EN?'Move down (m)':'Mover hacia abajo (m)')+'<input type="number" inputmode="decimal" step="any" value="')+Math.round(p.oy*100)/100+'" onchange="PGmv(\'oy\',this.value)"></label></div>');
+ h+=('<h2 style="margin:14px 0 4px">'+(EN?'Show details':'Datos del evento')+'</h2><div class="row"><label>'+(EN?'Name':'Nombre')+'<input value="')+esc(p.nom)+('" onchange="SHp.nom=this.value"></label><label>'+(EN?'Venue':'Lugar')+'<input value="')+esc(p.lug)+('" onchange="SHp.lug=this.value"></label></div><div class="row" style="margin-top:8px"><label>'+(EN?'Date':'Fecha')+'<input type="date" value="')+esc(p.fec)+('" onchange="SHp.fec=this.value"></label><label>'+(EN?'Client (for the dossier)':'Cliente (para el dossier)')+'<input value="')+esc(p.cli)+'" onchange="SHp.cli=this.value"></label></div>';
+ if(!p.fec&&p.A.fe)h+=('<div class="row" style="margin-top:8px"><span class="note" style="margin:0;flex:1 1 190px">'+(EN?'The plan is dated':'El plano lleva la fecha')+' ')+BOf(p.A.fe.d)+((EN?', but that looks like the drawing date.':', pero parece la del dibujo.')+'</span><button onclick="SHp.fec=SHp.A.fe.d;R()">'+(EN?'Use that date':'Usar esa fecha')+'</button></div>');
  var A=p.A,rr=Math.max(.3,A.W/95/Math.sqrt(p.z));
  h+='<div id="pgv" style="overflow:auto;max-height:60vh;margin-top:10px;border:2px solid var(--ln);border-radius:8px"><svg viewBox="0 0 '+A.W+' '+A.H+'" style="display:block;width:'+p.z*100+('%;touch-action:pan-x pan-y" onclick="PGtap(event,this)" role="img" aria-label="'+(EN?'Plan with the fixtures found':'Plano con los focos encontrados')+'"><image href="')+p.url+'" width="'+A.W+'" height="'+A.H+'" preserveAspectRatio="none" style="filter:invert(1);opacity:.55"/>'+
-  p.pt.map(function(q){var a=q.i==p.act;return'<circle cx="'+q.x.toFixed(2)+'" cy="'+q.y.toFixed(2)+'" r="'+rr+'" style="fill:'+(a?'var(--ac)':'var(--bg)')+';stroke:var(--ac);stroke-width:'+rr*.18+'"/><text x="'+q.x.toFixed(2)+'" y="'+(q.y+rr*.45).toFixed(2)+'" text-anchor="middle" style="font:700 '+rr*1.25+'px system-ui,sans-serif;fill:'+(a?'var(--bg)':'var(--fg)')+'">'+PGlt(q.i)+'</text>'}).join('')+'</svg></div>'+
+  PGold(rr)+PGunS(rr)+p.pt.map(function(q){var a=q.i==p.act;return'<circle cx="'+q.x.toFixed(2)+'" cy="'+q.y.toFixed(2)+'" r="'+rr+'" style="fill:'+(a?'var(--ac)':'var(--bg)')+';stroke:var(--ac);stroke-width:'+rr*.18+'"/><text x="'+q.x.toFixed(2)+'" y="'+(q.y+rr*.45).toFixed(2)+'" text-anchor="middle" style="font:700 '+rr*1.25+'px system-ui,sans-serif;fill:'+(a?'var(--bg)':'var(--fg)')+'">'+PGlt(q.i)+'</text>'}).join('')+'</svg></div>'+
   ('<div class="row" style="margin-top:8px"><button onclick="PGzoom(2)">'+(EN?'Zoom in':'Acercar')+'</button><button onclick="PGzoom(.5)"')+(p.z<=1?' disabled':'')+('>'+(EN?'Zoom out':'Alejar')+'</button></div>');
- if(!p.rows.length)h+=('<p class="note" style="margin:10px 0 0">'+(EN?'No fixtures found. The app looks for the lighting colour in the key.':'No encuentro focos. La app los busca por el color de iluminación de la leyenda.')+'</p>');
+ if(p.dn)h+='<p class="note" style="margin:10px 0 0">'+p.dn+(' '+(EN?'items were already in the show and are not repeated.':'elementos ya estaban en el evento y no se repiten.')+'</p>');
+ if(!p.rows.length&&!p.dn&&!p.el)h+=('<p class="note" style="margin:10px 0 0">'+(EN?'No fixtures found. The app looks for the lighting colour in the key.':'No encuentro focos. La app los busca por el color de iluminación de la leyenda.')+'</p>');
  p.rows.forEach(function(r,i){
-  var n=PGq(i),fx=S.fx[+r.f],t=r.t=='c'?(EN?'light circles':'círculos de luz'):r.t=='p'?(EN?'light panels':'paneles de luz'):(EN?'light bars':'barras de luz');
+  var n=PGq(i),fx=S.fx[+r.f],t=r.t=='c'?(EN?'light circles':'círculos de luz'):r.t=='m'?(EN?'moving heads':'cabezas móviles'):r.t=='p'?(EN?'light panels':'paneles de luz'):(EN?'light bars':'barras de luz');
   h+='<div class="pos" style="margin-top:10px'+(i==p.act?';border-color:var(--ac)':'')+'"><b>'+PGlt(i)+' · '+n+' '+t+' · '+r.w.toFixed(1).replace('.',EN?'.':',')+(' m</b><div class="row" style="margin-top:6px"><label style="flex:2 1 170px">'+(EN?'Which fixture it is':'Qué foco es')+'<select onchange="SHp.rows[')+i+'].f=this.value;SHp.rows['+i+'].m=PGmode(this.value);R()"><option value="new"'+(r.f=='new'?' selected':'')+('>'+(EN?'New fixture…':'Equipo nuevo…')+'</option><option value="no"')+(r.f=='no'?' selected':'')+('>'+(EN?'Do not import':'No importar')+'</option>')+S.fx.map(function(f,j){return'<option value="'+j+'"'+(r.f===String(j)?' selected':'')+'>'+esc(f.n)+'</option>'}).join('')+'</select></label>';
   if(r.f=='new')h+=('<label style="flex:2 1 120px">'+(EN?'Fixture name':'Nombre del equipo')+'<input value="')+esc(r.nn)+'" onchange="SHp.rows['+i+('].nn=this.value"></label><label style="flex:1 1 90px">'+(EN?'DMX channels':'Canales DMX')+'<input type="number" inputmode="numeric" min="1" max="512" value="')+r.ch+'" onchange="SHp.rows['+i+'].ch=Math.max(1,Math.min(512,Math.floor(num(this.value,1))));R()"></label>';
   else if(fx)h+=('<label>'+(EN?'Mode':'Modo')+'<select onchange="SHp.rows[')+i+'].m=+this.value">'+fx.m.map(function(m,j){return'<option value="'+j+'"'+(r.m==j?' selected':'')+'>'+esc(m.n)+' · '+m.c+' ch</option>'}).join('')+'</select></label>';
-  if(r.f!='no')h+=('<label>'+(EN?'Position':'Colocación'))+AJop(r.pl,[['s',(EN?'On the floor, pointing up':'En el suelo, hacia arriba')],['t',(EN?'On a stand, at 2.5 m':'En trípode, a 2,5 m')],['c',(EN?'Hung at 5 m, pointing down':'Colgado a 5 m, hacia abajo')]],'SHp.rows['+i+'].pl=this.value')+'</label>';
-  h+='</div><div class="row" style="margin-top:8px">'+(i==p.act?('<span class="note" style="margin:0;flex:1 1 190px">'+(EN?'Tap the ones of this type on the plan.':'Toca en el plano los que sean de este tipo.')+'</span>'):'<button onclick="SHp.act='+i+(';R()">'+(EN?'Choose on the plan':'Elegir en el plano')+'</button>'))+(r.ex?'':'<button onclick="PGmas('+i+(')">'+(EN?'There is another model':'Hay otro modelo')+'</button>'))+'</div></div>';
+  if(r.f!='no')h+=('<label>'+(EN?'Position':'Colocación'))+AJop(r.pl,(p.tr.length?[['r',(EN?'On the truss in the plan':'En el truss del plano')]]:[]).concat([['s',(EN?'On the floor, pointing up':'En el suelo, hacia arriba')],['t',(EN?'On a stand, at 2.5 m':'En trípode, a 2,5 m')],['c',(EN?'Hung at 5 m, pointing down':'Colgado a 5 m, hacia abajo')]]),'SHp.rows['+i+'].pl=this.value')+'</label>';
+  h+='</div><div class="row" style="margin-top:8px">'+(i==p.act?('<span class="note" style="margin:0;flex:1 1 190px">'+(EN?'Tap the ones of this type on the plan.':'Toca en el plano los que sean de este tipo.')+'</span>'):'<button onclick="SHp.act='+i+(';R()">'+(EN?'Choose on the plan':'Elegir en el plano')+'</button>'))+(r.ex?'':'<button onclick="PGmas('+i+(')">'+(EN?'There is another model':'Hay otro modelo')+'</button>'))+(r.t=='c'&&i==p.act?('<p class="note" style="margin:6px 0 0;flex:1 1 100%">'+(EN?'The plan does not tell wired, zoom and battery PARs apart.':'El plano no distingue entre PAR con cable, con zoom o de batería.')+'</p>'):'')+'</div></div>';
  });
+ if(p.tr.length)h+='<h2 style="margin:14px 0 4px">Truss</h2>'+p.tr.map(function(t,i){return'<label class="ck"><input type="checkbox"'+(t.off?'':' checked')+' onchange="SHp.tr['+i+'].off=!this.checked"> <span>'+esc(t.n)+'</span></label>'}).join('')+('<label style="margin-top:8px">'+(EN?'Truss height (m)':'Altura del truss (m)')+'<input type="number" inputmode="decimal" value="')+p.htr+'" onchange="SHp.htr=Math.max(.5,Math.min(30,num(this.value,5)))"></label>';
+ if(p.el)h+=('<h2 style="margin:14px 0 4px">'+(EN?'Power':'Corriente')+'</h2><label class="ck"><input type="checkbox"')+(p.elon?' checked':'')+(' onchange="SHp.elon=this.checked"> <span>'+(EN?'Add supplies, distros and cable runs to Power and the Plot':'Añadir tomas, cuadros y tiradas a Cargas y al Plot')+'</span></label><p class="note" style="margin:4px 0 0">')+p.el.n.map(function(n){return esc(PGnn(n))}).join(' · ')+'</p>';
+ h+=vPGnew();
  if(p.ob.length){
   h+=('<h2 style="margin:14px 0 4px">'+(EN?'Objects for the Visualiser':'Objetos para el Visor')+'</h2>')+p.ob.map(function(o,i){return'<label class="ck"><input type="checkbox"'+(o.on?' checked':'')+' onchange="SHp.ob['+i+'].on=this.checked"> <span>'+o.l.length+' × '+esc(o.g)+'</span></label>'}).join('');
   h+='<div class="row" style="margin-top:8px">';if(p.ob.some(function(o){return o.k=='tarima'}))h+=('<label>'+(EN?'Riser height (m)':'Altura de las tarimas (m)')+'<input type="number" inputmode="decimal" value="')+p.tar+'" onchange="SHp.tar=Math.max(.05,Math.min(4,num(this.value,.4)))"></label>';
   if(p.ob.some(function(o){return o.k=='telon'||o.k=='bast'}))h+=('<label>'+(EN?'Height of curtains and flats (m)':'Altura de cortinas y paneles (m)')+'<input type="number" inputmode="decimal" value="')+p.tel+'" onchange="SHp.tel=Math.max(.5,Math.min(20,num(this.value,3)))"></label>';h+='</div>';
  }
- return h+('<p class="note" style="margin:10px 0 0">'+(EN?'The plan does not state the model of each fixture or the heights: check them before creating the show.':'El plano no dice el modelo de cada foco ni las alturas: revísalos antes de crear el evento.')+'</p>');
+ return h+('<p class="note" style="margin:10px 0 0">'+(EN?'The plan does not state the model of each fixture or the heights: check them before you continue.':'El plano no dice el modelo de cada foco ni las alturas: revísalos antes de continuar.')+'</p>');
 }
 // de un extremo a otro, siempre al más cercano, para que las direcciones sigan el cableado
 function PGord(l){var o=[],r=l.slice(),c;if(!r.length)return o;c=r.reduce(function(a,b){return b.x<a.x?b:a});while(c){o.push(c);r.splice(r.indexOf(c),1);var n=null,m=1e9;r.forEach(function(q){var d=Math.hypot(q.x-c.x,q.y-c.y);if(d<m){m=d;n=q}});c=n}return o}
+function PGej(b){return b.z.length==1&&b.z[0].g.length==1&&b.id=='b1'&&/^(Evento|Show) 1$/.test(b.n)&&b.z[0].g[0].q==8&&b.z[0].g[0].f==0&&b.z[0].g[0].m==0}
+function PGemp(b){return!(b.plot&&b.plot.e&&b.plot.e.length)&&(PGej(b)||!b.z.some(function(z){return z.g.length}))&&!(b.lines||[]).length&&!(b.pw||[]).length}
+// focos que ya tiene el evento, para ver si el plano encaja
+function PGold(rr){var p=SHp,m=S.plot.m;return p.cur?PLfx().map(function(e){var x=e.x*m-p.ox,y=e.y*m-p.oy;return x<0||y<0||x>p.A.W||y>p.A.H?'':'<circle cx="'+x.toFixed(2)+'" cy="'+y.toFixed(2)+'" r="'+rr*.7+'" style="fill:none;stroke:var(--mut);stroke-width:'+rr*.2+'"/>'}).join(''):''}
+function PGnn(n){return(n.k=='toma'?(EN?'Supply':'Toma')+' '+n.a+' A':(EN?'Distro':'Cuadro')+' '+n.a+' A → '+n.no+' × '+n.ao+' A')+(n.us.length?' ('+n.us.join(', ')+')':'')}
+function PGelapply(el,ox,oy){
+ var P=S.plot,m=P.m,ids=[],bd=[],c0=Date.now().toString(36);
+ el.n.forEach(function(n,i){
+  var id='n'+c0+i.toString(36),tri=n.a>16?3:1,o=[],k;
+  if(n.k=='toma')S.pw.push({id:id,t:'toma',n:PGnn(n),src:1,i:null,o:[{a:n.a,p:tri,f:1}],from:null});
+  else{for(k=0;k<Math.max(1,Math.min(24,n.no));k++)o.push([n.ao,n.ao>=32&&n.a>=63?3:1]);S.pw.push({id:id,t:n.a>=63?(n.ao>=32?'a':'b'):n.ao>=32?'d':'f',n:PGnn(n),src:0,i:[n.a,tri],o:PWouts(o),from:null})}
+  ids.push(id);var e={id:PLid()+'b'+i.toString(36),t:'bd',node:id,x:(n.x+ox)/m,y:(n.y+oy)/m,n:PGnn(n)};P.e.push(e);bd.push(e.id);
+ });
+ el.c.forEach(function(c,i){
+  var q=c.p.map(function(p){return{x:(p[0]+ox)/m,y:(p[1]+oy)/m}});if(c.a>=0)q[0]={e:bd[c.a]};if(c.b>=0)q[q.length-1]={e:bd[c.b]};
+  P.l.push({id:PLid()+'c'+i.toString(36),k:'p',pts:q,n:c.m?c.m+' m':''});
+ });
+ // conexiones: primero lo que cuelga de las tomas, para saber si llega mono o trifásica
+ var todo=el.c.filter(function(c){return c.a>=0&&c.b>=0}),g=0;
+ todo.sort(function(a,b){return(el.n[a.a].k=='toma'?0:1)-(el.n[b.a].k=='toma'?0:1)});
+ todo.forEach(function(c){
+  var A=PWby(ids[c.a]),B=PWby(ids[c.b]);if(!A||!B||B.src||B.from||PWdesc(B.id)[A.id])return;
+  function lib(f){return A.o.findIndex(function(o,j){return f(o)&&!S.pw.some(function(x){return x.from&&x.from.n==A.id&&x.from.j==j})})}
+  if(A.src&&A.o[0].p==1&&B.i[1]==3){var ad={id:'n'+c0+'a'+(g++),t:'ad',n:(EN?'Adapter':'Adaptador')+' '+A.o[0].a+' A → '+B.i[0]+' A',src:0,i:[A.o[0].a,1],o:[{a:B.i[0],p:1,f:1}],from:{n:A.id,j:0}};S.pw.push(ad);B.i[1]=1;B.o.forEach(function(o){o.p=1;o.f=1});B.from={n:ad.id,j:0};return}
+  var j=lib(function(o){return o.a==B.i[0]&&o.p==B.i[1]});if(j<0)j=lib(function(o){return o.p==B.i[1]});if(j>=0)B.from={n:A.id,j:j};
+ });
+}
 function PGapply(){
- var p=SHp,b,z,P,C,n=0;if(!p.K||!p.A){SHmsg=(EN?'Enter the real width of the sheet first.':'Escribe antes el ancho real de la hoja.');R();return}
+ var p=SHp,b,z,P,C,m,n=0,cur,bad;if(!p.K||!p.A){SHmsg=(EN?'Enter the real width of the sheet first.':'Escribe antes el ancho real de la hoja.');R();return}
  var ls=p.rows.map(function(r,i){return{r:r,l:r.f=='no'?[]:PGord(p.pt.filter(function(q){return q.i==i}))}}).filter(function(x){return x.l.length});
- if(!ls.length&&!p.ob.some(function(o){return o.on})){SHmsg=(EN?'Nothing is ticked to import.':'No hay nada marcado para importar.');R();return}
- b=BOnew(String(p.nom||(EN?'Plan':'Plano')));b.l=String(p.lug||'');if(S.bolos.some(function(x){return x.n==b.n}))b.n+=(' '+(EN?'(imported)':'(importado)'));
- z=b.z[0];P=b.plot;S.bolos.push(b);S.plot=P;C=p.A.c;
+ cur=p.cur||PGemp(S.bolos[S.cur]);
+ if(cur){UNDO(((EN?'Plan added:':'Plano añadido:')+' ')+(p.nm||(EN?'plan':'plano')));b=S.bolos[S.cur];if(PGej(b))b.z[0].g=[]}else{b=BOnew(String(p.nom||(EN?'Plan':'Plano')));if(S.bolos.some(function(x){return x.n==b.n}))p.nom=b.n+(' '+(EN?'(imported)':'(importado)'));S.bolos.push(b);BOsw(S.bolos.length-1)}
+ b.n=String(p.nom||b.n);b.l=String(p.lug||'');b.d=/^\d{4}-\d\d-\d\d$/.test(p.fec)?p.fec:'';if(p.cli){b.ds=b.ds||{};b.ds.cl=String(p.cli)}
+ P=S.plot;m=P.m;C=p.A.c;z=b.z[b.z.length-1];if(!z){z={n:(EN?'Stage':'Escenario'),g:[]};b.z.push(z)}
+ function X(v){return(v+p.ox)/m}function Y(v){return(v+p.oy)/m}
+ var n0=PLfx().length,o0=PLob().length,tid=p.tr.map(function(t){if(t.off)return'';var e={id:PLid()+'t'+(n++).toString(36),t:'tr',x:X(t.x),y:Y(t.y),n:t.n,L:t.L,r:t.r,h:p.htr};P.e.push(e);return e.id});
+ APsave(ls);
+ (p.un||[]).forEach(function(u){if(u.k&&u.k!='no')p.ob.push({g:u.n,k:u.k,on:true,pr:1,l:u.l.map(function(q){return Object.assign({W:u.w,D:u.h},q)})})});
+ p.ob.forEach(function(o){if(o.on)o.l.forEach(function(q){
+  var d=OBK[o.k],c=P.e.filter(function(e){return e.k==o.k}).length,e={id:PLid()+(n++).toString(36),t:'ob',k:o.k,x:X(q.x),y:Y(q.y),n:o.pr?o.g+(o.l.length>1?' '+(o.l.indexOf(q)+1):''):d.n+(c?' '+(c+1):''),r:q.r||0,W:q.W||d.W,H:q.H||(o.k=='tarima'?p.tar:o.k=='telon'||o.k=='bast'?p.tel:d.H),D:q.D||d.D,col:d.c};
+  if(q.si!==undefined)e.si=q.si;if(o.k=='led')e.im='color';if(o.k=='tarima'&&q.H)e.col='#1c2f6b';if(o.k=='mesa'&&!q.si)e.col='#d8d8d8';if(o.pr&&q.c)e.col=q.c;P.e.push(e)})});
+ (p.up||[]).forEach(function(u){var e=PLel(u.e),q=u.o;if(!e)return;e.x=X(q.x);e.y=Y(q.y);e.r=q.r||0;e.W=q.W||e.W;if(q.k=='tarima'){e.D=q.D||e.D;e.H=q.H||p.tar;e.col=OBK.tarima.c}else if(q.H)e.H=q.H});
+ // los focos de truss miran a la tarima más grande
+ var st=PLob().filter(function(e){return e.k=='tarima'&&e.H>.1}).sort(function(a,b){return b.W*b.D-a.W*a.D})[0];
  ls.forEach(function(x){
-  var r=x.r,f=+r.f,m=r.m;
+  var r=x.r,f=+r.f,md=r.m;
   if(r.f=='new'){
    var nn=String(r.nn||'').trim()||(EN?'Fixture':'Equipo');f=S.fx.findIndex(function(q){return q.n==nn});if(f<0){S.fx.push({n:nn,m:[]});f=S.fx.length-1}
-   m=S.fx[f].m.findIndex(function(q){return q.c==r.ch});if(m<0){S.fx[f].m.push({n:r.ch+(' '+(EN?'channels':'canales')),c:r.ch});m=S.fx[f].m.length-1}
+   md=S.fx[f].m.findIndex(function(q){return q.c==r.ch});if(md<0){S.fx[f].m.push({n:r.ch+(' '+(EN?'channels':'canales')),c:r.ch});md=S.fx[f].m.length-1}
   }
-  z.g.push({f:f,m:m,q:x.l.length,pr:'dmx'});
+  z.g.push({f:f,m:md,q:x.l.length,pr:'dmx'});
   x.l.forEach(function(q){
-   PLnewfx(S.fx[f].n,q.x,q.y);var e=P.e[P.e.length-1];e.id+=(n++).toString(36);
+   PLnewfx(S.fx[f].n,X(q.x),Y(q.y));var e=P.e[P.e.length-1],tr=r.pl=='r'&&q.k>=0&&tid[q.k];e.id+=(n++).toString(36);
    if(r.pl=='s'){e.su=1;e.h=.2;e.pan=0;e.tilt=0}
-   else if(r.pl=='c'){e.su=0;e.h=5;e.pan=0;e.tilt=0}
-   else{e.su=0;e.h=2.5;var a=(q.r||0)*Math.PI/180,u=[-Math.sin(a),Math.cos(a)];if(u[0]*(C.x-q.x)+u[1]*(C.y-q.y)<0)u=[-u[0],-u[1]];Object.assign(e,VSangles(e,[0,2.5,0],[u[0]*5,1,u[1]*5]))}
+   else if(tr||r.pl=='c'||r.pl=='r'){
+    e.su=0;e.h=tr||r.pl=='r'?p.htr:5;e.pan=0;e.tilt=0;if(tr)e.tr=tr;
+    if(tr&&st){var a=st.r*Math.PI/180,u=((e.x-st.x)*Math.cos(a)+(e.y-st.y)*Math.sin(a))*m;u=Math.max(-st.W*.42,Math.min(st.W*.42,u));Object.assign(e,VSangles(e,[e.x*m,e.h,e.y*m],[st.x*m+Math.cos(a)*u,st.H+1.2,st.y*m+Math.sin(a)*u]))}
+   }else{e.su=0;e.h=2.5;var a=(q.r||0)*Math.PI/180,u=[-Math.sin(a),Math.cos(a)];if(u[0]*(C.x-q.x)+u[1]*(C.y-q.y)<0)u=[-u[0],-u[1]];Object.assign(e,VSangles(e,[0,2.5,0],[u[0]*5,1,u[1]*5]))}
   });
  });
- p.ob.forEach(function(o){if(o.on)o.l.forEach(function(q){
-  var d=OBK[o.k],c=P.e.filter(function(e){return e.k==o.k}).length,e={id:PLid()+(n++).toString(36),t:'ob',k:o.k,x:q.x,y:q.y,n:d.n+(c?' '+(c+1):''),r:q.r||0,W:q.W||d.W,H:q.H||(o.k=='tarima'?p.tar:o.k=='telon'||o.k=='bast'?p.tel:d.H),D:q.D||d.D,col:d.c};
-  if(q.si!==undefined)e.si=q.si;if(o.k=='led')e.im='color';if(o.k=='tarima'&&q.H)e.col='#1c2f6b';P.e.push(e)})});
- var cv=p.cv,nm=p.nm,mw=p.A.W;SHp=null;PGdoc=null;SHmsg='';BOsw(S.bolos.length-1);S.tab='vis';S.vso=true;
- var q=VSroom();VScam.x=C.x-q.cx;VScam.z=C.y-q.cz;VScam.d=Math.min(60,Math.max(14,q.w*.6));
- if(cv)IMfinish(cv,nm||(EN?'plan':'plano'),{mw:mw,msg:(EN?'Placed to scale.':'Colocado a escala.')});
- VSmsg=((EN?'Show created with':'Evento creado con')+' ')+BKpl(PLfx().length,(EN?'fixture':'foco'),(EN?'fixtures':'focos'))+(EN?' and ':' y ')+BKpl(PLob().length,(EN?'object':'objeto'),(EN?'objects':'objetos'))+(EN?'. Check models in Patch and heights here.':'. Revisa modelos en Patch y alturas aquí.');R();
+ if(p.el&&p.elon)PGelapply(p.el,p.ox,p.oy);
+ var cv=p.cv,nm=p.nm,mw=p.A.W,sg=p.A.sg,co=p.A.co,ox=p.ox,oy=p.oy,ev=p.ev,apn=p.apn;SHp=null;PGdoc=null;SHmsg='';
+ if(cv){
+  if(P.bg){P.bgs=P.bgs||[];P.bgs.push(P.bg);P.bg=null}
+  IMfinish(cv,nm||(EN?'plan':'plano'),{mw:mw,msg:(EN?'Placed to scale.':'Colocado a escala.')});
+  var g=P.bg;if(g){g.x=ox/m*40;g.y=oy/m*40;g.mw=mw;g.sg=sg;if(co)g.co=co;BGfit()}
+ }
+ VSsel={};VSob=null;
+ var q=VSroom();VScam.x=C.x+ox-q.cx;VScam.z=C.y+oy-q.cz;VScam.d=Math.min(60,Math.max(14,Math.min(q.w,mw)*.6));
+ if(!ev)PGsum=[0,0,0];PGsum[0]+=PLfx().length-n0;PGsum[1]+=PLob().length-o0;PGsum[2]+=apn||0;
+ VSmsg=(cur?(EN?'Plan added':'Plano añadido'):(EN?'Show created':'Evento creado'))+': '+BKpl(PGsum[0],(EN?'fixture':'foco'),(EN?'fixtures':'focos'))+(EN?' and ':' y ')+BKpl(PGsum[1],(EN?'object':'objeto'),(EN?'objects':'objetos'))+(EN?'. Check models in Patch and heights here.':'. Revisa modelos en Patch y alturas aquí.')+(PGsum[2]?' '+BKpl(PGsum[2],(EN?'new item saved':'elemento nuevo guardado'),(EN?'new items saved':'elementos nuevos guardados'))+(' '+(EN?'in your library.':'en tu biblioteca.')):'');
+ if(ev&&PGnext())return;
+ PGev=false;S.tab='vis';R();
+}
+/* planos del evento: P.bg es el que se ve y P.bgs los demás */
+function BGall(P){return[P.bg].concat(P.bgs||[]).filter(Boolean).sort(function(a,b){return a.i<b.i?-1:1})}
+function BGpick(i){var P=S.plot,j=(P.bgs||[]).findIndex(function(g){return g.i==i});if(j<0)return;var o=P.bg;P.bg=P.bgs[j];P.bg.on=true;if(o)P.bgs[j]=o;else P.bgs.splice(j,1);R()}
+function BGrem(i){var P=S.plot;if(P.bg&&P.bg.i==i){BGdel();return}P.bgs=(P.bgs||[]).filter(function(g){return g.i!=i});IMfree(i);R()}
+function vBGs(){
+ var l=BGall(S.plot),P=S.plot;if(!l.length)return'';
+ return l.map(function(g){var on=P.bg&&P.bg.i==g.i;return'<div class="row" style="margin-top:6px"><button class="pt'+(on?' on':'')+'" style="flex:1 1 180px;text-align:left" aria-pressed="'+on+'" onclick="BGpick(\''+g.i+'\')">'+(on?'● ':'○ ')+esc(PLshort(String(g.nm||(EN?'plan':'plano')).replace(/\.pdf$/i,''),38))+'</button><button class="x" onclick="BGrem(\''+g.i+('\')">'+(EN?'Remove':'Quitar')+'</button></div>')}).join('');
+}
+// bloque de la tarjeta Evento
+function vEvp(){
+ var l=BGall(S.plot),h=('<h2 style="margin-top:12px">'+(EN?'Show plans':'Planos del evento')+'</h2>');
+ if(!l.length)h+=('<p class="note" style="margin:0 0 8px">'+(EN?'Start here: upload the plan as a PDF and the app fills in the details, the patch, the Plot and the Visualiser. You can choose several at once.':'Empieza por aquí: sube el plano en PDF y la app rellena los datos, el patch, el Plot y el Visor. Puedes elegir varios a la vez.')+'</p>');
+ h+=vBGs()+(l.length>1?('<p class="note" style="margin:6px 0 0">'+(EN?'The selected one is shown as the Plot background and on the Visualiser floor.':'El marcado es el que se ve de fondo en Plot y en el suelo del Visor.')+'</p>'):'');
+ h+='<label style="margin-top:8px">'+(l.length?(EN?'Add more plans (PDF)':'Añadir más planos (PDF)'):(EN?'Upload plan (PDF)':'Subir plano (PDF)'))+'<input type="file" multiple accept=".pdf,application/pdf" onchange="PGfiles(this)"></label>';
+ if(PGev&&SHmsg)h+='<p class="note" role="status" style="margin:8px 0 0"><b>'+esc(SHmsg)+'</b></p>';
+ if(PGev&&SHp&&SHp.tipo=='pg')h+='<div class="pos" style="margin-top:10px"><b>'+esc(PLshort(SHp.nm||'',44))+'</b><br><b>'+esc(SHp.res)+'</b>'+vPG()+'<div class="row" style="margin-top:8px"><button onclick="SHapply()" style="flex:2">'+(SHp.cur?(EN?'Add to the show':'Añadir al evento'):(EN?'Create new show':'Crear evento nuevo'))+'</button><button class="x" onclick="PGskip()">'+(PGcol.length?(EN?'Skip this plan':'Saltar este plano'):(EN?'Cancel':'Cancelar'))+'</button></div>'+(PGcol.length?('<p class="note" style="margin:8px 0 0">'+(EN?'Next:':'Después:')+' ')+PGcol.map(function(f){return esc(PLshort(f.name,38))}).join(', ')+'</p>':'')+'</div>';
+ return h;
 }
 /* el plano de fondo del Plot, dibujado en el suelo del Visor */
 var PGtx=null;
 function PGfloor(r){
- var g=S.plot.bg;if(!g||g.on===false||VSs().pla===false||!IMdata[g.i])return null;var k=g.i+(g.inv?'i':'');
+ var g=S.plot.bg;if(!g||g.on===false||!LYon('pla')||!IMdata[g.i])return null;var k=g.i+(g.inv?'i':'');
  if(!PGtx||PGtx.k!=k){
   var o=PGtx={k:k},im=new Image();im.onload=function(){if(PGtx!=o)return;var c=document.createElement('canvas'),x;c.width=c.height=2048;x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,2048,2048);x.drawImage(im,0,0,2048,2048);if(g.inv){x.globalCompositeOperation='difference';x.fillStyle='#fff';x.fillRect(0,0,2048,2048)}o.G={key:'suelo',cv:c};if(VSp&&VSp.tx&&VSp.tx.suelo){VSgl.deleteTexture(VSp.tx.suelo);delete VSp.tx.suelo}VSask2()};im.src=IMurl(g.i);
  }
  if(!PGtx.G)return null;
  var m=S.plot.m/40,a=-g.r*Math.PI/180,c=Math.cos(a),s=Math.sin(a),w=r.w/2,d=r.d/2,q=[[-w,-d],[w,-d],[w,d],[-w,d]].map(function(p){var x=(p[0]+r.cx)/m-g.x,y=(p[1]+r.cz)/m-g.y;return[p[0],.014,p[1],0,1,0,1,1,1,(x*c-y*s)/g.k/g.w,(x*s+y*c)/g.k/g.h]});
  return[].concat(q[0],q[1],q[2],q[0],q[2],q[3]);
+}
+/* biblioteca aprendida de los planos: S.apr = {ob: elementos, si: símbolos, co: colores de leyenda, fo: focos} */
+function APr(){if(!S.apr)S.apr={ob:[],si:[],co:{},fo:[]};return S.apr}
+function APcol(){
+ var a=S.apr&&S.apr.co,o={},k={};if(!a||!Object.keys(a).length)return PGPAL;
+ Object.keys(a).forEach(function(c){o[c]=a[c];k[a[c]]=1});Object.keys(PGPAL).forEach(function(c){if(!k[PGPAL[c]]&&!o[c])o[c]=PGPAL[c]});return o;
+}
+// foco que se eligió la última vez para ese símbolo
+function APfx(t,w){
+ var a=((S.apr&&S.apr.fo)||[]).filter(function(x){return x.t==t&&Math.abs(x.w-w)<.07})[0],i,j;if(!a)return null;
+ i=S.fx.findIndex(function(f){return f.n==a.f});if(i<0)return null;j=S.fx[i].m.findIndex(function(m){return m.n==a.m});return[String(i),j<0?PGmode(i):j];
+}
+function APsame(a,b){function c(x,y){return Math.abs(x-y)<.15}return a.k==b.k&&a.n==b.n&&(/^(telon|bast|pasa)$/.test(a.k)||c(a.W,b.W)&&c(a.D,b.D)&&c(a.H,b.H))}
+function APlab(o){return(o.n||OBd(o).n)+(/^(telon|bast|pasa)$/.test(o.k)?'':' · '+PGm1(o.W)+' × '+PGm1(o.k=='led'||o.k=='tv'?o.H:o.D)+' m')}
+function PGm1(v){return String(Math.round(v*100)/100).replace('.',EN?'.':',')}
+function APitem(o,q){var d=OBK[o.k];return{k:o.k,n:o.n||'',W:q.W||d.W,H:q.H||(o.k=='tarima'?.4:o.k=='telon'||o.k=='bast'?3:d.H),D:q.D||d.D,col:q.c||d.c}}
+// qué trae este plano que no esté ya en la biblioteca, y qué piezas no se reconocen
+function PGnew(){
+ var p=SHp,A=p.A,old=p.un||[],off={},ap=S.apr||{ob:[],si:[]},m=S.plot.m;(p.nu||[]).forEach(function(n){if(!n.on)off[APlab(n.o)]=1});p.nu=[];p.un=[];
+ // símbolos ya conocidos: se añaden solos
+ (A.un||[]).forEach(function(u){
+  var l=u.l.filter(function(q){return!p.cur||!PLob().some(function(e){return Math.hypot(e.x*m-q.x-p.ox,e.y*m-q.y-p.oy)<.5})});if(!l.length){p.dn+=u.l.length;return}
+  var s=ap.si.filter(function(s){return PGdc(s.c,u.c)<40&&Math.abs(s.w-u.w)<Math.max(.1,s.w*.12)&&Math.abs(s.h-u.h)<Math.max(.1,s.h*.12)})[0];
+  if(s){if(s.k!='no')p.ob.push({g:s.n||OBK[s.k].n,k:s.k,on:true,pr:1,l:l.map(function(q){return Object.assign({W:u.w,D:u.h,c:u.c},q)})});return}
+  var o=old.filter(function(z){return z.c==u.c&&Math.abs(z.w-u.w)<.02&&Math.abs(z.h-u.h)<.02})[0];
+  p.un.push({c:u.c,w:u.w,h:u.h,l:l,n:o?o.n:u.tx||'',k:o?o.k:''});
+ });
+ p.ob.forEach(function(o){o.l.forEach(function(q){var it=APitem({k:o.k,n:o.pr&&o.g!=OBK[o.k].n?o.g:''},q);if(ap.ob.concat(p.nu.map(function(n){return n.o})).some(function(x){return APsame(x,it)}))return;p.nu.push({o:it,on:!off[APlab(it)],g:o})})});
+}
+function PGunS(rr){return(SHp.un||[]).map(function(u,i){return u.l.map(function(q){return'<g transform="translate('+q.x.toFixed(2)+','+q.y.toFixed(2)+')"><rect x="'+(-u.w/2)+'" y="'+(-u.h/2)+'" width="'+u.w+'" height="'+u.h+'" transform="rotate('+(q.r||0)+')" style="fill:none;stroke:var(--fg);stroke-width:'+rr*.25+';stroke-dasharray:'+rr*.6+' '+rr*.4+'"/><text y="'+rr*.5+'" text-anchor="middle" style="fill:var(--fg);font-size:'+rr*1.6+'px;font-weight:700">?'+(i+1)+'</text></g>'}).join('')}).join('')}
+function vPGnew(){
+ var p=SHp,h='';
+ if(p.un&&p.un.length)h+=('<h2 style="margin:14px 0 4px">'+(EN?'Unidentified items':'Elementos sin identificar')+'</h2><p class="note" style="margin:0 0 6px">'+(EN?'They are marked with “?” on the plan. Say what each one is and the app will recognise it in future plans.':'Están marcados con «?» en el plano. Di qué es cada uno y la app lo reconocerá en los próximos planos.')+'</p>')+p.un.map(function(u,i){return'<div class="pos" style="margin-top:8px"><b><span style="display:inline-block;width:14px;height:14px;border:1px solid var(--ln);background:'+u.c+'"></span> ?'+(i+1)+' · '+BKpl(u.l.length,(EN?'piece':'pieza'),(EN?'pieces':'piezas'))+' · '+PGm1(u.w)+' × '+PGm1(u.h)+(' m</b><div class="row" style="margin-top:6px"><label>'+(EN?'What it is':'Qué es'))+AJop(u.k,[['',(EN?'Do not add':'No añadir')],['no',(EN?'Do not add or ask again':'No añadir ni volver a preguntar')]].concat(Object.keys(OBK).map(function(k){return[k,OBK[k].n]})),'SHp.un['+i+'].k=this.value;R()')+'</label>'+(u.k&&u.k!='no'?('<label>'+(EN?'Name':'Nombre')+'<input value="')+esc(u.n)+'" onchange="SHp.un['+i+'].n=this.value"></label>':'')+'</div></div>'}).join('');
+ if(p.nu&&p.nu.length)h+=('<h2 style="margin:14px 0 4px">'+(EN?'New for your library':'Nuevos para tu biblioteca')+'</h2><p class="note" style="margin:0 0 6px">'+(EN?'This plan has items you did not have. Untick any you do not want to save: they still go into the show.':'Este plano trae elementos que no tenías. Desmarca los que no quieras guardar: en el evento entran igual.')+'</p><div class="row"><button onclick="PGnuA(true)">'+(EN?'Tick all':'Marcar todos')+'</button><button onclick="PGnuA(false)">'+(EN?'None':'Ninguno')+'</button></div>')+p.nu.map(function(n,i){return'<label class="ck"><input type="checkbox"'+(n.on?' checked':'')+' onchange="SHp.nu['+i+'].on=this.checked"> <span>'+esc(APlab(n.o))+'</span></label>'}).join('');
+ return h;
+}
+function PGnuA(v){SHp.nu.forEach(function(n){n.on=v});R()}
+function APsave(ls){
+ var p=SHp,a=APr(),n=0;
+ (p.un||[]).forEach(function(u){
+  if(!u.k)return;u.n=String(u.n||'').trim().slice(0,60);if(u.k!='no'&&!u.n)u.n=OBK[u.k].n;a.si.push({c:u.c,w:u.w,h:u.h,k:u.k,n:u.k=='no'?'':u.n});
+  if(u.k!='no'){var it=APitem({k:u.k,n:u.n==OBK[u.k].n?'':u.n},{W:u.w,D:u.h,c:u.c});if(!a.ob.some(function(x){return APsame(x,it)})){a.ob.push(it);n++}u.l.forEach(function(q){q.c=u.c})}
+ });
+ (p.nu||[]).forEach(function(x){if(x.on&&x.g.on!==false){a.ob.push(x.o);n++}});
+ if(p.A.co)Object.keys(p.A.co).forEach(function(c){a.co[c]=p.A.co[c]});
+ ls.forEach(function(x){if(x.r.ex||x.r.f=='new'||!S.fx[+x.r.f])return;var f=S.fx[+x.r.f],w=x.r.w;a.fo=a.fo.filter(function(y){return!(y.t==x.r.t&&Math.abs(y.w-w)<.07)});a.fo.push({t:x.r.t,w:Math.round(w*100)/100,f:f.n,m:(f.m[+x.r.m]||{n:''}).n})});
+ p.apn=n;
+}
+function APdel(i){UNDO((EN?'Item removed from the library':'Elemento quitado de la biblioteca'));S.apr.ob.splice(i,1);R()}
+function APdsi(i){UNDO((EN?'Symbol forgotten':'Símbolo olvidado'));S.apr.si.splice(i,1);R()}
+function APopts(){var l=(S.apr&&S.apr.ob)||[];return l.length?'<optgroup label="De tus planos">'+l.map(function(o,i){return'<option value="a:'+i+'">'+esc(APlab(o))+'</option>'}).join('')+'</optgroup>':''}
+// al recibir la biblioteca de un compañero se suma a la propia
+function APmerge(b){if(!b)return;var a=APr();b.ob.forEach(function(o){if(!a.ob.some(function(x){return APsame(x,o)}))a.ob.push(o)});b.si.forEach(function(s){if(!a.si.some(function(x){return x.c==s.c&&Math.abs(x.w-s.w)<.1&&Math.abs(x.h-s.h)<.1}))a.si.push(s)});Object.keys(b.co).forEach(function(c){if(!a.co[c])a.co[c]=b.co[c]})}
+function vAP(){
+ var a=S.apr;if(!a||!(a.ob.length||a.si.length))return'';
+ return'<details class="card"'+(S.vap?' open':'')+(' ontoggle="S.vap=this.open"><summary>'+(EN?'Learned from your plans (':'Aprendido de tus planos ('))+a.ob.length+(')</summary><p class="note" style="margin:8px 0 0">'+(EN?'You will also find them in the Visualiser and Plot when you add an object. They are included in the backup and when you share your library.':'Los encuentras también en Visor y Plot, al añadir un objeto. Van en la copia de seguridad y al compartir tu biblioteca.')+'</p>')+a.ob.map(function(o,i){return'<div class="row" style="margin-top:6px;align-items:center"><span style="flex:1 1 180px">'+esc(APlab(o))+'</span><button class="x" onclick="APdel('+i+(')">'+(EN?'Remove':'Quitar')+'</button></div>')}).join('')+(a.si.length?('<h2 style="margin:14px 0 4px">'+(EN?'Symbols it recognises':'Símbolos que reconoce')+'</h2>')+a.si.map(function(s,i){return'<div class="row" style="margin-top:6px;align-items:center"><span style="flex:1 1 180px"><span style="display:inline-block;width:14px;height:14px;border:1px solid var(--ln);background:'+s.c+'"></span> '+(s.k=='no'?(EN?'Do not ask again':'No preguntar más'):esc(s.n))+' · '+PGm1(s.w)+' × '+PGm1(s.h)+' m</span><button class="x" onclick="APdsi('+i+(')">'+(EN?'Forget':'Olvidar')+'</button></div>')}).join(''):'')+'</details>';
+}
+function fixApr(o){
+ var a=o.apr,hx=/^#[0-9a-f]{6}$/i;if(!fo(a)){FIXN++;delete o.apr;return}
+ // se ejecuta al arrancar, antes de que exista OBK: la lista va aquí escrita
+ function ok(k){return/^(atril|micro|ref|tv|led|proy|mesa|mesar|mesab|mesaa|silla|sillon|bast|telon|tarima|planta|altavoz|cuna|persona|pasa)$/.test(k)}function fl(l,f){return fa(l).filter(function(x){var k=fo(x)&&f(x);if(!k)FIXN++;return k}).slice(0,400)}
+ a.ob=fl(a.ob,function(x){return ok(x.k)});a.ob.forEach(function(x){x.n=fs(x.n,'');x.W=fn(x.W,1,.05,60);x.H=fn(x.H,1,.05,60);x.D=fn(x.D,1,.05,60);if(!hx.test(x.col))x.col='#888888'});
+ a.si=fl(a.si,function(x){return hx.test(x.c)&&x.w>0&&x.h>0&&(x.k=='no'||ok(x.k))});a.si.forEach(function(x){x.n=fs(x.n,'')});
+ a.fo=fl(a.fo,function(x){return/^[cmpb]$/.test(x.t)&&x.w>0&&typeof x.f=='string'});a.fo.forEach(function(x){x.m=fs(x.m,'')});
+ if(!fo(a.co))a.co={};Object.keys(a.co).forEach(function(c){if(!/^#[0-9a-f]{6}$/.test(c)||!/^(luz|son|vid|moq|dec|mob)$/.test(a.co[c])){FIXN++;delete a.co[c]}});
+}
+/* capas del Visor */
+function LYgs(){
+ var ty=[];PLfx().forEach(function(e){if(ty.indexOf(e.f)<0)ty.push(e.f)});
+ function no(a){return PLob().filter(function(e){return a.indexOf(e.k)>=0}).length}
+ function nl(k){return S.plot.l.filter(function(l){return(l.k=='p')==(k=='p')}).length}
+ return[
+  [(EN?'Lighting':'Iluminación'),ty.map(function(f){return['f:'+f,esc(f),PLcount(f)]}).concat([['haz',(EN?'Light beams':'Haces de luz'),ty.length?'':0],['tr','Truss',PLtr().length]])],
+  [(EN?'Power':'Corriente'),[['cua',(EN?'Supplies and distros':'Tomas y cuadros'),S.plot.e.filter(function(e){return e.t=='bd'}).length],['lp',(EN?'Power lines':'Líneas de corriente'),nl('p')],['pas',(EN?'Cable ramp':'Pasacables'),no(LYK.pas)]]],
+  [(EN?'Signal':'Señal'),[['ls',(EN?'Signal lines':'Líneas de señal'),nl('s')]]],
+  [(EN?'Video and sound':'Vídeo y sonido'),[['pan',(EN?'Screens':'Pantallas'),no(LYK.pan)],['son',(EN?'Speakers, monitors and mics':'Altavoces, monitores y micros'),no(LYK.son)]]],
+  [(EN?'Scenery':'Escenografía'),[['tar',(EN?'Risers and carpets':'Tarimas y moquetas'),no(LYK.tar)],['tel',(EN?'Curtains, drapes and flats':'Cortinas, telones y bastidores'),no(LYK.tel)],['mob',(EN?'Tables, chairs and lecterns':'Mesas, sillas y atriles'),no(LYK.mob)],['pln',(EN?'Plants':'Plantas'),no(LYK.pln)],['per',(EN?'People':'Personas'),'']]],
+  [(EN?'References':'Referencias'),[['lab',(EN?'Labels and DMX':'Etiquetas y DMX'),''],['pos',(EN?'Positions':'Posiciones'),PSs().length],['pla',(EN?'Plan on the floor':'Plano en el suelo'),S.plot.bg?'':0],['rej',(EN?'Grid':'Cuadrícula'),''],['wall',(EN?'Back wall':'Fondo de escenario'),'']]]
+ ].map(function(g){return[g[0],g[1].filter(function(c){return c[2]!==0})]}).filter(function(g){return g[1].length});
+}
+var LYK={pan:['led','tv','proy','ref'],son:['altavoz','cuna','micro'],tar:['tarima'],tel:['telon','bast'],mob:['mesa','mesar','mesab','mesaa','silla','sillon','atril'],pln:['planta'],per:['persona'],pas:['pasa']};
+function LYon(k){var v=VSs();return k=='lab'||k=='wall'||k=='pla'?v[k]!==false:!(v.oc&&Object.prototype.hasOwnProperty.call(v.oc,k))}
+function LYput(k,on){var v=VSs();if(k=='lab'||k=='wall'||k=='pla'){v[k]=on;return}if(!v.oc)v.oc={};if(on)delete v.oc[k];else v.oc[k]=1}
+function LYset(k,on){LYput(k,on);R()}
+function LYgr(i,on){LYgs()[i][1].forEach(function(c){LYput(c[0],on)});R()}
+function LYob(e){for(var k in LYK)if(LYK[k].indexOf(e.k)>=0)return LYon(k);return true}
+function LYfx(e){return LYon('f:'+e.f)}
+var LYPR;function LGk11(){LYPR={t:[(EN?'All':'Todo'),/./],l:[(EN?'Light':'Luz'),/^(f:|haz|tr$|tar|pan|pla|lab)/],m:[(EN?'Rigging':'Montaje'),/^(f:|tr$|cua|lp|ls|pas|tar|pla|lab|rej)/],e:[(EN?'Scenery':'Escenografía'),/^(tar|tel|mob|pln|per|pan|son|tr$|wall)/]}}LGk11();
+function LYpre(k){LYgs().forEach(function(g){g[1].forEach(function(c){LYput(c[0],LYPR[k][1].test(c[0]))})});R()}
+// línea de señal por universo, en el orden del patch. Los de batería, solo si se pide
+function LYsen(){
+ var pa=VSpatch(),u={},n=0;UNDO((EN?'Signal lines created':'Líneas de señal creadas'));
+ PLfx().forEach(function(e){var r=pa[e.id];if(!r||(PGbat(e.f)&&!S.lyb))return;(u[r.u]=u[r.u]||[]).push({e:e,a:r.a})});
+ S.plot.l=S.plot.l.filter(function(l){return!l.au});
+ Object.keys(u).forEach(function(k){var l=u[k].sort(function(a,b){return a.a-b.a});if(l.length<2)return;n++;S.plot.l.push({id:PLid()+'s'+k,k:'s',au:1,n:'U'+k,pts:l.map(function(x){return{e:x.e.id}})})});
+ LYput('ls',true);VSmsg=n?BKpl(n,(EN?'signal line created':'línea de señal creada'),(EN?'signal lines created':'líneas de señal creadas'))+(EN?', one per universe.':', una por universo.'):(EN?'There are no addressed fixtures to link.':'No hay focos con dirección para unir.');R();
+}
+function vLY(){
+ var G=LYgs(),h='<details class="card"'+(S.vly?' open':'')+(' ontoggle="S.vly=this.open"><summary>'+(EN?'Layers':'Capas')+'</summary><div class="row" style="margin-top:8px">')+Object.keys(LYPR).map(function(k){return'<button style="flex:1 1 80px" onclick="LYpre(\''+k+'\')">'+LYPR[k][0]+'</button>'}).join('')+'</div>';
+ G.forEach(function(g,i){
+  var n=g[1].filter(function(c){return LYon(c[0])}).length,al=n==g[1].length;
+  h+='<div class="pos" style="margin-top:10px"><div class="row" style="align-items:center"><b style="flex:1">'+g[0]+'</b><button style="flex:0 1 auto" onclick="LYgr('+i+','+(n?'false':'true')+')">'+(n?(EN?'Hide group':'Ocultar grupo'):(EN?'Show group':'Mostrar grupo'))+'</button></div>';
+  h+=g[1].map(function(c,j){return'<label class="ck"><input type="checkbox"'+(LYon(c[0])?' checked':'')+' onchange="LYset(LYgs()['+i+'][1]['+j+'][0],this.checked)"> <span>'+c[1]+(c[2]===''?'':' ('+c[2]+')')+'</span></label>'}).join('')+'</div>';
+ });
+ if(PLfx().length>1)h+='<div class="row" style="margin-top:10px;align-items:center"><button style="flex:1 1 200px" onclick="LYsen()">'+(S.plot.l.some(function(l){return l.au})?(EN?'Redo the signal lines':'Rehacer las líneas de señal'):(EN?'Create signal lines from the patch':'Crear líneas de señal según el patch'))+'</button>'+(PLfx().some(function(e){return PGbat(e.f)})?'<label class="ck" style="flex:1 1 200px"><input type="checkbox"'+(S.lyb?' checked':'')+(' onchange="S.lyb=this.checked;save()"> <span>'+(EN?'Include battery fixtures':'Incluir los focos de batería')+'</span></label>'):'')+'</div>';
+ return h+(S.plot.l.length?'':('<p class="note" style="margin:8px 0 0">'+(EN?'You can also draw lines by hand in Plot, with “Power” and “Signal”.':'También puedes dibujar líneas a mano en Plot, con «Corriente» y «Señal».')+'</p>'))+(BGall(S.plot).length>1?('<h2 style="margin:14px 0 4px">'+(EN?'Which plan is shown':'Qué plano se ve')+'</h2>')+vBGs():'')+'</details>';
+}
+// cables y cuadros en 3D
+function LYdraw(r,box,line){
+ var m=S.plot.m,Y=[0,1,0];
+ if(LYon('cua'))S.plot.e.forEach(function(e){if(e.t!='bd')return;var n=PWby(e.node),c=n&&n.src?[1,.75,.1]:[.95,.4,.1],h=n&&n.src?.2:.45;box([e.x*m-r.cx,h,e.y*m-r.cz],[1,0,0],Y,[0,0,1],n&&n.src?.15:.35,h,.2,c)});
+ S.plot.l.forEach(function(l,li){
+  var pw=l.k=='p';if(!LYon(pw?'lp':'ls'))return;var c=pw?[1,.45,.08]:[.15,.75,1],y=pw?.05:.08,q=[];
+  function sg(a,b){var d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],L=Math.hypot(d[0],d[1],d[2]);if(L<.01)return;d=d.map(function(v){return v/L});var s=Math.abs(d[1])>.9?[1,0,0]:vn([d[2],0,-d[0]]),n=vx(d,s),w=pw?.045:.025;box([0,1,2].map(function(i){return(a[i]+b[i])/2}),d,n,s,L/2,w,w,c);line(a,b,c)}
+  l.pts.forEach(function(p){var e=p.e?PLel(p.e):null;if(p.e&&(!e||(e.t=='fx'&&!LYfx(e))))return;var x=(e||p).x*m-r.cx,z=(e||p).y*m-r.cz;q.push({a:[x,y,z],h:e&&e.t=='fx'?VSpos(e,r)[1]:y,tr:e&&e.tr})});
+  for(var i=0;i<q.length;i++){
+   var a=q[i],b=q[i+1],pr=q[i-1],same=b&&a.tr&&a.tr==b.tr;
+   if(b){if(same)sg([a.a[0],a.h,a.a[2]],[b.a[0],b.h,b.a[2]]);else sg(a.a,b.a)}
+   if(a.h>y+.3&&((b&&!same)||(pr&&!(a.tr&&a.tr==pr.tr))))sg(a.a,[a.a[0],a.h,a.a[2]]);
+  }
+ });
 }
 /* ---- fin plano ---- */
 function calc(){
