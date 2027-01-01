@@ -65,7 +65,7 @@ nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .tg{flex-direction:column;justify-content:center;gap:1px;min-width:0;padding:0;font-size:13px}.tg i{transform:scale(.8);margin:-2px 0}
 @media(min-width:700px){nav{grid-template-columns:repeat(7,minmax(0,1fr)) auto}.tg{flex-direction:row;gap:8px;font-size:inherit}.tg i{transform:none;margin:0}}
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
-.eqc{max-height:280px;overflow:auto;margin-top:10px;border:1px solid var(--mut);border-radius:8px}.eqc table{width:100%;min-width:0;border-collapse:collapse}.eqc th,.eqc td{text-align:left;padding:5px 8px;vertical-align:top;white-space:normal;overflow-wrap:break-word}.eqc td:first-child{width:3.2em}.eqc th{position:sticky;top:0;background:var(--card)}#pgp{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.78)}.pgp{width:100%;max-width:330px;max-height:86vh;display:flex;flex-direction:column;gap:8px;padding:16px;background:var(--card);border:2px solid var(--ac);border-radius:12px;color:var(--fg)}.pgp small{color:var(--mut);overflow-wrap:anywhere}#pgpl{overflow:auto;min-height:150px}#pgpl div{display:flex;gap:10px;padding:2px 0;line-height:1.35}#pgpl span{width:1em;color:var(--ac)}#pgpl b{margin-left:auto}#pgpl .ok{color:var(--mut)}#pgpl .ya{color:var(--fg);font-weight:700;animation:pgp 1s ease-in-out infinite alternate}@keyframes pgp{to{opacity:.45}}@media (prefers-reduced-motion:reduce){#pgpl .ya{animation:none}}
+.eqc{max-height:280px;overflow:auto;margin-top:10px;border:1px solid var(--mut);border-radius:8px}.eqc table{width:100%;min-width:0;border-collapse:collapse}.eqc th,.eqc td{text-align:left;padding:5px 8px;vertical-align:top;white-space:normal;overflow-wrap:break-word}.eqc td:first-child{width:3.2em}.eqc th{position:sticky;top:0;background:var(--card)}#ini{position:fixed;inset:0;z-index:55;display:none;overflow:auto;padding:16px;background:var(--bg)}.inv{width:100%;max-width:420px;margin:auto;display:flex;flex-direction:column;gap:12px;color:var(--fg)}#int{text-align:center;font-size:calc(20px*var(--z));margin-bottom:8px}.inv h2,.inv .note{margin:0}.inb{width:100%;min-height:76px;font-size:calc(20px*var(--z));border-color:var(--ac)}.inb small{display:block;font-weight:400;font-size:calc(14px*var(--z));color:var(--mut);overflow-wrap:anywhere}.inb:disabled{opacity:.55;cursor:default}.inl{display:flex;flex-direction:column;gap:8px;max-height:40vh;overflow:auto}.inl button{text-align:left;overflow-wrap:anywhere;flex-shrink:0}#pgp{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.78)}.pgp{width:100%;max-width:330px;max-height:86vh;display:flex;flex-direction:column;gap:8px;padding:16px;background:var(--card);border:2px solid var(--ac);border-radius:12px;color:var(--fg)}.pgp small{color:var(--mut);overflow-wrap:anywhere}#pgpl{overflow:auto;min-height:150px}#pgpl div{display:flex;gap:10px;padding:2px 0;line-height:1.35}#pgpl span{width:1em;color:var(--ac)}#pgpl b{margin-left:auto}#pgpl .ok{color:var(--mut)}#pgpl .ya{color:var(--fg);font-weight:700;animation:pgp 1s ease-in-out infinite alternate}@keyframes pgp{to{opacity:.45}}@media (prefers-reduced-motion:reduce){#pgpl .ya{animation:none}}
 #und{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;display:none;gap:8px;align-items:center;max-width:736px;margin:0 auto;padding:8px 8px 8px 14px;background:var(--card);border:2px solid var(--ac);border-radius:10px}
 #und span{flex:1;min-width:0}
 #vsbox{position:relative;height:52vh;min-height:300px;margin-top:8px;border:2px solid var(--ln);border-radius:8px;overflow:hidden;background:#000}
@@ -106,6 +106,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 <div id="app"></div>
 <div id="und" role="status"></div>
 <div id="pgp"></div>
+<div id="ini"></div>
 <datalist id="lib"></datalist>
 <div id="flo" onclick="FLtap()"><div id="flb" onclick="event.stopPropagation()"></div></div>
 <script>
@@ -170,7 +171,7 @@ function FIX(o){
  if(o.lang!==undefined&&o.lang!='es'&&o.lang!='en'){FIXN++;delete o.lang}
  if(o.tz!==undefined&&o.tz!='g'){FIXN++;delete o.tz}
  if(o.av!==undefined&&[0,70,80,90].indexOf(o.av)<0){FIXN++;delete o.av}
- ['wk','ip','it'].forEach(function(k){if(o[k]!==undefined&&o[k]!==1){FIXN++;delete o[k]}});
+ ['wk','ip','it','ni'].forEach(function(k){if(o[k]!==undefined&&o[k]!==1){FIXN++;delete o[k]}});
  if(o.st!==undefined&&!/^(dip|load|plot|vis|fl|bk|aj)$/.test(o.st)){FIXN++;delete o.st}
  if(o.tu!==undefined){if(!fo(o.tu)){FIXN++;delete o.tu}else{var tq={v:{},o:{}};['v','o'].forEach(function(k){if(fo(o.tu[k]))Object.keys(o.tu[k]).slice(0,60).forEach(function(c){if(/^[a-z]{1,10}$/.test(c)&&o.tu[k][c])tq[k][c]=1})});o.tu=tq}}
  return o;
@@ -271,7 +272,7 @@ function save(){if(typeof window!=='undefined'&&window.noSave)return;var er=fals
 var UQ=[],UT=null,Rq=false,Pdn=false,Rlast='',Rcl='',Rch=null;
 function UNDO(t){UQ.push({t:t,s:JSON.stringify(SNAP())});if(UQ.length>20)UQ.shift();clearTimeout(UT);UT=setTimeout(function(){UT=null;UNshow()},15000)}
 function UNshow(){var u=$('#und'),l=UQ[UQ.length-1];if(!u)return;if(UT===null||!l){u.style.display='none';return}u.style.display='flex';u.innerHTML='<span>'+esc(l.t)+('</span><button onclick="UNback()">'+(EN?'Undo':'Deshacer')+'</button><button aria-label="'+(EN?'Close notice':'Cerrar aviso')+'" onclick="UT=null;UNshow()">×</button>')}
-function UNback(){var l=UQ.pop();if(!l)return;S=Object.assign({},JSON.parse(l.s),{tab:S.tab,theme:S.theme,lang:S.lang,tz:S.tz,av:S.av,wk:S.wk,st:S.st,ip:S.ip,it:S.it});clearTimeout(UT);UT=null;Rcl='*';PLsel=null;VSsel={};BOsw(S.cur)}
+function UNback(){var l=UQ.pop();if(!l)return;S=Object.assign({},JSON.parse(l.s),{tab:S.tab,theme:S.theme,lang:S.lang,tz:S.tz,av:S.av,wk:S.wk,st:S.st,ip:S.ip,it:S.it,ni:S.ni});clearTimeout(UT);UT=null;Rcl='*';PLsel=null;VSsel={};BOsw(S.cur)}
 if(typeof addEventListener=='function'){
  addEventListener('pointerdown',function(){Pdn=true},true);
  ['pointerup','pointercancel'].forEach(function(n){addEventListener(n,function(){Pdn=false;if(Rq)setTimeout(RF,0)},true)});
@@ -321,7 +322,7 @@ function RERR(e){
 function RRESET(){try{var r=localStorage.getItem('bolo');if(r)localStorage.setItem('bolo_corrupto',r);localStorage.removeItem('bolo')}catch(e){}window.noSave=true;try{location.reload()}catch(e){}}
 function BNR(){
  var h='',now=Date.now();
- if(NEWV)h+=('<div class="card" style="border-color:var(--ac)"><b>'+(EN?'There is a new version of the app.':'Hay una versión nueva de la app.')+'</b><div class="row" style="margin-top:8px"><button onclick="location.reload()" style="flex:1">'+(EN?'Update now':'Actualizar ahora')+'</button><button onclick="NEWV=false;R()" style="flex:1">'+(EN?'Later':'Más tarde')+'</button></div></div>');
+ if(NEWV)h+=('<div class="card" style="border-color:var(--ac)"><b>'+(EN?'There is a new version of the app.':'Hay una versión nueva de la app.')+'</b><div class="row" style="margin-top:8px"><button onclick="INskip();location.reload()" style="flex:1">'+(EN?'Update now':'Actualizar ahora')+'</button><button onclick="NEWV=false;R()" style="flex:1">'+(EN?'Later':'Más tarde')+'</button></div></div>');
  if(BOOTMSG&&!BOOTok)h+='<div class="card" style="border-color:var(--ac)"><b>'+esc(BOOTMSG)+('</b><div class="row" style="margin-top:8px"><button onclick="T(\'bk\')" style="flex:1">'+(EN?'Go to Data':'Ir a Datos')+'</button><button onclick="BOOTok=true;R()" style="flex:1">'+(EN?'Got it':'Entendido')+'</button></div></div>');
  var last=S.bk?Date.parse(S.bk):0,ref=last||S.t0||now,lim=(last?14:3)*864e5;
  if(S.tab!='bk'&&now-ref>lim&&!(S.bkz&&now<S.bkz))h+='<div class="card" style="border-color:var(--ac)"><b>'+(last?((EN?'Your last backup was':'Tu última copia de seguridad es de hace')+' ')+Math.floor((now-last)/864e5)+(' '+(EN?'days ago.':'días.')):(EN?'You have not made a backup yet.':'Todavía no has hecho ninguna copia de seguridad.'))+('</b><div class="note" style="margin:4px 0 8px">'+(EN?'The data lives only on this device: if you clear the browser or change phones, it is lost.':'Los datos viven solo en este dispositivo: si borras el navegador o cambias de móvil, se pierden.')+'</div><div class="row"><button onclick="T(\'bk\')" style="flex:1">'+(EN?'Back up now':'Hacer copia ahora')+'</button><button onclick="S.bkz=Date.now()+7*864e5;R()" style="flex:1">'+(EN?'Remind me in 7 days':'Recordar en 7 días')+'</button></div></div>');
@@ -594,7 +595,7 @@ function BKpaste(){BKparse($('#bkin').value)}
 function BKcancel(){BKp=null;BKmsg='';R()}
 function BKreload(){
  window.noSave=true;BKp=null;BKmsg=(EN?'Backup applied. Reloading…':'Copia aplicada. Recargando…');R();
- setTimeout(function(){try{location.reload()}catch(e){}},300);
+ setTimeout(function(){INskip();try{location.reload()}catch(e){}},300);
  setTimeout(function(){BKmsg=(EN?'Backup applied. If the app has not reloaded by itself, close it and open it again.':'Copia aplicada. Si la app no se ha recargado sola, ciérrala y ábrela de nuevo.');R()},2500);
 }
 function BKapply(){
@@ -632,7 +633,7 @@ function BKsave(){
  });
 }
 /* ---- compartir evento y biblioteca ---- */
-var SHmsg='',SHp=null,SHow=false,APPV='ltm-v26',NEWV=false,SHcan=false;
+var SHmsg='',SHp=null,SHow=false,APPV='ltm-v27',NEWV=false,SHcan=false;
 try{SHcan=typeof navigator!=='undefined'&&typeof navigator.canShare=='function'&&typeof File=='function'&&navigator.canShare({files:[new File(['x'],'a.json',{type:'application/json'})]})}catch(e){SHcan=false}
 function SHname(k){var d=new Date().toISOString().slice(0,10);if(k=='lib')return'biblioteca-equipos-'+d+'.json';var n=String(S.bolos[S.cur].n||(EN?'show':'evento')).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||(EN?'show':'evento');return(EN?'show-':'evento-')+n+'-'+d+'.json'}
 function SHclone(o){return JSON.parse(JSON.stringify(o))}
@@ -717,7 +718,7 @@ function SHapply(){
 }
 function SHcancel(){SHp=null;SHmsg='';R()}
 function vSh(){
- var h=('<div class="card"><h2>'+(EN?'Share with colleagues':'Compartir con compañeros')+'</h2>')+((SHmsg||EXmsg)?'<p class="note" style="margin:0 0 8px"><b>'+esc(SHmsg||EXmsg)+'</b></p>':'')+('<p class="note" style="margin-top:0">'+(EN?'Sends just one show (with its fixtures, power figures and plan) or just the fixture library. Whoever receives it loses nothing: it is added to what they already have.':'Envía solo un evento (con sus equipos, consumos y plano) o solo la biblioteca de equipos. Quien lo recibe no pierde sus datos: se añade a lo que ya tiene.')+'</p>');
+ var h=('<div class="card" id="shc"><h2>'+(EN?'Share with colleagues':'Compartir con compañeros')+'</h2>')+((SHmsg||EXmsg)?'<p class="note" style="margin:0 0 8px"><b>'+esc(SHmsg||EXmsg)+'</b></p>':'')+('<p class="note" style="margin-top:0">'+(EN?'Sends just one show (with its fixtures, power figures and plan) or just the fixture library. Whoever receives it loses nothing: it is added to what they already have.':'Envía solo un evento (con sus equipos, consumos y plano) o solo la biblioteca de equipos. Quien lo recibe no pierde sus datos: se añade a lo que ya tiene.')+'</p>');
  h+=('<div class="row"><button onclick="SHsave(\'bolo\')" style="flex:1">'+(EN?'Save this show':'Guardar este evento')+'</button>')+(SHcan?('<button onclick="SHshare(\'bolo\')" style="flex:1">'+(EN?'Share show':'Compartir evento')+'</button>'):'')+'</div>';
  h+=('<div class="row" style="margin-top:8px"><button onclick="SHsave(\'lib\')" style="flex:1">'+(EN?'Save the library':'Guardar la biblioteca')+'</button>')+(SHcan?('<button onclick="SHshare(\'lib\')" style="flex:1">'+(EN?'Share library':'Compartir biblioteca')+'</button>'):'')+'</div>';
  h+=('<label style="margin-top:12px">'+(EN?'Receive a show, a library, a MagicQ show (.shw or CSV) or a PDF plan':'Recibir un evento, una biblioteca, un show de MagicQ (.shw o CSV) o un plano en PDF')+'<input type="file" onchange="SHfile(this)"></label>');
@@ -2288,8 +2289,8 @@ function vDS(){
 var TUy=0,TUX,TUX2;function LGk8(){TUX=(EN?'Tutorial example':'Ejemplo del tutorial');TUX2=(EN?'Ejemplo del '+'tutorial':'Tutorial '+'example')}LGk8();
 var TUC;function LGk9(){TUC=[
 {k:'bolo',t:(EN?'The show':'El evento'),d:(EN?'Create one for each job. Each show keeps its own patch, power data, plot and scenes.':'Crea uno por cada trabajo. Cada evento guarda su patch, sus cargas, su plot y sus escenas por separado.'),
- s:[(EN?'In Patch, Power, Plot and Visualiser, open the «Show:» card at the very top.':'En Patch, Cargas, Plot y Visor, abre la ficha «Evento:» que está arriba del todo.'),(EN?'Press «New» to start one. If you have the plan as a PDF, upload it in «Upload plan (PDF)»: it fills in the details, the patch, the Plot and the Visualiser.':'Pulsa «Nuevo» para empezar uno. Si tienes el plano en PDF, súbelo en «Subir plano (PDF)»: rellena los datos, el patch, el Plot y el Visor.'),(EN?'If there is no plan, enter the name, date and venue.':'Si no hay plano, escribe nombre, fecha y lugar.'),(EN?'To switch shows, choose one in «Current show».':'Para cambiar de evento, elígelo en «Evento actual».'),(EN?'If an event is similar to another, use «Duplicate» and change only what is different.':'Si un evento se parece a otro, usa «Duplicar» y cambia solo lo distinto.')],
- c:[(EN?'The «Show equipment» table compares what you have put in Patch, Power and Plot, and warns you if anything is missing from Power or Patch.':'La tabla «Material del evento» compara lo que has puesto en Patch, Cargas y Plot, y avisa si falta algo en las cargas o en el patch.'),(EN?'There is no save button: changes are saved automatically on this device.':'No hay botón de guardar: los cambios se guardan solos en este dispositivo.')],
+ s:[(EN?'When you open the app, choose “New show” to start one, “Continue show” to carry on with the last one, or “Load show” to open another saved one or a file.':'Al abrir la app, elige «Nuevo Show» para empezar uno, «Continuar Show» para seguir con el último o «Cargar Show» para abrir otro guardado o un archivo.'),(EN?'With the app already open, go to Patch, Power, Plot or Visualiser and open the “Show:” card at the very top.':'Con la app ya abierta, ve a Patch, Cargas, Plot o Visor y abre la ficha «Evento:» que está arriba del todo.'),(EN?'Press «New» to start one. If you have the plan as a PDF, upload it in «Upload plan (PDF)»: it fills in the details, the patch, the Plot and the Visualiser.':'Pulsa «Nuevo» para empezar uno. Si tienes el plano en PDF, súbelo en «Subir plano (PDF)»: rellena los datos, el patch, el Plot y el Visor.'),(EN?'If there is no plan, enter the name, date and venue.':'Si no hay plano, escribe nombre, fecha y lugar.'),(EN?'To switch shows, choose one in «Current show».':'Para cambiar de evento, elígelo en «Evento actual».'),(EN?'If an event is similar to another, use «Duplicate» and change only what is different.':'Si un evento se parece a otro, usa «Duplicar» y cambia solo lo distinto.')],
+ c:[(EN?'The «Show equipment» table compares what you have put in Patch, Power and Plot, and warns you if anything is missing from Power or Patch.':'La tabla «Material del evento» compara lo que has puesto en Patch, Cargas y Plot, y avisa si falta algo en las cargas o en el patch.'),(EN?'There is no save button: changes are saved automatically on this device.':'No hay botón de guardar: los cambios se guardan solos en este dispositivo.'),(EN?'To go straight in, tick “Open without the start window” in Settings.':'Si prefieres entrar directo, marca «Abrir sin la ventana de inicio» en Ajustes.')],
  g:[[(EN?'Open the show card':'Abrir la ficha del evento'),'dip',(EN?'Show:':'Evento:')]]},
 {k:'patch',t:(EN?'Patch: DMX addresses':'Patch: direcciones DMX'),d:(EN?'You say which fixtures you are taking and the app assigns universes and addresses without splitting any fixture between two universes.':'Dices qué aparatos llevas y la app reparte universos y direcciones sin partir ningún equipo entre dos universos.'),
  s:[(EN?'Missing a fixture? Open «Find fixtures», type the brand or model, choose the mode and press «Add to patch».':'¿No tienes el equipo? Abre «Buscar equipos», escribe marca o modelo, elige el modo y pulsa «Añadir al patch».'),(EN?'The fixture card shows what each channel does, plus power, weight and beam angle. «No data» means nobody has filled it in.':'En la ficha ves qué hace cada canal, el consumo, el peso y la apertura del haz. «Sin dato» quiere decir que nadie lo ha rellenado.'),(EN?'To see the channels of your own fixtures, open “Fixture library”, choose one and expand the channel list of the mode you use. They come from the manufacturer’s manual.':'Para ver los canales de tus propios equipos, abre «Biblioteca de equipos», elige uno y despliega la lista de canales del modo que uses. Salen del manual del fabricante.'),(EN?'In «Zones», name the zone (Stage, House…).':'En «Zonas», pon nombre a la zona (Escenario, Sala…).'),(EN?'Press «Add fixtures» and choose fixture, mode, quantity and protocol.':'Pulsa «Añadir equipos» y elige equipo, modo, cantidad y protocolo.'),(EN?'Read the table below: console universe, output, first address («Start») and last («End»).':'Lee la tabla de debajo: universo de la mesa, salida, primera dirección («Inicio») y última («Fin»).'),(EN?'Set that start address on each fixture.':'Pon esa dirección de inicio en cada aparato.'),(EN?'Add more zones with «Add zone» if it helps you split up the rig.':'Añade más zonas con «Añadir zona» si te ayuda a separar el montaje.')],
@@ -2479,7 +2480,7 @@ function vAJ(){
  var g=S.tz=='g',c=S.cs;
  return'<div class="card"><h2>Idioma · Language</h2><div class="row"><button class="pt'+(EN?'':' on')+'" aria-pressed="'+!EN+'" lang="es" onclick="LGset(\'es\')">Español</button><button class="pt'+(EN?' on':'')+'" aria-pressed="'+EN+('" lang="en" onclick="LGset(\'en\')">English</button></div><p class="note" style="margin:8px 0 0">'+(EN?'Changes the text in the app, the tutorial, the patch sheet and the dossier. Names the app creates, such as “Line 1”, change too. Anything you have typed yourself is not translated.':'Cambia los textos de la app, el tutorial, la hoja de patch y el dossier. Los nombres que pone la app, como «Línea 1», también cambian. Lo que has escrito tú no se traduce.')+'</p></div>')+
  ('<div class="card"><h2>'+(EN?'Text size':'Tamaño del texto')+'</h2><div class="row"><button class="pt')+(g?'':' on')+'" aria-pressed="'+!g+('" onclick="delete S.tz;R()">'+(EN?'Normal':'Normal')+'</button><button class="pt')+(g?' on':'')+'" aria-pressed="'+g+('" onclick="S.tz=\'g\';R()">'+(EN?'Large':'Grande')+'</button></div></div>')+
- ('<div class="card"><h2>'+(EN?'Screen and start-up':'Pantalla e inicio')+'</h2>')+AJck('wk',(EN?'Keep the screen on':'Mantener la pantalla encendida'))+(S.wk&&wkE?('<p class="note" role="status" style="margin:6px 0 0">'+(EN?'⚠ This device does not allow it right now. Battery saver or the browser may be the reason.':'⚠ Este dispositivo no lo permite ahora. Puede ser por el ahorro de batería o por el navegador.')+'</p>'):'')+('<p class="note" style="margin:6px 0 10px">'+(EN?'Uses more battery. It only works while the app is in view.':'Gasta más batería. Solo funciona con la app a la vista.')+'</p><label>'+(EN?'Tab when the app opens':'Pestaña al abrir la app'))+AJop(S.st||'',[['',(EN?'The last one you used':'La última que usaste')]].concat(Object.keys(NAV).map(function(k){return[k,NAV[k]]})),'AJst(this.value)')+'</label></div>'+
+ ('<div class="card"><h2>'+(EN?'Screen and start-up':'Pantalla e inicio')+'</h2>')+AJck('wk',(EN?'Keep the screen on':'Mantener la pantalla encendida'))+(S.wk&&wkE?('<p class="note" role="status" style="margin:6px 0 0">'+(EN?'⚠ This device does not allow it right now. Battery saver or the browser may be the reason.':'⚠ Este dispositivo no lo permite ahora. Puede ser por el ahorro de batería o por el navegador.')+'</p>'):'')+('<p class="note" style="margin:6px 0 10px">'+(EN?'Uses more battery. It only works while the app is in view.':'Gasta más batería. Solo funciona con la app a la vista.')+'</p><label>'+(EN?'Tab when the app opens':'Pestaña al abrir la app'))+AJop(S.st||'',[['',(EN?'The last one you used':'La última que usaste')]].concat(Object.keys(NAV).map(function(k){return[k,NAV[k]]})),'AJst(this.value)')+'</label>'+AJck('ni',(EN?'Open without the start window':'Abrir sin la ventana de inicio'))+'</div>'+
  ('<div class="card"><h2>'+(EN?'Electrical':'Electricidad')+'</h2><div class="row"><label>'+(EN?'Voltage (V)':'Tensión (V)')+'<input type="number" inputmode="decimal" value="')+S.v+('" onchange="G(\'v\',this.value)"></label><label>'+(EN?'Maximum per line (A)':'Máximo por línea (A)')+'<input type="number" inputmode="decimal" value="')+S.amax+('" onchange="G(\'amax\',this.value)"></label><label style="flex:1 1 180px">'+(EN?'Warn before the limit':'Avisar antes del límite'))+AJop(AVp(),[[0,(EN?'No warning':'No avisar')],[70,(EN?'At 70%':'Al 70 %')],[80,(EN?'At 80%':'Al 80 %')],[90,(EN?'At 90%':'Al 90 %')]],'S.av=+this.value;R()')+('</label></div><p class="note" style="margin:8px 0 0">'+(EN?'Used in Power for all shows. The warning appears before you go over, on lines, distros and each output.':'Se usa en Cargas para todos los eventos. El aviso salta antes de pasarte, en las líneas, los cuadros y cada salida.')+'</p></div>')+
  ('<div class="card"><h2>'+(EN?'ChamSys console':'Mesa ChamSys')+'</h2><div class="row">')+[['ports',(EN?'DMX ports on the console':'Puertos DMX de la mesa')],['net',(EN?'First network universe':'Primer universo de red')],['ao',(EN?'Art-Net: output = console +':'Art-Net: salida = mesa +')],['so',(EN?'sACN: output = console +':'sACN: salida = mesa +')]].map(function(x){return'<label style="flex:1 1 40%">'+x[1]+'<input type="number" inputmode="numeric" value="'+c[x[0]]+'" onchange="SET(\'cs.'+x[0]+'\',this.value,\'n\')"></label>'}).join('')+('</div><p class="note" style="margin:8px 0 0">'+(EN?'Used in Patch to assign universes in all shows.':'Se usa en Patch para repartir universos en todos los eventos.')+'</p></div>')+
  ('<div class="card"><h2>'+(EN?'Visualiser pan and tilt':'Pan y tilt del Visor')+'</h2>')+AJck('ip',(EN?'Invert pan':'Invertir pan'))+AJck('it',(EN?'Invert tilt':'Invertir tilt'))+('<p class="note" style="margin:8px 0 0">'+(EN?'Turn this on if the controls run the opposite way to your console. It reverses the controls, the fan and the sign of the degrees. The fixtures do not move, and “Aim” still goes where you tap.':'Actívalo si los controles van al revés que en tu mesa. Cambia el sentido de los controles, del abanico y el signo de los grados. Los focos no se mueven y «Dirigir» sigue yendo a donde tocas.')+'</p></div><h2 style="margin:18px 0 8px">Tutorial</h2>')+vTU()+vLIC();
@@ -3338,6 +3339,42 @@ function vEQf(f){
  (p?('<p class="note" style="margin:8px 0 0">'+(EN?'Channels taken from the manufacturer’s manual (':'Canales tomados del manual del fabricante ('))+esc(p.s)+((EN?'). Check them on the fixture before the show.':'). Compruébalos en el aparato antes del evento.')+'</p>'):'');
 }
 /* ---- fin biblioteca ---- */
+/* ---- ventana de inicio ---- */
+// p: '' botones, 'n' show nuevo, 'c' cargar
+var INp='';
+function INhas(){var b=S.bolos[S.cur];return S.bolos.length>1||!PGemp(b)||!!b.d||!!b.l||BGall(b.plot||{}).length>0||!/^(Evento|Show) 1$/.test(b.n)}
+function INname(b){return(b.n||(EN?'Untitled':(EN?'Untitled':'Sin nombre')))+(b.d?' · '+BOf(b.d):'')+(b.l?' · '+b.l:'')}
+function vIN(){
+ var has=INhas(),h='<div class="inv" role="dialog" aria-modal="true" aria-labelledby="int"><b id="int">Lighting Tech Multitool</b>';
+ function bt(f,t,s,off){return'<button class="inb" onclick="'+f+'"'+(off?' disabled':'')+'>'+t+(s?'<small>'+s+'</small>':'')+'</button>'}
+ if(INp=='n')return h+('<h2>'+(EN?'New show':'Nuevo Show')+'</h2><label>'+(EN?'Name':'Nombre')+'<input id="inn" value="')+esc(((EN?'Show':'Evento')+' ')+(has?S.bolos.length+1:1))+('"></label><div class="row"><label>'+(EN?'Date':'Fecha')+'<input id="ind" type="date"></label><label>'+(EN?'Venue':'Lugar')+'<input id="inl"></label></div><button class="inb" onclick="INnew()">'+(EN?'Create':'Crear')+'</button><button onclick="INgo(\'\')">'+(EN?'‹ Back':'‹ Volver')+'</button></div>');
+ if(INp=='c')return h+('<h2>'+(EN?'Load show':'Cargar Show')+'</h2>')+(has?('<p class="note">'+(EN?'Saved on this device':'Guardados en este dispositivo')+'</p><div class="inl">')+S.bolos.map(function(b,i){return'<button onclick="INload('+i+')">'+esc(INname(b))+'</button>'}).join('')+'</div>':'')+('<label>'+(EN?'Open a file':'Abrir un archivo')+'<input id="inf" type="file" onchange="INfile(this)"></label><p class="note">'+(EN?'You can use a file someone sent you, a MagicQ show (.shw or CSV) or a PDF plan. It is added without deleting what you already have.':'Sirve un archivo que te hayan enviado, un show de MagicQ (.shw o CSV) o un plano en PDF. Se añade sin borrar lo que ya tienes.')+'</p><button onclick="INgo(\'\')">'+(EN?'‹ Back':'‹ Volver')+'</button></div>');
+ return h+bt("INgo('n')",(EN?'New show':'Nuevo Show'),(EN?'Start from scratch':'Empieza desde cero'))+bt('INclose()',(EN?'Continue show':'Continuar Show'),has?esc(INname(S.bolos[S.cur])):(EN?'You haven’t started one yet':'Todavía no has empezado ninguno'),!has)+bt("INgo('c')",(EN?'Load show':'Cargar Show'),(EN?'A saved one or a file':'Uno guardado o un archivo'))+'</div>';
+}
+function INgo(p){
+ INp=p;var u=$('#ini');if(!u)return;u.innerHTML=vIN();u.style.display='flex';
+ try{$('#app').inert=true;var f=p=='n'?$('#inn'):u.querySelector('button:not([disabled])');f.focus();if(p=='n')f.select()}catch(e){}
+}
+function INclose(){INp='';var u=$('#ini');if(u){u.style.display='none';u.innerHTML=''}try{$('#app').inert=false}catch(e){}}
+function INmake(n,d,l){
+ var b=BOnew(n||((EN?'Show':'Evento')+' ')+(S.bolos.length+1));b.d=/^\d{4}-\d\d-\d\d$/.test(d)?d:'';b.l=l||'';
+ if(INhas())S.cur=S.bolos.push(b)-1;else S.bolos[S.cur=0]=b;
+ S.tab='dip';S.bo=true;BOsw(S.cur);
+}
+function INnew(){var v=function(i){return String($(i).value||'').trim()},a=[v('#inn'),v('#ind'),v('#inl')];INclose();INmake(a[0],a[1],a[2])}
+function INload(i){INclose();BOsw(i)}
+function INfile(inp){
+ if(!inp.files||!inp.files[0])return;INclose();T('bk');SHfile(inp);
+ setTimeout(function(){try{$('#shc').scrollIntoView()}catch(e){}},400);
+}
+// al recargar la propia app (versión nueva o copia restaurada) no se vuelve a preguntar
+function INskip(){try{sessionStorage.setItem('sinini','1')}catch(e){}}
+function INopen(){
+ var k=false;try{k=!!sessionStorage.getItem('sinini');sessionStorage.removeItem('sinini')}catch(e){}
+ if(!S.ni&&!k)INgo('');
+}
+document.addEventListener('keydown',function(e){var u=$('#ini');if(e.key!='Escape'||!u||u.style.display!='flex')return;if(INp)INgo('');else if(INhas())INclose()});
+/* ---- fin ventana de inicio ---- */
 function calc(){
  var ph={1:0,2:0,3:0};
  S.lines.forEach(function(l){l.W=0;l.pos.forEach(function(p){p.q=0;p.m=0;p.w=0;p.items.forEach(function(x){p.q+=x.q;p.m+=x.k*x.q;p.w+=x.w*x.q});l.W+=p.w});l.A=l.W/S.v;var v=LV(l,l.A);ph[1]+=v[0];ph[2]+=v[1];ph[3]+=v[2]});
@@ -3395,6 +3432,7 @@ if(S.st)S.tab=S.st;
 if(S.lang)LGdat();
 R();
 IMload();
+INopen();
 </script>
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',function(){var had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(function(){});navigator.serviceWorker.addEventListener('controllerchange',function(){if(had){NEWV=true;try{R()}catch(e){}}})})}
