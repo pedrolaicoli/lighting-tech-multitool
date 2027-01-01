@@ -605,7 +605,7 @@ function BKsave(){
  });
 }
 /* ---- compartir bolo y biblioteca ---- */
-var SHmsg='',SHp=null,SHow=false,APPV='ltm-v17',NEWV=false,SHcan=false;
+var SHmsg='',SHp=null,SHow=false,APPV='ltm-v18',NEWV=false,SHcan=false;
 try{SHcan=typeof navigator!=='undefined'&&typeof navigator.canShare=='function'&&typeof File=='function'&&navigator.canShare({files:[new File(['x'],'a.json',{type:'application/json'})]})}catch(e){SHcan=false}
 function SHname(k){var d=new Date().toISOString().slice(0,10);if(k=='lib')return'biblioteca-equipos-'+d+'.json';var n=String(S.bolos[S.cur].n||'bolo').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'bolo';return'bolo-'+n+'-'+d+'.json'}
 function SHclone(o){return JSON.parse(JSON.stringify(o))}
@@ -758,7 +758,7 @@ function vBolo(){
  h+='<h2 style="margin-top:12px">Material del bolo</h2>';
  if(!names.length)h+='<p class="note">Todavía no hay material en este bolo.</p>';
  else h+='<div class="scroll"><table><tr><th>Equipo</th><th>Patch</th><th>Cargas</th><th>Plot</th><th></th></tr>'+names.map(function(n){var p=m.p[n]||0,c=m.c[n]||0;return'<tr><td style="white-space:normal;min-width:130px">'+PLicon(n)+esc(n)+'</td><td>'+p+'</td><td>'+c+'</td><td>'+PLcount(n)+'</td><td>'+(p==c?'✓':p>c?'faltan '+(p-c)+' en cargas':'faltan '+(c-p)+' en patch')+'</td></tr>'}).join('')+'</table></div>';
- return h+'<p class="note">Introduce el material una vez en el patch y tráelo a las cargas con «Añadir del patch del bolo». Esta tabla cruza las dos pestañas.</p><button style="margin-top:8px;width:100%" onclick="DSopen()">Dossier para el cliente (PDF)</button></details>';
+ return h+'<p class="note">Introduce el material una vez en el patch y tráelo a las cargas con «Añadir del patch del bolo». Esta tabla cruza las dos pestañas.</p><button style="margin-top:8px;width:100%" onclick="DSopen()">Generar Dossier (PDF)</button></details>';
 }
 function PWrep(n,a,p){var r=[];for(var i=0;i<n;i++)r.push([a,p]);return r}
 var PWC={a:{n:'Cuadro 63A tri → 3×32A tri',i:[63,3],o:PWrep(3,32,3)},b:{n:'Cuadro 63A tri → 12×16A mono',i:[63,3],o:PWrep(12,16,1)},c:{n:'Cuadro 32A tri → 6×32A mono',i:[32,3],o:PWrep(6,32,1)},d:{n:'Cuadro 32A tri → 3×32A mono',i:[32,3],o:PWrep(3,32,1)},e:{n:'Caja 32A tri → 3×32A mono',i:[32,3],o:PWrep(3,32,1)},f:{n:'Caja 32A tri → 6 Schuko',i:[32,3],o:PWrep(6,16,1)}};
@@ -2226,7 +2226,7 @@ function DSlogo(inp){
 function DSopt(k,on){var x=DSb();if(!x.no)x.no={};if(on)delete x.no[k];else x.no[k]=1;R()}
 function DSopen(){S.vds=true;T('vis');var d=$('#dsc');if(d&&d.scrollIntoView)d.scrollIntoView()}
 function vDS(){
- var b=S.bolos[S.cur],x=b.ds||{},g=S.ds||{},h='<details id="dsc" class="card" style="margin-top:12px"'+(S.vds?' open':'')+' ontoggle="if(!!S.vds!=this.open){S.vds=this.open;if(this.open)R()}"><summary>Dossier para el cliente (PDF)</summary>';if(!S.vds)return h+'</details>';
+ var b=S.bolos[S.cur],x=b.ds||{},g=S.ds||{},h='<details id="dsc" class="card" style="margin-top:12px"'+(S.vds?' open':'')+' ontoggle="if(!!S.vds!=this.open){S.vds=this.open;if(this.open)R()}"><summary>Generar Dossier (PDF)</summary>';if(!S.vds)return h+'</details>';
  var M=DSmat(),m=BOmat(),dif=M.fx.filter(function(f){return f.p&&f.p!=f.q||(m.p[f.n]&&m.p[f.n]!=f.q)}),has={vi:PLfx().length+PLtr().length+PLob().length,sc:(S.plot.sc||[]).length,pl:S.plot.e.length,ma:M.fx.length+M.tr.length+M.ob.length,po:S.lines.some(function(l){return l.pos.some(function(p){return p.items.length})})};
  h+='<p class="note" style="margin:8px 0">Un documento para enseñar o enviar: portada con la vista 3D, montaje, plano y material. No incluye el patch ni las direcciones DMX.</p>';
  h+='<div class="row"><label>Cliente<input value="'+esc(x.cl||'')+'" placeholder="Para quién es" onchange="DSb().cl=this.value;R()"></label><label>Tu empresa o nombre<input value="'+esc(g.emp||'')+'" onchange="DSg().emp=this.value;R()"></label><label>Contacto<input value="'+esc(g.con||'')+'" placeholder="Teléfono, correo o web" onchange="DSg().con=this.value;R()"></label></div>';
@@ -2296,10 +2296,10 @@ var TUC=[
  s:['Deja los aparatos como los quieres ver en un momento del evento.','Abre «Escenas», pulsa «Guardar escena nueva» y ponle nombre.','Cambia la luz y guarda otra escena.','Pulsa «Aplicar» para pasar de una a otra.'],
  c:['Si retocas una escena, pulsa «Guardar lo actual» en ella. Si no, se queda como estaba.','«Imagen» guarda una foto de lo que ves. El humo y la luz de sala están en «Sala y vista».'],
  g:[['Ir a Escenas','vis','Escenas'],['Ir a Sala y vista','vis','Sala y vista']]},
-{k:'dos',t:'Dossier para el cliente',d:'Un PDF con portada, vistas, escenas, plano, material y electricidad.',
- s:['Coloca la vista 3D como quieras que salga en la portada.','Al final del Visor, abre «Dossier para el cliente (PDF)».','Rellena cliente, empresa, contacto y descripción. El logo y el color son opcionales.','Marca qué apartados quieres y pulsa «Crear dossier».','Pulsa «Guardar PDF», o «Compartir» si tu dispositivo lo permite.'],
+{k:'dos',t:'Generar Dossier',d:'Un PDF con portada, vistas, escenas, plano, material y electricidad.',
+ s:['Coloca la vista 3D como quieras que salga en la portada.','Al final del Visor, abre «Generar Dossier (PDF)».','Rellena cliente, empresa, contacto y descripción. El logo y el color son opcionales.','Marca qué apartados quieres y pulsa «Crear dossier».','Pulsa «Guardar PDF», o «Compartir» si tu dispositivo lo permite.'],
  c:['No incluye el patch ni las direcciones DMX.','Si las cantidades de Patch, Cargas y Plot no coinciden, avisa y pone la mayor.'],
- g:[['Abrir el dossier','vis','Dossier para el cliente (PDF)']]},
+ g:[['Abrir el dossier','vis','Generar Dossier (PDF)']]},
 {k:'mq',t:'Traer un show de MagicQ',d:'Crea un bolo con los aparatos y las direcciones que ya tienes en la mesa.',
  s:['Copia al dispositivo el archivo .shw de la mesa, o un CSV del patch.','En Datos, elígelo en «Recibir un bolo, una biblioteca o un show de MagicQ (.shw o CSV)».','Marca los tipos de aparato que quieras traer y si los colocas también en el Plot y el Visor.','Pulsa «Añadir como bolo nuevo».'],
  c:['Tus otros bolos no cambian y el archivo del show tampoco.','Las direcciones del show se respetan. Si prefieres que las reparta la app, pulsa «Repartir de nuevo» en Patch.'],
