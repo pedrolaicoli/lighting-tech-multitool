@@ -47,7 +47,7 @@ Un juego de herramientas de bolsillo para técnicos de iluminación. Cubre el tr
 
 ### Qué hace
 
-- **Eventos**: al abrir la app eliges si empiezas uno nuevo, sigues con el último o cargas otro. Cada trabajo va por separado, con su patch, sus cargas, su plot, sus escenas y su dossier en PDF.
+- **Shows**: al abrir la app eliges si empiezas uno nuevo, sigues con el último o cargas otro. Cada trabajo va por separado, con su patch, sus cargas, su plot, sus escenas y su dossier en PDF.
 - **Importar planos PDF**: sube uno o varios planos exportados de un programa de dibujo. La app lee la escala, la leyenda y los símbolos, y propone focos, truss, escenografía, tomas, cuadros y tiradas de cable. Lo revisas todo antes de añadirlo. También recuerda los elementos y símbolos que decidas guardar.
 - **Patch**: biblioteca de equipos con sus modos DMX, buscador con más de 650 equipos y qué hace cada canal (sin conexión), direcciones automáticas por zonas y universos, interruptores DIP e importación de shows de MagicQ (.shw o CSV).
 - **Cargas**: tomas, cuadros y adaptadores, con reparto de fases, vatios, amperios y peso por línea, y avisos antes de llegar al límite.
@@ -55,7 +55,7 @@ Un juego de herramientas de bolsillo para técnicos de iluminación. Cubre el tr
 - **Visor**: vista 3D con haces, gobos, posiciones de enfoque, escenas y capas por grupos (iluminación, corriente, señal, vídeo y sonido, escenografía).
 - **Linterna**: pantalla en rojo, verde, azul o blanco.
 - **Interfaz oscura**: fondo negro, con un modo rojo para no perder la visión nocturna.
-- **Tutorial incluido**: en Ajustes, paso a paso y con un evento de ejemplo para practicar.
+- **Tutorial incluido**: en Ajustes, paso a paso y con un show de ejemplo para practicar.
 
 ### Instalarla
 
