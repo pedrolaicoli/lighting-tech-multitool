@@ -1,5 +1,5 @@
 // Lighting Tech Multitool: funciona sin conexión. pwa.js pone el número de versión.
-var V='ltm-v29',PDFC='ltm-pdf-3.11.174',OTROS=['manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
+var V='ltm-v30',PDFC='ltm-pdf-3.11.174',OTROS=['manifest.webmanifest','icon.svg','icon-192.png','icon-512.png'];
 // Todo o nada: si falta un archivo, o index.html no es de esta versión, la instalación falla y sigue la versión anterior.
 function baja(f){return fetch(f,{cache:'reload'}).then(function(r){if(!r.ok||r.redirected)throw Error(f);return r})}
 self.addEventListener('install',function(e){
