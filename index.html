@@ -633,7 +633,7 @@ function BKsave(){
  });
 }
 /* ---- compartir show y biblioteca ---- */
-var SHmsg='',SHp=null,SHow=false,APPV='ltm-v31',NEWV=false,SHcan=false;
+var SHmsg='',SHp=null,SHow=false,APPV='ltm-v32',NEWV=false,SHcan=false;
 try{SHcan=typeof navigator!=='undefined'&&typeof navigator.canShare=='function'&&typeof File=='function'&&navigator.canShare({files:[new File(['x'],'a.json',{type:'application/json'})]})}catch(e){SHcan=false}
 function SHname(k){var d=new Date().toISOString().slice(0,10);if(k=='lib')return'biblioteca-equipos-'+d+'.json';var n=String(S.bolos[S.cur].n||(EN?'show':'show')).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||(EN?'show':'show');return(EN?'show-':'show-')+n+'-'+d+'.json'}
 function SHclone(o){return JSON.parse(JSON.stringify(o))}
@@ -3082,7 +3082,7 @@ function vPG(){
   h+='<div class="pos" id="pgr'+i+'" style="margin-top:10px'+(i==p.act?';border-color:var(--ac)':'')+'"><b>'+LT[i]+' · '+n+(n==tot?'':' / '+tot)+' '+t+' · '+r.w.toFixed(1).replace('.',EN?'.':',')+' m</b>'+(sin?(' <b class="bad">'+(EN?'Not assigned':'Sin asignar')+'</b>'):'')+'<div class="row" style="margin-top:6px">'+(tot>1&&!sin?('<label style="flex:1 1 80px">'+(EN?'Quantity':'Cantidad')+'<input type="number" inputmode="numeric" min="0" max="')+tot+'" value="'+n+'" onchange="PGcnt('+i+',this.value)"></label>':'')+('<label style="flex:2 1 170px">'+(EN?'Which fixture it is':'Qué foco es')+'<select onchange="SHp.rows[')+i+'].f=this.value;SHp.rows['+i+'].m=PGmode(this.value);R()">'+(sin?('<option value="" selected>'+(EN?'Choose the light…':'Elige el foco…')+'</option>'):'')+'<option value="new"'+(r.f=='new'?' selected':'')+('>'+(EN?'New fixture…':'Equipo nuevo…')+'</option><option value="no"')+(r.f=='no'?' selected':'')+('>'+(EN?'Do not import':'No importar')+'</option>')+S.fx.map(function(f,j){return'<option value="'+j+'"'+(r.f===String(j)?' selected':'')+'>'+esc(f.n)+'</option>'}).join('')+'</select></label>';
   if(r.f=='new')h+=('<label style="flex:2 1 120px">'+(EN?'Fixture name':'Nombre del equipo')+'<input value="')+esc(r.nn)+'" onchange="SHp.rows['+i+('].nn=this.value"></label><label style="flex:1 1 90px">'+(EN?'DMX channels':'Canales DMX')+'<input type="number" inputmode="numeric" min="1" max="512" value="')+r.ch+'" onchange="SHp.rows['+i+'].ch=Math.max(1,Math.min(512,Math.floor(num(this.value,1))));R()"></label>';
   else if(fx)h+=('<label>'+(EN?'Mode':'Modo')+'<select onchange="SHp.rows[')+i+'].m=+this.value">'+fx.m.map(function(m,j){return'<option value="'+j+'"'+(r.m==j?' selected':'')+'>'+esc(m.n)+' · '+m.c+' ch</option>'}).join('')+'</select></label>';
-  if(r.f!='no'&&!sin)h+=('<label>'+(EN?'Position':'Colocación'))+AJop(r.pl,(p.tr.length?[['r',(EN?'On the truss in the plan':'En el truss del plano')]]:[]).concat([['s',(EN?'On the floor, pointing up':'En el suelo, hacia arriba')],['t',(EN?'On a stand, at 2.5 m':'En trípode, a 2,5 m')],['c',(EN?'Hung at 5 m, pointing down':'Colgado a 5 m, hacia abajo')]]),'SHp.rows['+i+'].pl=this.value')+'</label>';
+  if(r.f!='no'&&!sin)h+=('<label>'+(EN?'Position':'Colocación'))+AJop(r.pl,(p.tr.length?[['r',(EN?'On the truss in the plan':'En el truss del plano')]]:[]).concat([['s',(EN?'On the floor, pointing up':'En el suelo, hacia arriba')],['t',(EN?'On a stand, at 2.5 m':'En trípode, a 2,5 m')],['t4',(EN?'On a stand, at 4 m':'En trípode, a 4 m')],['c',(EN?'Hung at 5 m, pointing down':'Colgado a 5 m, hacia abajo')]]),'SHp.rows['+i+'].pl=this.value')+'</label>';
   h+='</div><div class="row" style="margin-top:8px">'+(i==p.act?('<span class="note" style="margin:0;flex:1 1 190px">'+(EN?'Tap the ones of this type on the plan.':'Toca en el plano los que sean de este tipo.')+'</span>'):'<button onclick="SHp.act='+i+(';R()">'+(EN?'Choose on the plan':'Elegir en el plano')+'</button>'))+(r.ex||tot<2?'':'<button onclick="PGmas('+i+(')">'+(EN?'There is another model':'Hay otro modelo')+'</button>'))+(r.t=='c'&&i==p.act?('<p class="note" style="margin:6px 0 0;flex:1 1 100%">'+(EN?'The plan does not tell wired, zoom and battery PARs apart.':'El plano no distingue entre PAR con cable, con zoom o de batería.')+'</p>'):'')+'</div></div>';
  });
  if(p.tr.length)h+='<h2 style="margin:14px 0 4px">Truss</h2>'+p.tr.map(function(t,i){return'<label class="ck"><input type="checkbox"'+(t.off?'':' checked')+' onchange="SHp.tr['+i+'].off=!this.checked"> <span>'+esc(t.n)+'</span></label>'}).join('')+('<label style="margin-top:8px">'+(EN?'Truss height (m)':'Altura del truss (m)')+'<input type="number" inputmode="decimal" value="')+p.htr+'" onchange="SHp.htr=Math.max(.5,Math.min(30,num(this.value,5)))"></label>';
@@ -3163,7 +3163,7 @@ function* PGapplyG(){
    else if(tr||r.pl=='c'||r.pl=='r'){
     e.su=0;e.h=tr||r.pl=='r'?p.htr:5;e.pan=0;e.tilt=0;if(tr)e.tr=tr;
     if(tr&&st){var a=st.r*Math.PI/180,u=((e.x-st.x)*Math.cos(a)+(e.y-st.y)*Math.sin(a))*m;u=Math.max(-st.W*.42,Math.min(st.W*.42,u));Object.assign(e,VSangles(e,[e.x*m,e.h,e.y*m],[st.x*m+Math.cos(a)*u,st.H+1.2,st.y*m+Math.sin(a)*u]))}
-   }else{e.su=0;e.h=2.5;var a=(q.r||0)*Math.PI/180,u=[-Math.sin(a),Math.cos(a)];if(u[0]*(C.x-q.x)+u[1]*(C.y-q.y)<0)u=[-u[0],-u[1]];Object.assign(e,VSangles(e,[0,2.5,0],[u[0]*5,1,u[1]*5]))}
+   }else{e.su=0;e.h=r.pl=='t4'?4:2.5;var a=(q.r||0)*Math.PI/180,u=[-Math.sin(a),Math.cos(a)];if(u[0]*(C.x-q.x)+u[1]*(C.y-q.y)<0)u=[-u[0],-u[1]];Object.assign(e,VSangles(e,[0,e.h,0],[u[0]*5,1,u[1]*5]))}
   });
  });
  if(p.el&&p.elon)yield [(EN?'Connecting power':'Conectando corriente'),PLfx().length-n0];
@@ -3447,15 +3447,27 @@ function INfile(inp){
  setTimeout(function(){try{$('#shc').scrollIntoView()}catch(e){}},400);
 }
 // La ventana sale al abrir la app. Si se recarga o se actualiza con la app ya en uso, sigue en la misma pestaña y a la misma altura.
-function INskip(){try{sessionStorage.setItem('sinini','1')}catch(e){}}
-function INses(){try{return!!sessionStorage.getItem('sinini')}catch(e){return false}}
-function INopen(){
- if(!S.ni&&!INses()){INgo('');return}
- INskip();
- try{var p=JSON.parse(sessionStorage.getItem('sinpos')||'null');if(p&&p.t==S.tab){var f=function(){scrollTo(0,+p.y||0)};f();setTimeout(f,120)}}catch(e){}
+// Dos marcas: una en la sesión de la pestaña y otra en el dispositivo con la hora, por si el navegador vacía la primera al refrescar.
+var INr=null;
+function INskip(){try{sessionStorage.setItem('sinini','1')}catch(e){}INpos(1)}
+function INuso(){try{var u=JSON.parse(localStorage.getItem('bolo_uso')||'null');return u&&typeof u=='object'?u:null}catch(e){return null}}
+// ¿es un refresco? se decide una vez, al arrancar
+function INses(){
+ if(INr!==null)return INr;var u=INuso(),d=u?Date.now()-u.a:-1,n='';
+ try{if(sessionStorage.getItem('sinini'))return INr=true}catch(e){}
+ try{n=performance.getEntriesByType('navigation')[0].type}catch(e){}
+ return INr=!!u&&(n=='reload'||d>=0&&d<6e4);
 }
-function INpos(){try{sessionStorage.setItem('sinpos',JSON.stringify({t:S.tab,y:Math.round(window.scrollY||0)}))}catch(e){}}
-try{window.addEventListener('pagehide',INpos)}catch(e){}
+function INopen(){
+ if(!S.ni&&!INses()){try{localStorage.removeItem('bolo_uso')}catch(e){}INgo('');return}
+ var u=INuso();if(u&&u.t==S.tab){var f=function(){try{scrollTo(0,+u.y||0)}catch(e){}};f();setTimeout(f,120)}
+ INskip();
+}
+function INpos(si){
+ var i=$('#ini');if(si!==1&&i&&i.style.display=='flex')return;
+ try{localStorage.setItem('bolo_uso',JSON.stringify({a:Date.now(),t:S.tab,y:Math.round(window.scrollY||0)}))}catch(e){}
+}
+try{window.addEventListener('pagehide',INpos);document.addEventListener('visibilitychange',function(){if(document.visibilityState=='hidden')INpos()});setInterval(function(){if(document.visibilityState=='visible')INpos()},5000)}catch(e){}
 document.addEventListener('keydown',function(e){var u=$('#ini');if(e.key!='Escape'||!u||u.style.display!='flex')return;if(INp)INgo('');else if(INhas())INclose()});
 /* ---- fin ventana de inicio ---- */
 function calc(){
