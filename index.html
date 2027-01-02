@@ -633,7 +633,7 @@ function BKsave(){
  });
 }
 /* ---- compartir show y biblioteca ---- */
-var SHmsg='',SHp=null,SHow=false,APPV='ltm-v28',NEWV=false,SHcan=false;
+var SHmsg='',SHp=null,SHow=false,APPV='ltm-v29',NEWV=false,SHcan=false;
 try{SHcan=typeof navigator!=='undefined'&&typeof navigator.canShare=='function'&&typeof File=='function'&&navigator.canShare({files:[new File(['x'],'a.json',{type:'application/json'})]})}catch(e){SHcan=false}
 function SHname(k){var d=new Date().toISOString().slice(0,10);if(k=='lib')return'biblioteca-equipos-'+d+'.json';var n=String(S.bolos[S.cur].n||(EN?'show':'show')).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||(EN?'show':'show');return(EN?'show-':'show-')+n+'-'+d+'.json'}
 function SHclone(o){return JSON.parse(JSON.stringify(o))}
@@ -732,11 +732,15 @@ function vSh(){
 }
 function vVer(){
  var sw=typeof navigator!=='undefined'&&'serviceWorker' in navigator&&location.protocol.indexOf('http')==0;
- return('<div class="card"><h2>'+(EN?'Version':'Versión')+'</h2><p class="note" style="margin:0">'+(EN?'Installed version:':'Versión instalada:')+' <b>')+esc(APPV)+'</b>'+(S.chk?' · '+esc(S.chk):'')+'</p>'+(sw?('<button style="margin-top:8px;width:100%" onclick="VERchk()">'+(EN?'Check for updates':'Buscar actualización')+'</button>'):'')+'</div>';
+ return('<div class="card"><h2>'+(EN?'Version':'Versión')+'</h2><p class="note" style="margin:0">'+(EN?'Installed version:':'Versión instalada:')+' <b>')+esc(APPV)+'</b>'+(S.chk?' · '+esc(S.chk):'')+'</p>'+(sw?('<button style="margin-top:8px;width:100%" onclick="VERchk()">'+(EN?'Check for updates':'Buscar actualización')+'</button>'):'')+vSR()+'</div>';
 }
 function VERchk(){
  S.chk=(EN?'Checking…':'Buscando…');R();
- navigator.serviceWorker.getRegistration().then(function(r){if(!r){S.chk=(EN?'No update service registered':'Sin registro de actualizaciones');R();return}return r.update().then(function(){setTimeout(function(){if(!NEWV){S.chk=(EN?'You are up to date (':'Estás al día (')+new Date().toLocaleTimeString((EN?'en-GB':'es-ES'),{hour:'2-digit',minute:'2-digit'})+')';R()}},2500)})}).catch(function(){S.chk=(EN?'Could not check (no connection?)':'No se pudo comprobar (¿sin conexión?)');R()});
+ navigator.serviceWorker.getRegistration().then(function(r){if(!r){S.chk=(EN?'No update service registered':'Sin registro de actualizaciones');R();return}return r.update().then(function(g){
+  var w=(g||r).installing;
+  function mal(){if(w.state=='redundant'&&!NEWV){S.chk=(EN?'The new version could not be downloaded. You still have yours, and it works.':'No se pudo descargar la versión nueva. Sigues con la tuya, que funciona.');R()}}
+  if(w){S.chk=(EN?'Downloading the new version…':'Descargando la versión nueva…');R();w.addEventListener('statechange',mal);mal();return}
+  setTimeout(function(){if(!NEWV){S.chk=(EN?'You are up to date (':'Estás al día (')+new Date().toLocaleTimeString((EN?'en-GB':'es-ES'),{hour:'2-digit',minute:'2-digit'})+')';R()}},2500)})}).catch(function(){S.chk=(EN?'Could not check (no connection?)':'No se pudo comprobar (¿sin conexión?)');R()});
 }
 function vBk(){
  var f=S.bk?new Date(S.bk).toLocaleDateString((EN?'en-GB':'es-ES')):null,prev=false;
@@ -1115,15 +1119,48 @@ function IMset(url,w,h,nm,meta,inv){
  IMmsg=((EN?'Plan loaded:':'Plano cargado:')+' ')+nm+'. '+(meta.msg||(EN?'Set the scale with a dimension or a known measurement.':'Ajusta la escala con una cota o con una medida conocida.'));
  BGfit();
 }
+/* ---- sin conexión (solo en la copia instalable) ---- */
+// El lector de PDF se guarda en el dispositivo. El navegador comprueba su huella oficial antes de aceptarlo.
+var PDFC='ltm-pdf-3.11.174',PDFB='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/',PDFs=false,PDFp=null,DPs=null,
+ PDFF=[['pdf.min.js','sha512-q+4liFwdPC/bNdhUpZx6aXDx/h77yEQtn4I1slHydcbZK34nLaR3cAeYSJshoxIOq3mjEf7xJE8YWIUHMn+oCQ=='],['pdf.worker.min.js','sha512-BbrZ76UNZq5BhH7LL7pn9A4TKQpQeNCHOo65/akfelcIBbcVvYWOFQKPXIrykE3qZxYjmDX573oa4Ywsc7rpTw==']];
+function PDFget(f){
+ var u=PDFB+f[0];
+ function net(){return fetch(u,{integrity:f[1],credentials:'omit',referrerPolicy:'no-referrer'}).then(function(r){if(!r.ok)throw Error(f[0]);return r})}
+ function txt(r){return r.text()}
+ return Promise.resolve().then(function(){return caches.open(PDFC)}).then(function(c){return c.match(u).then(function(m){
+  if(m)return m.text();
+  return net().then(function(r){var k=r.clone();return c.put(u,k).catch(function(){}).then(function(){return r.text()})});
+ })},function(){return net().then(txt)});
+}
+function PDFst(){return Promise.resolve().then(function(){return caches.open(PDFC)}).then(function(c){return Promise.all(PDFF.map(function(f){return c.match(PDFB+f[0])}))}).then(function(a){PDFs=!!(a[0]&&a[1]);return PDFs}).catch(function(){return false})}
+function PDFall(){
+ if(!PDFp)PDFp=Promise.all(PDFF.map(PDFget)).then(function(a){return PDFst().then(function(){return a})}).catch(function(e){PDFp=null;throw e});
+ return PDFp;
+}
+function PDFurl(t){return URL.createObjectURL(new Blob([t],{type:'text/javascript'}))}
 function IMlib(cb){
  if(window.pdfjsLib)return cb(window.pdfjsLib);
- var B='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/',s=document.createElement('script');
- s.src=B+'pdf.min.js';
- // el lector va como script normal: los artefactos no permiten fetch a otras webs
- s.onload=function(){var w=document.createElement('script');w.src=B+'pdf.worker.min.js';w.onload=function(){cb(window.pdfjsLib)};w.onerror=function(){cb(null)};document.head.appendChild(w)};
- s.onerror=function(){cb(null)};
- document.head.appendChild(s);
+ PDFall().then(function(a){
+  var s=document.createElement('script');s.src=PDFurl(a[0]);
+  s.onload=function(){PDFp=null;window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFurl(a[1]);cb(window.pdfjsLib)};
+  s.onerror=function(){cb(null)};document.head.appendChild(s);
+ }).catch(function(){cb(null)});
 }
+// Pide al navegador que no borre los datos si falta espacio. Solo cuando ya hay un show que proteger.
+function DPgo(){
+ var st=navigator.storage;if(!st||!st.persist||!st.persisted)return Promise.resolve(null);
+ return st.persisted().then(function(p){return p||!INhas()?p:st.persist()}).then(function(p){DPs=!!p;return p}).catch(function(){return null});
+}
+function SRgo(){
+ function re(){if(S.tab=='bk')R()}
+ DPgo().then(re);
+ PDFst().then(function(ok){var c=navigator.connection;if(ok||navigator.onLine===false||(c&&c.saveData))return;return PDFall().then(function(){PDFp=null})}).then(re,function(){});
+}
+function vSR(){
+ return'<p class="note" style="margin:8px 0 0">'+(PDFs?(EN?'PDF reader saved: you can open plans offline.':'Lector de PDF guardado: puedes abrir planos sin conexión.'):(EN?'PDF reader not saved: you need a connection to open a plan.':'Lector de PDF sin guardar: hace falta conexión para abrir un plano.'))+'</p>'+
+  (DPs===true?('<p class="note" style="margin:4px 0 0">'+(EN?'Data protected: the browser will not delete it if space runs low.':'Datos protegidos: el navegador no los borrará si falta espacio.')+'</p>'):DPs===false&&INhas()?('<p class="note" style="margin:4px 0 0">'+(EN?'Data not protected: the browser may delete it if space runs low. Install the app and keep backups.':'Datos sin proteger: el navegador puede borrarlos si falta espacio. Instala la app y guarda copias.')+'</p>'):'');
+}
+/* ---- fin sin conexión ---- */
 function IMpdfOpen(f){
  f.arrayBuffer().then(function(ab){
   IMlib(function(L){
@@ -2350,11 +2387,11 @@ var TUC;function LGk9(){TUC=[
  g:[[(EN?'Go to import':'Ir a importar'),'bk',(EN?'Share with colleagues':'Compartir con compañeros')]]},
 {k:'plano',t:(EN?'Start from the PDF plans':'Empezar desde los planos en PDF'),d:(EN?'The app reads the scale, key and drawings on the plans, and builds the patch, the power distribution, the Plot and the Visualiser.':'La app lee la escala, la leyenda y los dibujos de los planos, y monta el patch, la corriente, el Plot y el Visor.'),
  s:[(EN?'In the «Show:» panel, choose the PDFs in «Upload plan (PDF)». You can pick several at once: you review them one by one.':'En la ficha «Show:», elige los PDF en «Subir plano (PDF)». Puedes marcar varios a la vez: se revisan de uno en uno.'),(EN?'A window tells you what it is doing and how much it finds. If you chose the wrong plan, press «Cancel».':'Una ventana te va diciendo qué hace y cuánto encuentra. Si te equivocas de plano, pulsa «Cancelar».'),(EN?'Check «Show details». Anything you have already written stays as it is.':'Repasa «Datos del show». Lo que ya hayas escrito no se cambia.'),(EN?'Check «Real width of the sheet (m)». It comes from the scale drawn on the plan; if there is none, enter it yourself.':'Comprueba «Ancho real de la hoja (m)». Sale de la escala dibujada en el plano; si no la trae, escríbelo tú.'),(EN?'For each group of fixtures, set «Which fixture it is», its mode and its «Position».':'En cada grupo de focos, di «Qué foco es», su modo y su «Colocación».'),(EN?'If the same symbol stands for two models, press «There is another model» and tap the ones of the second model on the plan.':'Si el mismo símbolo vale para dos modelos, pulsa «Hay otro modelo» y toca en el plano los que sean del segundo.'),(EN?'In «Unidentified items», say what each piece marked with «?» is. In «New for your library», leave ticked the ones you want to save.':'En «Elementos sin identificar», di qué es cada pieza marcada con «?». En «Nuevos para tu biblioteca», deja marcados los que quieras guardar.'),(EN?'Untick any objects you do not want, check the heights and press «Add to the show».':'Desmarca los objetos que no quieras, revisa las alturas y pulsa «Añadir al show».')],
- c:[(EN?'The app remembers what it learns: items, symbols, key colours and which fixture you chose. You can see and delete items and symbols in Data, under «Learned from your plans».':'La app recuerda lo que aprende: elementos, símbolos, colores de la leyenda y qué foco elegiste. Lo ves y lo borras en Datos, en «Aprendido de tus planos».'),(EN?'Plans of the same venue line up automatically, even at different scales. Items that appear on more than one plan are not duplicated.':'Los planos del mismo sitio encajan solos, aunque vayan a otra escala. Lo que se repite de un plano a otro no se duplica.'),(EN?'The electrical plan gives the supplies, distros and cable runs with their lengths. The lighting plan also gives the trusses. Striped strips come in as cable ramps.':'Del plano eléctrico salen las tomas, los cuadros y las tiradas con sus metros. Del de iluminación, también los truss. Las tiras de rayas entran como pasacables.'),(EN?'It must be a PDF exported from the drawing program. A photo or a scan cannot be read.':'Tiene que ser un PDF exportado del programa de dibujo. Una foto o un escaneo no se puede interpretar.'),(EN?'It finds the fixtures by the lighting colour in the key. If there is no key, it uses the one from another plan of the show, or the usual colours.':'Busca los focos por el color de iluminación de la leyenda. Si no hay leyenda, usa la de otro plano del show o los colores habituales.'),(EN?'The plan is opened on your device and is not sent anywhere.':'El plano se abre en tu dispositivo y no se envía a ningún sitio.'),(EN?'In the Visualiser you can remove the drawing from the floor with «Plan on the floor», under «Layers».':'En el Visor puedes quitar el dibujo del suelo con «Plano en el suelo», en «Capas».')],
+ c:[(EN?'The app remembers what it learns: items, symbols, key colours and which fixture you chose. You can see and delete items and symbols in Data, under «Learned from your plans».':'La app recuerda lo que aprende: elementos, símbolos, colores de la leyenda y qué foco elegiste. Lo ves y lo borras en Datos, en «Aprendido de tus planos».'),(EN?'Plans of the same venue line up automatically, even at different scales. Items that appear on more than one plan are not duplicated.':'Los planos del mismo sitio encajan solos, aunque vayan a otra escala. Lo que se repite de un plano a otro no se duplica.'),(EN?'The electrical plan gives the supplies, distros and cable runs with their lengths. The lighting plan also gives the trusses. Striped strips come in as cable ramps.':'Del plano eléctrico salen las tomas, los cuadros y las tiradas con sus metros. Del de iluminación, también los truss. Las tiras de rayas entran como pasacables.'),(EN?'It must be a PDF exported from the drawing program. A photo or a scan cannot be read.':'Tiene que ser un PDF exportado del programa de dibujo. Una foto o un escaneo no se puede interpretar.'),(EN?'It finds the fixtures by the lighting colour in the key. If there is no key, it uses the one from another plan of the show, or the usual colours.':'Busca los focos por el color de iluminación de la leyenda. Si no hay leyenda, usa la de otro plano del show o los colores habituales.'),(EN?'The plan is opened on your device and is not sent anywhere. With the app installed it also works offline: the reader is saved the first time you open it with a connection.':'El plano se abre en tu dispositivo y no se envía a ningún sitio. Con la app instalada también funciona sin conexión: el lector se guarda la primera vez que la abres con internet.'),(EN?'In the Visualiser you can remove the drawing from the floor with «Plan on the floor», under «Layers».':'En el Visor puedes quitar el dibujo del suelo con «Plano en el suelo», en «Capas».')],
  g:[[(EN?'Choose the plan':'Elegir el plano'),'dip',(EN?'Show:':'Show:')]]},
 {k:'datos',t:(EN?'Data: backups and sharing':'Datos: copias y compartir'),d:(EN?'Everything is saved only on this device. If you lose it or clear the browser, all you have left is the backup you made.':'Todo se guarda solo en este dispositivo. Si lo pierdes o borras el navegador, solo te queda la copia que hayas hecho.'),
  s:[(EN?'In Data, press «Save backup to a file» after every important change and keep it off the device.':'En Datos, pulsa «Guardar copia en un archivo» después de cada cambio importante y guárdala fuera del dispositivo.'),(EN?'To restore it, or move everything to another phone, choose it in «Backup file» and press «Replace my data».':'Para recuperarla, o pasar todo a otro móvil, elígela en «Archivo de copia» y pulsa «Sustituir mis datos».'),(EN?'To send a single show to a colleague, use «Save this show» or «Share show».':'Para mandar un solo show a un compañero, usa «Guardar este show» o «Compartir show».'),(EN?'Whoever receives it opens it in their Data tab and it is added to what they already have.':'Quien lo recibe lo abre en su pestaña Datos y se añade a lo que ya tiene.')],
- c:[(EN?'Restoring a backup replaces everything you have. If you make a mistake, press «Go back to the data from before the last import».':'Recuperar una copia sustituye todo lo que tengas. Si te equivocas, pulsa «Volver a los datos anteriores a la última importación».'),(EN?'If the save-to-file button does not appear, copy the text in «View the backup as text».':'Si no aparece el botón de guardar en archivo, copia el texto de «Ver la copia como texto».')],
+ c:[(EN?'Restoring a backup replaces everything you have. If you make a mistake, press «Go back to the data from before the last import».':'Recuperar una copia sustituye todo lo que tengas. Si te equivocas, pulsa «Volver a los datos anteriores a la última importación».'),(EN?'If the save-to-file button does not appear, copy the text in «View the backup as text».':'Si no aparece el botón de guardar en archivo, copia el texto de «Ver la copia como texto».'),(EN?'In the “Version” card, at the end of Data, you can see whether the PDF reader is saved and whether the browser protects your data.':'En la ficha «Versión», al final de Datos, ves si el lector de PDF está guardado y si el navegador protege tus datos.')],
  g:[[(EN?'Go to backup':'Ir a la copia'),'bk',(EN?'Backup':'Copia de seguridad')],[(EN?'Go to sharing':'Ir a compartir'),'bk',(EN?'Share with colleagues':'Compartir con compañeros')]]},
 {k:'ajus',t:(EN?'Settings':'Ajustes'),d:(EN?'What you set once and applies to all your shows.':'Lo que se pone una vez y vale para todos los shows.'),
  s:[(EN?'In «Idioma · Language» you choose Spanish or English. The app, the tutorial, the patch sheet and the dossier all change.':'En «Idioma · Language» eliges español o inglés. Cambian la app, el tutorial, la hoja de patch y el dossier.'),(EN?'In «Text size», press «Large» to read more easily in the dark or with the phone at a distance.':'En «Tamaño del texto», pulsa «Grande» para leer mejor a oscuras o con el móvil lejos.'),(EN?'In «Screen and start-up», tick «Keep the screen on» so it does not switch off during the setup, and in «Tab when the app opens» choose where you start.':'En «Pantalla e inicio», marca «Mantener la pantalla encendida» para que no se apague durante el montaje, y elige en «Pestaña al abrir la app» con cuál empiezas.'),(EN?'In «Electrical» you set «Voltage (V)» and «Maximum per line (A)», and in «Warn before the limit» you choose when Power warns you.':'En «Electricidad» pones «Tensión (V)» y «Máximo por línea (A)», y en «Avisar antes del límite» eliges cuándo te avisa Cargas.'),(EN?'In «ChamSys console» you set your console\'s DMX ports and the Art-Net and sACN universes.':'En «Mesa ChamSys» pones los puertos DMX de tu mesa y los universos de Art-Net y sACN.'),(EN?'In «Visualiser pan and tilt», tick «Invert pan» or «Invert tilt» if the controls run the opposite way to your console.':'En «Pan y tilt del Visor», marca «Invertir pan» o «Invertir tilt» si los controles van al revés que en tu mesa.')],
@@ -2491,7 +2528,7 @@ function vLIC(){
  return'<details class="card"'+(S.vlic?' open':'')+(' ontoggle="S.vlic=this.open"><summary>'+(EN?'About and licence':'Acerca de y licencia')+'</summary><p style="margin:8px 0 0"><b>Lighting Tech Multitool</b> · ')+esc(APPV)+('<br>'+(EN?'© 2026-2027 Pedro Laíño Colinas':'© 2026-2027 Pedro Laíño Colinas')+'</p>')+
  p((EN?'You may use it free of charge, including for work. Copying, modifying, distributing or selling it requires written permission from the author.':'Puedes usarla gratis, también en tu trabajo. Para copiarla, modificarla, distribuirla o venderla hace falta permiso escrito del autor.'))+
  p(('<b>'+(EN?'Safety.':'Seguridad.')+'</b> '+(EN?'Electrical, weight and position figures are for guidance and may contain errors. A qualified person must check the installation before it is powered or raised.':'Los cálculos eléctricos, de peso y de posición son orientativos y pueden tener errores. Una persona cualificada debe revisar el montaje antes de darle corriente o elevarlo.')))+
- p(('<b>'+(EN?'Your data.':'Tus datos.')+'</b> '+(EN?'What you create is yours and is stored on this device. When you read a PDF, the reader is downloaded from cdnjs.cloudflare.com, which sees your IP address but not the plan.':'Lo que creas es tuyo y se guarda en este dispositivo. Al leer un PDF se descarga el lector desde cdnjs.cloudflare.com, que ve tu dirección IP pero no el plano.')))+
+ p(('<b>'+(EN?'Your data.':'Tus datos.')+'</b> '+(EN?'What you create is yours and is stored on this device. The PDF reader is downloaded once from cdnjs.cloudflare.com, which sees your IP address but not your plans.':'Lo que creas es tuyo y se guarda en este dispositivo. El lector de PDF se descarga una vez desde cdnjs.cloudflare.com, que ve tu dirección IP pero no tus planos.')))+
  p(('<b>'+(EN?'Third parties.':'Terceros.')+'</b> '+(EN?'PDFs are read with pdf.js, by Mozilla, under the Apache License 2.0. Fixtures in “Find fixtures” come from Open Fixture Library, under the MIT License. Prolights, ChamSys, MagicQ, ETC, Showtec, beamZ and all other trademarks belong to their owners. This app is not affiliated with them.':'Los PDF se leen con pdf.js, de Mozilla, con licencia Apache 2.0. Los equipos de «Buscar equipos» vienen de Open Fixture Library, con licencia MIT. Prolights, ChamSys, MagicQ, ETC, Showtec, beamZ y las demás marcas son de sus propietarios. Esta app no está vinculada a ellos.')))+
  ('<p style="margin:10px 0 0"><a href="https://github.com/pedrolaicoli/lighting-tech-multitool/blob/main/LICENSE" target="_blank" rel="noopener" style="color:var(--ac)">'+(EN?'Read the full licence':'Ver la licencia completa')+'</a></p></details>');
 }
@@ -3440,7 +3477,7 @@ IMload();
 INopen();
 </script>
 <script>
-if('serviceWorker' in navigator){window.addEventListener('load',function(){var had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(function(){});navigator.serviceWorker.addEventListener('controllerchange',function(){if(had){NEWV=true;try{R()}catch(e){}}})})}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){setTimeout(SRgo,3000);var had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(function(){});navigator.serviceWorker.addEventListener('controllerchange',function(){if(had){NEWV=true;try{R()}catch(e){}}})})}
 </script>
 <!-- Fixture data / datos de equipos: Open Fixture Library, https://open-fixture-library.org
 MIT License

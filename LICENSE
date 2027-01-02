@@ -37,7 +37,7 @@ Copyright (c) 2026-2027 Pedro Laíño Colinas. Todos los derechos reservados.
 
 5. THIRD PARTIES
    - PDF files are read with pdf.js, by Mozilla and contributors, under the Apache
-     License 2.0. It is downloaded from cdnjs.cloudflare.com when it is needed.
+     License 2.0. It is downloaded from cdnjs.cloudflare.com and kept on the device.
    - The fixture data in "Find fixtures" comes from Open Fixture Library
      (https://open-fixture-library.org), under the MIT License, whose full text is at
      the end of this file. This licence does not restrict that data.
@@ -85,7 +85,7 @@ Copyright (c) 2026-2027 Pedro Laíño Colinas. Todos los derechos reservados.
 
 5. TERCEROS
    - Los PDF se leen con pdf.js, de Mozilla y colaboradores, con licencia Apache 2.0.
-     Se descarga de cdnjs.cloudflare.com cuando hace falta.
+     Se descarga de cdnjs.cloudflare.com y se guarda en el dispositivo.
    - Los datos de «Buscar equipos» vienen de Open Fixture Library
      (https://open-fixture-library.org), con licencia MIT. Su texto completo está al
      final de este archivo. Esta licencia no restringe esos datos.

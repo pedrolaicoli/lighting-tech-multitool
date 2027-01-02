@@ -37,7 +37,7 @@ Everything is stored on your device: there are no accounts and no server. Plans 
 ### Good to know
 
 - PDF plans must be exported from a drawing program. Photos and scans cannot be interpreted.
-- Reading a PDF needs an internet connection, because the app loads the [pdf.js](https://mozilla.github.io/pdf.js/) library from a CDN.
+- Open the app once with an internet connection: it saves itself and the [pdf.js](https://mozilla.github.io/pdf.js/) reader (from a CDN) on the device. After that, plans open offline too.
 - Beams are approximate and meant for planning. The visualiser does not calculate lux or receive DMX.
 - Power figures are an aid. Check them against the equipment documentation and local regulations.
 
@@ -74,7 +74,7 @@ Todo se guarda en tu dispositivo: no hay cuentas ni servidor. Los planos se leen
 ### Conviene saber
 
 - Los planos PDF tienen que salir de un programa de dibujo. Una foto o un escaneo no se pueden interpretar.
-- Para leer un PDF hace falta conexión, porque la app carga la librería [pdf.js](https://mozilla.github.io/pdf.js/) desde un CDN.
+- Abre la app una vez con conexión: se guarda en el dispositivo junto con el lector [pdf.js](https://mozilla.github.io/pdf.js/), que viene de un CDN. Después, los planos también se abren sin conexión.
 - Los haces son aproximados y sirven para preparar. El visor no calcula lux ni recibe DMX.
 - Los cálculos eléctricos son una ayuda. Contrástalos con la documentación de los equipos y la normativa.
 
