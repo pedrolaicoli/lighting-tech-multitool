@@ -12,7 +12,7 @@ A pocket toolkit for lighting technicians. It covers the job from the venue plan
 
 - **Shows**: keep each job separate, with its own patch, power, plot, scenes and PDF dossier.
 - **PDF plan import**: upload one or more plans exported from a drawing program. The app reads the scale, key and symbols, and proposes the fixtures, trusses, scenery, supplies, distros and cable runs. You review everything before it is added. It also remembers the items and symbols you choose to save.
-- **Patch**: fixture library with DMX modes, search over more than 650 fixtures with what each channel does (works offline), automatic addressing by zone and universe, DIP switches, and import of MagicQ shows (.shw or CSV).
+- **Patch**: fixture library with DMX modes, search over more than 650 fixtures with what each channel does (works offline), automatic addressing by zone and universe, DIP switches, import of MagicQ shows (.shw or CSV), and a patch CSV for MagicQ with its own head names.
 - **Power**: supplies, distros and adapters, with phase balance, watts, amps and weight per line, and warnings before you reach the limit.
 - **Plot**: scaled grid with fixtures, truss, stage objects, and power and signal lines.
 - **Visualiser**: 3D view with beams, gobos, focus positions, scenes and layers by group (lighting, power, signal, video and sound, scenery).
@@ -49,7 +49,7 @@ Un juego de herramientas de bolsillo para técnicos de iluminación. Cubre el tr
 
 - **Shows**: al abrir la app eliges si empiezas uno nuevo, sigues con el último o cargas otro. Cada trabajo va por separado, con su patch, sus cargas, su plot, sus escenas y su dossier en PDF.
 - **Importar planos PDF**: sube uno o varios planos exportados de un programa de dibujo. La app lee la escala, la leyenda y los símbolos, y propone focos, truss, escenografía, tomas, cuadros y tiradas de cable. Lo revisas todo antes de añadirlo. También recuerda los elementos y símbolos que decidas guardar.
-- **Patch**: biblioteca de equipos con sus modos DMX, buscador con más de 650 equipos y qué hace cada canal (sin conexión), direcciones automáticas por zonas y universos, interruptores DIP e importación de shows de MagicQ (.shw o CSV).
+- **Patch**: biblioteca de equipos con sus modos DMX, buscador con más de 650 equipos y qué hace cada canal (sin conexión), direcciones automáticas por zonas y universos, interruptores DIP importación de shows de MagicQ (.shw o CSV) y un CSV del patch para MagicQ con sus nombres de aparatos.
 - **Cargas**: tomas, cuadros y adaptadores, con reparto de fases, vatios, amperios y peso por línea, y avisos antes de llegar al límite.
 - **Plot**: cuadrícula a escala con aparatos, truss, objetos de escenario y líneas de corriente y señal.
 - **Visor**: vista 3D con haces, gobos, posiciones de enfoque, escenas y capas por grupos (iluminación, corriente, señal, vídeo y sonido, escenografía).
